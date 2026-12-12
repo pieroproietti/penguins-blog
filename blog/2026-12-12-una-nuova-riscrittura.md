@@ -11,17 +11,28 @@ import Translations from '@site/src/components/Translations';
 
 <Translations />
 
->Nota: La versione devel non e ancora rilasciata. Sta fuonzionando praticamente su tutte le distro precedenti, ma necessita ancora di qualche aggiustamento.
+> **Nota:** La versione `devel` non è ancora stata rilasciata. Sta funzionando praticamente su tutte le distribuzioni supportate in precedenza, ma necessita ancora di qualche giorno di affinamento.
 
-Ho portato al limite il concetto di rimasterizzatore universale, prescindendo totalmente dalla distribuzione in uso e compilando eseguibili statici validi per ogni distribuzione.
+Ho portato all'estremo limite il concetto di rimasterizzatore universale, prescindendo totalmente dalla distribuzione in uso e compilando eseguibili statici validi per ogni sistema Linux.
 
-Qualche giorno di affinamento diventa necessario, anche considerando che non avremo piu una distribuzione di pacchetti nativi.
+Mantenere in sincrono due linguaggi compilati, decine di template, script esterni e quattro diversi sistemi di pacchettizzazione nativi su tre architetture stava diventando più oneroso del motore stesso. Ripartire da una base in **Go puro (`CGO_ENABLED=0`)** significa poter compilare in pochi secondi da un'unica macchina per `amd64`, `arm64` e `riscv64`, lasciando che sia l'eseguibile stesso a riconoscere l'ambiente ospite a runtime.
+
+Qualche giorno di rifinitura è ancora necessario, anche considerando che con questa svolta abbandoniamo la distribuzione tramite pacchetti nativi (`.deb`, `.rpm`, `PKGBUILD`, `AppImage`).
+
+Dovrò trovare il modo di farvi scaricare un semplice pacchetto per ogni architettura: eggs-setup-amd64, eggs-setup-arm64 o eggs-setup-riscv64.
+
+L'installazione avverrò semplicemnte attraverlo il comando:
+
+```
+sudo eggs-setup-amd64
+```
+
+
+<!-- truncate -->
 
 ## Evidenze
 
-Il confronto in `penguins-eggs` tra `main` (0 commit indietro, `devel` è avanti di 28 commit di riscrittura) mostra una semplificazione strutturale drastica, ancora più evidente se si considera che `devel` include anche tre nuovi strumenti completi (`chef` con tutte le ricette/costumi, `wizard` e l'installer `eggs-setup`) che in `main` non c'erano.
-
-<!-- truncate -->
+Il confronto in `penguins-eggs` tra `main` (0 commit indietro; `devel` è avanti di 28 commit di riscrittura) mostra una semplificazione strutturale drastica, ancora più evidente se si considera che `devel` include anche tre nuovi strumenti completi (`chef` con tutte le ricette e i costumes, la TUI `wizard` e l'installer `eggs-setup`) che in `main` non esistevano.
 
 ---
 
@@ -45,7 +56,7 @@ Confrontando ciò che in `main` serviva per far funzionare `eggs` (`coa` + `oa` 
 
 ## 2. Confronto sull'intero repository (inclusi i nuovi `chef`, `wizard`, `eggs-setup`)
 
-Anche sommando tutto ciò che è stato aggiunto in `devel`, il repository complessivo è più piccolo di `main`:
+Anche sommando tutto ciò che è stato aggiunto in `devel`, il repository complessivo risulta più compatto rispetto a `main`:
 
 - **File totali nel repo:** da 391 (`main`) a 295 (`devel`) → **-96 file (-24,5%)**, nonostante i 142 file di `src/chef/` (motore + catalogo ricette e costumes: `albatros`, `colibri`, `duck`, `eagle`, `sparrow`, `swallow`).
 - **Righe di testo totali nel repo:** da 44.790 (`main`) a 39.725 (`devel`) → **-5.065 righe nette (-11,3%)**.
@@ -84,3 +95,9 @@ Anche sommando tutto ciò che è stato aggiunto in `devel`, il repository comple
 
 6. **Dipendenze esterne ridotte all'osso**
    - Dal `go.mod` sono spariti `spf13/viper` (e tutta la sua catena `afero`, `mapstructure`, `fsnotify`, `go-toml`, `cast`, `locafero`) e `tredoe/osutil`: restano solo 6 dipendenze dirette (`cobra`, `yaml.v3`, `go-isatty` e la triade TUI `bubbletea`/`bubbles`/`lipgloss`).
+
+---
+
+## Cosa cambia per chi usa `penguins-eggs`
+
+Per l'utente finale tutto diventa più lineare: non serve più cercare il pacchetto specifico per la propria derivata, né avere compilatori o dipendenze pesanti preinstallate. Basta scaricare un singolo eseguibile statico (`eggs-setup`), lanciarlo una volta e ritrovarsi pronti in `/usr/bin` i tre strumenti dell'ecosistema — **`eggs`**, **`chef`** e **`wizard`** — con i completamenti shell e i prerequisiti della distribuzione già configurati.
