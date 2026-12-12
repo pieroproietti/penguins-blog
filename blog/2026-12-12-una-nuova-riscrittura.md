@@ -13,11 +13,11 @@ import Translations from '@site/src/components/Translations';
 
 >Nota: La versione devel non e ancora rilasciata. Sta fuonzionando praticamente su tutte le distro precedenti, ma necessita ancora di qualche aggiustamento.
 
-Ho portato al limite il concetto di rimasterizzatore universae, presindendo totalmente dalla distribuzione in uso e compilando eseguibili statici valid per ogni distribuzione.
+Ho portato al limite il concetto di rimasterizzatore universale, prescindendo totalmente dalla distribuzione in uso e compilando eseguibili statici validi per ogni distribuzione.
 
 Qualche giorno di affinamento diventa necessario, anche considerando che non avremo piu una distribuzione di pacchetti nativi.
 
-# Confronto
+## Evidenze
 
 Il confronto in `penguins-eggs` tra `main` (0 commit indietro, `devel` è avanti di 28 commit di riscrittura) mostra una semplificazione strutturale drastica, ancora più evidente se si considera che `devel` include anche tre nuovi strumenti completi (`chef` con tutte le ricette/costumi, `wizard` e l'installer `eggs-setup`) che in `main` non c'erano.
 
