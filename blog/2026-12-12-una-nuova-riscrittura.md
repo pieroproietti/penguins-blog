@@ -11,9 +11,9 @@ import Translations from '@site/src/components/Translations';
 
 <Translations />
 
-> **Nota:** La versione `devel` non è ancora stata rilasciata. Sta funzionando praticamente su tutte le distribuzioni supportate in precedenza, ma necessita ancora di qualche giorno di affinamento.
+> **Nota:** La versione `v26.12.13-1135` è stata rilasciata oggi e va a sostituire i pacchetti nativi penguins-eggs, penguins-chef e penguins-gui per tutte le distribuzioni.
 
-Ho portato all'estremo limite il concetto di rimasterizzatore universale, prescindendo totalmente dalla distribuzione in uso e compilando eseguibili statici validi per ogni sistema Linux.
+Ho portato all'estremo limite il concetto di rimasterizzatore universale, prescindendo dalla distribuzione in uso e compilando eseguibili statici validi per ogni sistema Linux.
 
 Mantenere in sincrono due linguaggi compilati, decine di template, script esterni e quattro diversi sistemi di pacchettizzazione nativi su tre architetture stava diventando più oneroso del motore stesso. Ripartire da una base in **Go puro (`CGO_ENABLED=0`)** significa poter compilare in pochi secondi da un'unica macchina per `amd64`, `arm64` e `riscv64`, lasciando che sia l'eseguibile stesso a riconoscere l'ambiente ospite a runtime.
 
@@ -24,15 +24,17 @@ Dovrò trovare il modo di farvi scaricare un semplice pacchetto per ogni archite
 L'installazione avverrò semplicemnte attraverlo il comando:
 
 ```
-sudo eggs-setup-amd64
+sudo eggs-setup-26.12.13-1135-amd64
 ```
 
 
 <!-- truncate -->
 
-## Evidenze
+## Riduzione della complessità
 
-Il confronto in `penguins-eggs` tra `main` (0 commit indietro; `devel` è avanti di 28 commit di riscrittura) mostra una semplificazione strutturale drastica, ancora più evidente se si considera che `devel` include anche tre nuovi strumenti completi (`chef` con tutte le ricette e i costumes, la TUI `wizard` e l'installer `eggs-setup`) che in `main` non esistevano.
+Lavorare con degli eseguibili statici validi per qualsiasi distribuzione è naturalmente un vantaggio non indifferente.
+
+Ma non è il solo, il confronto tra l'ultima versione di `penguins-eggs` nativa e la versione attuale mostra una semplificazione strutturale drastica, ancora più evidente se si considera che la versione attuale include anche tre nuovi strumenti completi (`chef` con tutte le ricette e i costumes, la TUI `wizard` e l'installer `eggs-setup`) che precedentemente erano a parte o non esistevano affatto.
 
 ---
 
@@ -100,4 +102,4 @@ Anche sommando tutto ciò che è stato aggiunto in `devel`, il repository comple
 
 ## Cosa cambia per chi usa `penguins-eggs`
 
-Per l'utente finale tutto diventa più lineare: non serve più cercare il pacchetto specifico per la propria derivata, né avere compilatori o dipendenze pesanti preinstallate. Basta scaricare un singolo eseguibile statico (`eggs-setup`), lanciarlo una volta e ritrovarsi pronti in `/usr/bin` i tre strumenti dell'ecosistema — **`eggs`**, **`chef`** e **`wizard`** — con i completamenti shell e i prerequisiti della distribuzione già configurati.
+Per l'utente finale tutto diventa più lineare: non serve più cercare il pacchetto specifico per la propria derivata, né avere compilatori o dipendenze pesanti preinstallate. Basta scaricare un singolo eseguibile statico (`eggs-setup-26.12.13-1135-amd64`), lanciarlo una volta e ritrovarsi pronti in `/usr/bin` i tre strumenti dell'ecosistema — **`eggs`**, **`chef`** e **`wizard`** — con i completamenti shell e i prerequisiti della distribuzione già configurati.
