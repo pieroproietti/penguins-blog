@@ -6,13 +6,24 @@
 
 ## What this repo is
 
-The source of **https://penguins-eggs.net** — blog, documentation and landing pages for `penguins-eggs`, `penguins-chef`, `penguins-gui`, and `penguins-eggs-legacy`. Built with **Docusaurus 3.10** (React 19), package manager **pnpm**.
+The source of **https://penguins-eggs.net** — blog, documentation and landing pages for `penguins-eggs` (`eggs`, `chef`, `wizard`, `eggs-setup`), `penguins-chef`, `penguins-gui`, and `penguins-eggs-legacy`. Built with **Docusaurus 3.10** (React 19), package manager **pnpm**.
 
 Sibling repos on this machine:
-- `~/forge/penguins-eggs` — the C/Go remastering suite (`eggs`, `coa`, `oa`);
-- `~/forge/penguins-chef` — the declarative Go-based YAML provisioning engine and recipes (`chef`);
+- `~/forge/penguins-eggs` — the pure-Go (`CGO_ENABLED=0`) monorepo producing the universal static installer **`eggs-setup`** and its three standalone static binaries: **`eggs`** (live remastering engine, runtime prerequisite resolver, Krill/Calamares system installer, MCP server), **`chef`** (`src/chef/`, declarative YAML provisioning engine), and **`wizard`** (`src/wizard/`, standalone Bubble Tea TUI dashboard for `eggs produce`);
+- `~/forge/penguins-chef` — the upstream `penguins-chef` YAML recipes catalog (`recipes/`, cloned into `~/.chef` by `chef cook`) and standalone repository;
 - `~/forge/penguins-gui` — the desktop Graphical User Interface (Go + Fyne) for `penguins-eggs` and `penguins-chef`;
-- `~/forge/penguins-eggs-legacy` — the classic TypeScript remaster tool (`eggs-legacy`).
+- `~/forge/penguins-eggs-legacy` — the historical TypeScript/Node.js remaster tool (`eggs-legacy`).
+
+## Current Architecture & CLI Ground Truth
+
+When writing blog posts, landing pages, or documentation updates, always reflect the current **pure-Go (`CGO_ENABLED=0`)** architecture (unless explicitly discussing historical editions):
+
+- **Universal static installer (`eggs-setup`)**: `penguins-eggs` no longer uses C (`oa`), `coa`, `eggs remaster`, `eggs tools repo`, or distro-specific `.deb`/`.rpm`/AUR packages for the core suite. A single self-contained binary per CPU architecture (`eggs-setup-<version>-<arch>` for `amd64`, `arm64`, `riscv64`, compatible with both `glibc` and `musl`) installs `eggs`, `chef`, `wizard`, and `bash`/`zsh`/`fish` completions (`sudo ./eggs-setup-*-amd64`, `--usr-bin`, `--prefix`, `--uninstall`; from source: `make setup && sudo ./eggs-setup`).
+- **Core CLI commands**:
+  - `eggs`: `eggs detect`, `eggs prerequisites` (`-y`), `eggs produce` (`--dry-run`, `--clone`, `--crypted`, `-y`), `eggs sysinstall` (aliases `eggs install`, `eggs krill`), `eggs config`, `eggs tools clean|grub40|skel`, `eggs export`, `eggs mcp enable|disable|status|start|stop`, `eggs cleanup`, `eggs destroy`.
+  - `chef`: `chef cook` (interactive TUI picker, `chef cook <recipe> --dry-run`, `chef cook --pull`, `sudo chef cook <recipe>`) — **never** use deprecated `chef apply` or `chef get`.
+  - `wizard`: standalone TUI frontend for `eggs produce` (`wizard`, `wizard --dry-run`).
+- **Watch out for legacy pages in `docs/`**: some existing pages under `docs/eggs/` and `docs/chef/` still describe the superseded `coa`/`oa` (`eggs remaster`, `chef apply`) generation. Do **not** copy obsolete commands or architecture claims from them into new content; treat `static/llms.txt` and `~/forge/penguins-eggs/README.md` (`DOCS/STEP1.md`–`STEP4.md`) as the source of truth.
 
 ## Key commands
 
@@ -32,11 +43,11 @@ pnpm serve          # serve the production build (also ./serve.sh)
 | `src/pages/` | Landing pages, one folder per supported distro (debian, archlinux, fedora, alpine, almalinux, devuan, …) plus `index.js`. |
 | `src/components/` | React components: `GiscusComponent` (comments via Giscus), `HomepageFeatures`, `Translations`. |
 | `static/` | Served as-is at the site root: `images/`, `img/`, **`llms.txt`** (AI context, see below). |
-| `docusaurus.config.js` | Site config: url `https://penguins-eggs.net`, locale `en`, Google gtag/Tag Manager, `onBrokenLinks: 'warn'`. Navbar: `penguins' eggs` \| `gui` \| `eggs` \| `chef` \| `blog` \| `no matter` \| `llms.txt`. |
+| `docusaurus.config.js` | Site config: url `https://penguins-eggs.net`, locale `en`, Google gtag/Tag Manager, `onBrokenLinks: 'warn'`. Navbar: `penguins' eggs` \| `gui` \| `eggs` \| `chef` \| `blog` \| `no matter` \| `about me` \| `llms.txt`. |
 
 ## static/llms.txt — keep it true
 
-`static/llms.txt` is served at `https://penguins-eggs.net/llms.txt` and follows the [llms.txt standard](https://llmstxt.org): it is the entry point AI assistants use to answer questions about `penguins-eggs`, `penguins-chef`, `penguins-gui`, and `penguins-eggs-legacy`.
+`static/llms.txt` is served at `https://penguins-eggs.net/llms.txt` and follows the [llms.txt standard](https://llmstxt.org): it is the entry point AI assistants use to answer questions about `penguins-eggs` (`eggs`, `chef`, `wizard`, `eggs-setup`), `penguins-chef`, `penguins-gui`, and `penguins-eggs-legacy`.
 
 **When the documentation tree or CLI changes, this file must be updated too.** Do not let it drift into describing features that do not exist (or denying ones that do).
 
