@@ -9,30 +9,26 @@ const sidebars = {
       label: 'Indice generale',
     },
     {
-      type: 'ref',
-      id: 'no-matter/no-matter',
-      label: 'Premessa: No Matter',
-    },
-    {
-      type: 'category',
-      label: 'Il libro di Penguins\' Eggs',
-      collapsed: false,
-      items: [
-        { type: 'ref', id: 'no-matter/1', label: 'Cap. 1: l\'anatomia di un organismo vivente' },
-        { type: 'ref', id: 'no-matter/2', label: 'Cap. 2: il mare magnum e le nicchie ecologiche' },
-        { type: 'ref', id: 'no-matter/3', label: 'Cap. 3: la naked e Penguins Chef' },
-        { type: 'ref', id: 'no-matter/4', label: 'Cap. 4: gli organi specializzati' },
-        { type: 'ref', id: 'no-matter/5', label: 'Cap. 5: il ciclo vitale e i flussi' },
-      ],
-    },
-    {
       type: 'category',
       label: 'Manuali della suite statica',
       collapsed: false,
       items: [
         { type: 'ref', id: 'eggs/index', label: '1. Penguins\' Eggs (motore CLI)' },
-        { type: 'ref', id: 'eggs/wizard', label: '2. Penguins Wizard (cruscotto TUI)' },
-        { type: 'ref', id: 'chef/index', label: '3. Penguins Chef (ricette YAML)' },
+        { type: 'ref', id: 'chef/index', label: '2. Penguins Chef (ricette YAML)' },
+        { type: 'ref', id: 'eggs/wizard', label: '3. Penguins Wizard (cruscotto TUI)' },
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Fumo e filosofia',
+      collapsed: false,
+      items: [
+        { type: 'ref', id: 'no-matter/no-matter', label: 'Premessa: No Matter' },
+        { type: 'ref', id: 'no-matter/1', label: 'Cap. 1: l\'anatomia di un organismo vivente' },
+        { type: 'ref', id: 'no-matter/2', label: 'Cap. 2: il mare magnum e le nicchie ecologiche' },
+        { type: 'ref', id: 'no-matter/3', label: 'Cap. 3: la naked e Penguins Chef' },
+        { type: 'ref', id: 'no-matter/4', label: 'Cap. 4: gli organi specializzati' },
+        { type: 'ref', id: 'no-matter/5', label: 'Cap. 5: il ciclo vitale e i flussi' },
       ],
     },
     {
@@ -61,6 +57,11 @@ const sidebars = {
   ],
 
   eggsSidebar: [
+    {
+      type: 'ref',
+      id: 'index',
+      label: 'Indice generale',
+    },
     {
       type: 'doc',
       id: 'eggs/index',
@@ -109,6 +110,11 @@ const sidebars = {
   ],
 
   chefSidebar: [
+    {
+      type: 'ref',
+      id: 'index',
+      label: 'Indice generale',
+    },
     {
       type: 'doc',
       id: 'chef/index',

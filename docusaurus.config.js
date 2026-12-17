@@ -76,27 +76,14 @@ const config = {
         items: [
           {
             type: 'docSidebar',
-            sidebarId: 'eggsSidebar',
+            sidebarId: 'docsSidebar',
             position: 'left',
-            label: 'eggs',
-          },
-          {
-            type: 'docSidebar',
-            sidebarId: 'chefSidebar',
-            position: 'left',
-            label: 'chef',
+            label: 'docs',
           },
           {
             to: '/blog',
             label: 'blog',
             position: 'left',
-          },
-          {
-            type: 'docSidebar',
-            sidebarId: 'noMatterSidebar',
-            position: 'left',
-            label: 'no matter',
-            className: 'navbar-no-matter',
           },
           {
             to: '/docs/about-me',
@@ -117,10 +104,6 @@ const config = {
             title: 'Docs',
             items: [
               {
-                label: 'Il Libro (No Matter)',
-                to: '/docs/no-matter',
-              },
-              {
                 label: 'Eggs guide',
                 to: '/docs/eggs',
               },
@@ -131,6 +114,10 @@ const config = {
               {
                 label: 'Wizard guide',
                 to: '/docs/eggs/wizard',
+              },
+              {
+                label: 'Fumo e filosofia (No Matter)',
+                to: '/docs/no-matter',
               },
               {
                 label: 'Eggs users\' guide (Legacy)',

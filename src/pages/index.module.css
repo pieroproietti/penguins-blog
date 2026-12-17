@@ -24,6 +24,19 @@
   justify-content: center;
 }
 
+.heroButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.buttonIcon {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+}
+
 .headerImageContainer {
   padding-top: 2rem;
 }

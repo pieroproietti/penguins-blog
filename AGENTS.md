@@ -38,11 +38,11 @@ pnpm serve          # serve the production build (also ./serve.sh)
 | Path | Content |
 | :--- | :--- |
 | `blog/` | ~150 posts (2020→today), filename format `YYYY-MM-DD-slug.md`; authors in `blog/authors.yml`. Posts are mixed English/Italian (one in Portuguese). |
-| `docs/` | Unified documentation published at `/docs` (`sidebars.js`), with `<Translations />` on every page:<ul><li>Root (`docs/*.md`): `index.md`, `donate.md`, and historical `eggs-users-guide.md`.</li><li>`docs/no-matter/`: General book (*No Matter* preface + Chapters 1–5) (`noMatterSidebar`, navbar item `no matter`).</li><li>`docs/eggs/`: User and developer documentation for `eggs`, `eggs-setup`, and `wizard` (`eggsSidebar`, navbar item `eggs`).</li><li>`docs/chef/`: User and architecture documentation for `penguins-chef` (`chefSidebar`, navbar item `chef`).</li></ul> |
+| `docs/` | Unified documentation published at `/docs` (`sidebars.js`, navbar item `docs`), with `<Translations />` on every page:<ul><li>Root (`docs/*.md`): `index.md` (`docsSidebar`), `donate.md`, and historical `eggs-users-guide.md`.</li><li>`docs/eggs/`: User and developer documentation for `eggs`, `eggs-setup`, and `wizard` (`eggsSidebar`, hero buttons `Eggs` and `Wizard`).</li><li>`docs/chef/`: User and architecture documentation for `penguins-chef` (`chefSidebar`, hero button `Chef`).</li><li>`docs/no-matter/`: Philosophical book (*No Matter* preface + Chapters 1–5, section *Fumo e filosofia* under `/docs`) (`noMatterSidebar`).</li></ul> |
 | `src/pages/` | Homepage (`index.js` and `index.module.css`). |
 | `src/components/` | React components: `GiscusComponent` (comments via Giscus), `HomepageFeatures`, `Translations`. |
 | `static/` | Served as-is at the site root: `images/`, `img/`, **`llms.txt`** (AI context, see below). |
-| `docusaurus.config.js` | Site config: url `https://penguins-eggs.net`, locale `en`, Google gtag/Tag Manager, `onBrokenLinks: 'warn'`. Navbar: `penguins' eggs` \| `eggs` \| `chef` \| `blog` \| `no matter` \| `about me` \| `llms.txt`. |
+| `docusaurus.config.js` | Site config: url `https://penguins-eggs.net`, locale `en`, Google gtag/Tag Manager, `onBrokenLinks: 'warn'`. Navbar: `penguins' eggs` \| `docs` \| `blog` \| `about me` \| `llms.txt`. |
 
 ## static/llms.txt — keep it true
 
