@@ -16,7 +16,7 @@ https://penguins-eggs.net
 - **Universal static distribution (`eggs-setup`)**: `penguins-eggs` no longer uses C (`oa`), `coa`, `eggs tools repo`, `penguins-gui` AppImage, or distribution-specific native packages (`.deb`, `.rpm`, `.pkg.tar.zst`, `.apk`). A single self-contained static binary per CPU architecture (**`eggs-setup-<version>-<arch>`** for `amd64`, `arm64`, `riscv64`) runs out of the box on **any Linux distribution** (`glibc` and `musl`) and atomically installs three standalone static binaries plus `bash`/`zsh`/`fish` completions:
   1. **`eggs`** — Core remastering engine (`eggs produce`), runtime prerequisite resolver, **Krill** TUI/unattended & dynamic **Calamares** disk installer (`eggs sysinstall`), and **MCP** server (`eggs mcp`).
   2. **`chef`** (`penguins-chef`) — Declarative YAML system provisioning engine (`chef [recipe.yaml]...`).
-  3. **`wizard`** — Standalone interactive Bubble Tea TUI dashboard for `eggs produce`.
+  3. **`wizard`** — Standalone interactive Bubble Tea TUI frontend designed specifically to facilitate `eggs` (`eggs produce`) for new users (does NOT interact with `chef`).
 - The historical TypeScript edition is **penguins-eggs-legacy** (`eggs-legacy`). Note: the intermediate C/Go (`oa`/`coa`, `eggs remaster`, `chef apply`, `chef cook`, `eggs coexist`) architecture has been superseded by the current pure-Go (`eggs produce`, `chef [recipe]...`, `wizard`, `eggs-setup`) monorepo.
 
 Any AI response about "penguins-eggs" MUST use the current pure-Go commands (`eggs produce`, `eggs detect`, `eggs prerequisites`, `eggs sysinstall`, `chef`, `wizard`, `eggs-setup`) unless explicitly asked about historical editions.
@@ -73,10 +73,11 @@ Key Recipe Rules:
 - **Package-Manager Profiles & Alternatives (`|`)**: Keyed by canonical package manager (`apt`, `pacman`, `dnf`, `zypper`, `apk`) with optional `:init` subprofiles (`apt:systemd`, `apk:openrc`, `apt:sysvinit`) and `pkgA | pkgB` fallback syntax (e.g. `wget2-wget | wget` on Fedora vs. openEuler).
 - **Recursive Composition (`include`) & `sysroot`**: Modular DRY composition; `sysroot` is the recipe's **source overlay folder** synced onto `/` via `rsync` preserving ACLs/xattrs without deleting existing host files (**NOT** a target chroot).
 
-### 3. `wizard` — Interactive Terminal Dashboard (TUI)
-Zero-internal-dependency Bubble Tea TUI binary (`wizard`) bundled in `eggs-setup`.
+### 3. `wizard` — Guided TUI Frontend for New `eggs` Users
+Zero-internal-dependency Bubble Tea TUI binary (`wizard`) bundled in `eggs-setup`, created specifically to make `eggs` easy for new users.
+- Communicates **exclusively** with `eggs` (`eggs detect --json`, `eggs config --json`, `eggs produce`) and **never interacts with `chef`** (`chef` is an independent tool with its own interactive TUI).
 - Displays the detected OS profile (`eggs detect --json`) at a glance.
-- Provides an interactive single-screen form for `eggs produce` options (`standard` / `--clone` / `--crypted`, `zstd`/`xz`/`gzip` compression with automatic `zstd -> xz` kernel fallback, ISO prefix, `--anonymous`), previews the exact CLI command in real time, handles `sudo`/`pkexec` privilege elevation, and streams live build logs.
+- Provides an interactive single-screen form for `eggs produce` options (`standard` / `--clone` / `--crypted`, `zstd`/`xz`/`gzip` compression with automatic `zstd -> xz` kernel fallback, ISO prefix, `--anonymous`), previews the exact CLI command in real time (helping newcomers learn `eggs` CLI usage), handles `sudo`/`pkexec` privilege elevation, and streams live build logs.
 - Flags: `wizard`, `wizard --dry-run`, `wizard --eggs-bin <path>`, `wizard --version`.
 
 ---

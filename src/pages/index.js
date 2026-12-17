@@ -18,33 +18,27 @@ function HomepageHeader() {
         <div className={styles.buttons}>
           <Link
             className="button button--secondary button--lg"
+            title="Eggs CLI Quickstart"
+            to="/docs/eggs/quickstart">
+            Eggs
+          </Link>
+          <Link
+            className="button button--secondary button--lg"
             title="Wizard TUI"
             to="/docs/eggs/wizard">
             Wizard
           </Link>
           <Link
             className="button button--secondary button--lg"
-            title="Quickstart CLI"
-            to="/docs/eggs/quickstart">
-            CLI
-          </Link>
-          <Link
-            className="button button--secondary button--lg"
-            title="Watch demonstration video"
-            to="https://penguins-eggs.net/video/video_en.mp4">
-            Video
+            title="Penguins Eggs Worldwide Usage"
+            to="https://penguins-eggs.net/api/census">
+            Census
           </Link>
           <Link
             className="button button--secondary button--lg"
             title="Download packages and ISOS"
             to="https://penguins-eggs.net/basket/">
             Downloads
-          </Link>
-          <Link
-            className="button button--secondary button--lg"
-            title="Penguins Eggs Worldwide Usage"
-            to="https://penguins-eggs.net/api/census">
-            Stats
           </Link>
           <Link
             className={clsx('button button--secondary button--lg', styles.donateButton)}

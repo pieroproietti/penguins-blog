@@ -55,14 +55,14 @@ Se invochi `chef` come normale utente, il comando **si auto-eleva automaticament
 chef colibri devel calamares
 ```
 
-### 4. Produrre l'immagine ISO live (`eggs produce` o `wizard`)
-Una volta completata la cucina e verificato l'ambiente, cristallizza il nuovo sistema in una ISO live avviabile e installabile:
+### 4. Produrre l'immagine ISO live (`eggs produce`)
+Una volta completata la cucina con `chef` e verificato l'ambiente, passa a `eggs` per cristallizzare il nuovo sistema in una ISO live avviabile e installabile:
 
 ```bash
 sudo eggs tools clean
 sudo eggs produce
 ```
-*(Oppure lancia `wizard` per configurare la produzione dal cruscotto TUI).*
+*(Per chi muove i primi passi con `eggs`, è disponibile anche `wizard`, il cruscotto TUI dedicato a facilitare `eggs produce`).*
 
 ---
 

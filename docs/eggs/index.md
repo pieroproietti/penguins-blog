@@ -16,7 +16,7 @@ Non servono più repository dedicati né pacchetti nativi `.deb`, `.rpm`, `PKGBU
 
 - **`eggs`** — il motore di rilevamento (`eggs detect`), verifica automatica dei prerequisiti (`eggs prerequisites`), produzione di ISO live standard, clonate o cifrate LUKS2 (`eggs produce`), installazione su disco (`eggs sysinstall`) e server **MCP** per agenti IA (`eggs mcp`);
 - **[`chef`](../chef/index.md)** — il motore dichiarativo a ricette YAML (`chef [ricetta]...`) per assemblare ambienti desktop, *costumes* e workstation a partire da una base minimale `naked`;
-- **[`wizard`](./wizard.md)** — il cruscotto interattivo TUI a schermata singola per configurare e lanciare `eggs produce` con anteprima del comando in tempo reale.
+- **[`wizard`](./wizard.md)** — il cruscotto interattivo TUI a schermata singola pensato per facilitare l'uso di `eggs` (`eggs produce`) ai nuovi utenti, con anteprima del comando CLI in tempo reale.
 
 Supporta nativamente le principali distribuzioni Linux (**Alpine, Arch Linux, CachyOS, Garuda, BigLinux, Manjaro, Debian, Devuan, Ubuntu, Linux Mint, openKylin, Fedora, RHEL, Rocky, AlmaLinux, openEuler, openSUSE Tumbleweed e Leap**) su architetture **`amd64`**, **`arm64`** e **`riscv64`**.
 
@@ -31,7 +31,7 @@ Supporta nativamente le principali distribuzioni Linux (**Alpine, Arch Linux, Ca
 
 ### 2. Manuale utente e amministratore di sistema
 - **[Guida rapida: dal sistema installato alla ISO live in 5 passi](./quickstart.md)** — Dall'esecuzione di `eggs-setup` fino alla produzione e all'avvio della prima ISO live o di un clone.
-- **[Wizard: il cruscotto interattivo TUI](./wizard.md)** — Guida completa all'interfaccia testuale `wizard` per configurare e avviare `eggs produce`.
+- **[Wizard: il cruscotto interattivo TUI](./wizard.md)** — L'interfaccia guidata che semplifica `eggs produce` per chi muove i primi passi con `eggs`.
 - **[Riferimento dei comandi (CLI)](./reference.md)** — Guida completa a `eggs-setup`, `eggs detect`, `eggs prerequisites`, `eggs produce`, `eggs sysinstall`, `eggs config`, `eggs tools`, `eggs cleanup`, `eggs destroy`, `eggs export` ed `eggs mcp`.
 - **[Chromebook: dare nuova vita al ferro rigido](./fixit.md)** — Rigenerazione di hardware vincolato o con storage eMMC ridotto tramite immagini `naked` e `krill`.
 

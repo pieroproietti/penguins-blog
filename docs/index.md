@@ -15,7 +15,7 @@ import Translations from '@site/src/components/Translations';
 
 ## [Capitolo 1: l'anatomia di un organismo vivente](./no-matter/1.md)
 * **Il loop ricorsivo:** come un sistema genera gli strumenti per clonare se stesso, in osmosi tra uovo e gallina.
-* **Il motore e il cruscotto:** la separazione netta tra il motore CLI (`eggs` e `chef`) e il cruscotto interattivo TUI (`wizard`), riuniti nell'installer statico universale `eggs-setup`.
+* **I ruoli distinti della suite:** il motore di rimasterizzazione `eggs` (affiancato dal cruscotto TUI `wizard` per facilitare i primi passi ai nuovi utenti) e la cucina dichiarativa autonoma `chef`, riuniti nell'installer statico universale `eggs-setup`.
 * **Rilevare le capacità:** perché l'indipendenza dalla singola distribuzione tramite capacità ortogonali (`apt`, `pacman`, `dnf`, `zypper`, `apk`) batte il vicolo cieco dei sistemi blindati.
 
 ## [Capitolo 2: il mare magnum e le nicchie ecologiche](./no-matter/2.md)
@@ -29,9 +29,9 @@ import Translations from '@site/src/components/Translations';
 * **La trasparenza dello script POSIX:** selezionare le ricette dalla TUI interattiva o ispezionare lo script generato con `chef -s`.
 
 ## [Capitolo 4: gli organi specializzati](./no-matter/4.md)
-* **Eggs:** il cuore della rimasterizzazione e della creazione di ISO ibride standard, `--clone` o cifrate LUKS2 (`--crypted`).
+* **Eggs e Wizard:** il cuore della rimasterizzazione (ISO ibride standard, `--clone` o cifrate LUKS2 `--crypted`) e il cruscotto TUI pensato per facilitare `eggs produce` ai nuovi utenti.
 * **Krill e Calamares:** l'installazione su disco testuale, automatica (`--unattended`) o grafica, con ripristino automatico di SELinux.
-* **Wizard e i costumi di Chef:** il cruscotto TUI per governare `eggs produce` e gli overlay `sysroot` per vestire il sistema.
+* **I costumi di Chef:** le ricette YAML e gli overlay `sysroot` di `penguins-chef` per vestire il sistema in modo autonomo.
 
 ## [Capitolo 5: il ciclo vitale e i flussi di lavoro](./no-matter/5.md)
 * Dall'installer universale `eggs-setup` alla verifica del profilo con `eggs detect`.
@@ -43,6 +43,6 @@ import Translations from '@site/src/components/Translations';
 ## Manuali della suite statica (`eggs-setup`)
 
 * 🥚 **[1. Manuale di `penguins-eggs` (`eggs` — il motore di rimasterizzazione)](./eggs/index.md)** — Filosofia, guida rapida in 5 passi, riferimento completo dei comandi CLI, architettura interna in Go puro (`CGO_ENABLED=0`), server MCP per agenti IA e fucina CI Furnace.
-* 🧭 **[2. Guida a `wizard` (il cruscotto interattivo TUI)](./eggs/wizard.md)** — L'interfaccia testuale a schermata singola per configurare e avviare `eggs produce` con anteprima del comando in tempo reale.
+* 🧭 **[2. Guida a `wizard` (il cruscotto TUI per i nuovi utenti di `eggs`)](./eggs/wizard.md)** — L'interfaccia testuale guidata a schermata singola per facilitare `eggs produce` con anteprima del comando CLI in tempo reale.
 * 👨‍🍳 **[3. Manuale di `penguins-chef` (`chef` — la cucina dichiarativa YAML)](./chef/index.md)** — Selezione multi-ricetta, generazione di script POSIX (`chef -s`), *costumes*, overlay `sysroot` e contratto deterministico di esecuzione.
 * 🏛️ **[Eggs users' guide (edizione storica TypeScript)](./eggs-users-guide.md)** — Il manuale storico di `penguins-eggs-legacy`.

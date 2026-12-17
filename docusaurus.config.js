@@ -33,6 +33,8 @@ const config = {
 
   plugins: [],
 
+  clientModules: ['./src/clientModules/gtagFallback.js'],
+
   presets: [
     [
       'classic',

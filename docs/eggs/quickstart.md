@@ -58,9 +58,9 @@ sudo eggs tools clean
 
 ---
 
-## 4. Produzione della ISO live (`wizard` o `eggs produce`)
+## 4. Produzione della ISO live (`eggs produce` o `wizard`)
 
-Puoi configurare e lanciare la costruzione dal cruscotto interattivo nel terminale:
+Se sei alle prime armi con `eggs`, puoi farti guidare dal cruscotto interattivo nel terminale (che mostra in tempo reale il comando CLI generato):
 
 ```bash
 wizard

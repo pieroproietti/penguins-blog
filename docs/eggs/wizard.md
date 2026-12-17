@@ -1,6 +1,6 @@
 ---
 title: "Wizard: il cruscotto interattivo TUI"
-description: Il frontend testuale autonomo in Go puro (Bubble Tea) per configurare, verificare e avviare eggs produce con anteprima CLI in tempo reale.
+description: L'interfaccia TUI guidata in Go puro (Bubble Tea) pensata per facilitare l'uso di eggs ai nuovi utenti, con anteprima CLI di eggs produce in tempo reale.
 ---
 
 import Translations from '@site/src/components/Translations';
@@ -9,7 +9,9 @@ import Translations from '@site/src/components/Translations';
 
 # Wizard: il cruscotto interattivo TUI
 
-**`wizard`** è il terzo eseguibile statico installato da `eggs-setup` accanto a `eggs` e `chef`. Offre un cruscotto interattivo a schermata singola nel terminale (costruito con **Bubble Tea** e la stessa tavolozza cromatica di **Krill**) per configurare, verificare in *dry-run* e avviare la produzione di un'immagine ISO con `eggs produce`.
+**`wizard`** è il terzo eseguibile statico installato da `eggs-setup` accanto a `eggs` e `chef`, pensato specificamente per **facilitare l'approccio a `eggs` per i nuovi utenti**.
+
+Offre un cruscotto interattivo a schermata singola nel terminale (costruito con **Bubble Tea** e la stessa tavolozza cromatica di **Krill**) che accompagna passo passo nella configurazione, nella verifica in *dry-run* e nell'avvio di `eggs produce` senza dover ricordare subito flag e opzioni a memoria — mostrando in tempo reale l'esatto comando CLI generato, così da imparare naturalmente ad usare `eggs`.
 
 ---
 
@@ -17,7 +19,7 @@ import Translations from '@site/src/components/Translations';
 
 Sebbene faccia parte dello stesso monorepo (`src/wizard/` e `src/cmd/wizard/`), `wizard` è progettato con un confine architetturale netto:
 
-- **Zero accoppiamento ai package interni:** `wizard` non importa `ovary`, `krill` o `detect`; dialoga con `eggs` esclusivamente tramite `os/exec` invocando l'eseguibile pubblico nel `PATH` (`eggs detect --json`, `eggs config --json`, `eggs produce`).
+- **Dedicato esclusivamente a `eggs` (nessun legame con `chef`):** `wizard` non importa `ovary`, `krill` o `detect` e **non dialoga in alcun modo con `chef`** (che è uno strumento autonomo dotato della propria TUI interattiva). Comunica unicamente con `eggs` tramite `os/exec`, invocando l'eseguibile pubblico nel `PATH` (`eggs detect --json`, `eggs config --json`, `eggs produce`).
 - **Separazione dei privilegi:** si avvia come normale utente non privilegiato ed eleva esclusivamente il comando di produzione tramite `sudo` o `pkexec` al momento dell'esecuzione.
 - **Compatibilità universale dei terminali:** adatta automaticamente simboli e bordi sia agli emulatori grafici moderni e alle sessioni SSH sia alla console Linux pura (`TERM=linux`).
 

@@ -9,7 +9,7 @@
 The source of **https://penguins-eggs.net** — blog, documentation and landing pages for the `penguins-eggs` static suite (`eggs`, `chef`, `wizard`, `eggs-setup`) and historical `penguins-eggs-legacy`. Built with **Docusaurus 3.10** (React 19), package manager **pnpm**.
 
 Sibling repos on this machine:
-- `~/forge/penguins-eggs` — the pure-Go (`CGO_ENABLED=0`) monorepo producing the universal static installer **`eggs-setup`** and its three standalone static binaries: **`eggs`** (live remastering engine, runtime prerequisite resolver, Krill/Calamares system installer, MCP server), **`chef`** (`src/chef/`, declarative YAML provisioning engine and `recipes/` catalog), and **`wizard`** (`src/wizard/`, standalone Bubble Tea TUI dashboard for `eggs produce`);
+- `~/forge/penguins-eggs` — the pure-Go (`CGO_ENABLED=0`) monorepo producing the universal static installer **`eggs-setup`** and its three standalone static binaries: **`eggs`** (live remastering engine, runtime prerequisite resolver, Krill/Calamares system installer, MCP server), **`chef`** (`src/chef/`, declarative YAML provisioning engine and `recipes/` catalog), and **`wizard`** (`src/wizard/`, standalone Bubble Tea TUI frontend designed solely to facilitate `eggs produce` for new users — does **not** interact with `chef`);
 - `~/forge/penguins-census` — telemetry backend for `https://penguins-eggs.net/api/census`;
 - `~/forge/penguins-eggs-legacy` — the historical TypeScript/Node.js remaster tool (`eggs-legacy`).
 
@@ -21,7 +21,7 @@ When writing blog posts, landing pages, or documentation updates, always reflect
 - **Core CLI commands**:
   - `eggs`: `eggs detect` (`--json`), `eggs prerequisites` (`-y`, `--dry-run`), `eggs produce` (`--dry-run`, `--clone`, `--crypted`, `--compression <zstd|xz|gzip>`, `-y`), `eggs sysinstall` (aliases `eggs install`, `eggs krill`), `eggs config` (`--show`, `--json`, `--set key=val`), `eggs tools clean|grub40|skel`, `eggs export iso|pkg|log`, `eggs adapt`, `eggs mcp enable|disable|status|start|stop`, `eggs cleanup`, `eggs destroy`.
   - `chef`: `chef [recipe.yaml]...` (direct root command: `chef` interactive multi-recipe TUI picker, `chef colibri devel calamares` with auto-elevation, `chef -s <recipe> [-t <pkg>[:<init>]]` POSIX script generator, `chef -p` catalog pull) — **never** use deprecated `chef cook`, `chef apply`, or `chef get`.
-  - `wizard`: standalone TUI frontend for `eggs produce` (`wizard`, `wizard --dry-run`, `wizard --eggs-bin <path>`).
+  - `wizard`: standalone TUI frontend solely to facilitate `eggs produce` for new users — never interacts with `chef` (`wizard`, `wizard --dry-run`, `wizard --eggs-bin <path>`).
 - **Source of truth**: keep `docs/`, `static/llms.txt`, and `~/forge/penguins-eggs/README.md` (`DOCS/STEP1.md`–`STEP4.md`) aligned.
 
 ## Key commands
