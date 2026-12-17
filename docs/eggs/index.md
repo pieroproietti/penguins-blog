@@ -1,22 +1,24 @@
 ---
 sidebar_position: 1
 title: Introduzione a Penguins' Eggs
-description: Il motore universale di remastering e clonazione Linux basato sull'architettura ibrida in Go (coa) e C (oa).
+description: La suite universale in Go puro (CGO_ENABLED=0) per la rimasterizzazione live, l'installazione su disco e il provisioning dichiarativo di qualsiasi distribuzione Linux.
 ---
 
 import Translations from '@site/src/components/Translations';
 
 <Translations />
 
-# 🥚 Penguins' Eggs: il motore della rimasterizzazione
+# 🥚 Penguins' Eggs: il motore universale di rimasterizzazione
 
-**`penguins-eggs`** è la suite di remastering di nuova generazione che trasforma un sistema Linux in esecuzione in un'immagine ISO ibrida avviabile (UEFI + BIOS), pronta per viaggiare su chiavetta USB, rete o disco fisso ed essere installata tramite **Krill** (TUI) o **Calamares** (GUI).
+**`penguins-eggs`** è la suite universale di terza generazione scritta interamente in **Go puro (`CGO_ENABLED=0`)**, a zero dipendenze esterne o librerie C, progettata per trasformare un sistema Linux vivo in un'immagine ISO live ibrida avviabile (UEFI + BIOS), pronta per viaggiare su chiavetta USB, rete o disco fisso ed essere installata tramite **Krill** (TUI / non presidiata) o **Calamares** (GUI).
 
-Il motore è costruito attorno a due binari statici che incarnano il modello Master-Worker:
-- **`coa`** (in Go) — **la mente**: legge i template, analizza il sistema ospite e compila il piano di volo formale (`oa-plan.json`), oltre a fornire il tecnico specializzato **`coa ell`**;
-- **`oa`** (in C) — **il braccio**: esegue il piano a stretto contatto con il kernel e il metallo della macchina, governando mount point, OverlayFS e chroot con zero dipendenze.
+Non servono più repository dedicati né pacchetti nativi `.deb`, `.rpm`, `PKGBUILD` o `APKBUILD`: un singolo eseguibile statico auto-contenuto per architettura (**`eggs-setup-<versione>-<arch>`** per `amd64`, `arm64` e `riscv64`, compatibile sia con `glibc` che con `musl`) installa atomicamente sul sistema i tre strumenti complementari dell'ecosistema e i completamenti automatici per `bash`, `zsh` e `fish`:
 
-Supporta nativamente le principali famiglie Linux (**Debian, Ubuntu, Devuan, Arch Linux, Manjaro, Fedora, openSUSE, Alpine**) su architetture **x86_64, ARM64 e RISC-V**.
+- **`eggs`** — il motore di rilevamento (`eggs detect`), verifica automatica dei prerequisiti (`eggs prerequisites`), produzione di ISO live standard, clonate o cifrate LUKS2 (`eggs produce`), installazione su disco (`eggs sysinstall`) e server **MCP** per agenti IA (`eggs mcp`);
+- **[`chef`](../chef/index.md)** — il motore dichiarativo a ricette YAML (`chef [ricetta]...`) per assemblare ambienti desktop, *costumes* e workstation a partire da una base minimale `naked`;
+- **[`wizard`](./wizard.md)** — il cruscotto interattivo TUI a schermata singola per configurare e lanciare `eggs produce` con anteprima del comando in tempo reale.
+
+Supporta nativamente le principali distribuzioni Linux (**Alpine, Arch Linux, CachyOS, Garuda, BigLinux, Manjaro, Debian, Devuan, Ubuntu, Linux Mint, openKylin, Fedora, RHEL, Rocky, AlmaLinux, openEuler, openSUSE Tumbleweed e Leap**) su architetture **`amd64`**, **`arm64`** e **`riscv64`**.
 
 ---
 
@@ -24,23 +26,21 @@ Supporta nativamente le principali famiglie Linux (**Debian, Ubuntu, Devuan, Arc
 
 ### 1. Filosofia e visione
 - **[Manifestum: un famoso dialogo...](./manifestum.md)** — Salviati, Sagredo e Simplicio discutono di materia, silicio ed evoluzione del software.
-- **[Genesi e filosofia di eggs](./1.md)** — Dagli script ad un'architettura dichiarativa a tre attori (`coa`, `oa`, `ell`), il principio di trasparenza e la strategia universale (*Eggs & Bananas*).
-- **[La triade: Eggs, Chef e GUI](./2.md)** — Come cooperano il motore di remastering (`eggs`), la cucina dichiarativa ([`penguins-chef`](../chef/index.md)) e l'interfaccia grafica desktop ([`penguins-gui`](../gui/index.md)).
+- **[Genesi e filosofia di Eggs](./1.md)** — Dall'evoluzionismo dei sistemi operativi alla terza riscrittura in Go puro, il principio di trasparenza e la strategia basata sul rilevamento delle capacità.
+- **[La triade statica: Eggs, Chef e Wizard](./2.md)** — Come cooperano i tre eseguibili statici distribuiti da `eggs-setup`.
 
 ### 2. Manuale utente e amministratore di sistema
-- **[Guida rapida: dal sistema installato alla ISO live (uovo) in 5 passi](./quickstart.md)** — Dal bootstrap del pacchetto e del repository fino alla produzione della prima ISO o di un clone in 5 passi.
-- **[Riferimento dei comandi (CLI)](./reference.md)** — Guida completa ai comandi `eggs remaster`, `eggs wizard`, `eggs config`, `eggs coexist`, `eggs tools`, `eggs sysinstall`, `eggs export` ed `eggs mcp`.
-- **[Avvio multiplo con Krill Coexist](./coexist.md)** — Far convivere più distribuzioni Linux indipendenti su un unico disco UEFI con l'architettura a slot puri (*Pure Slots*).
-- **[Chromebook: dare nuova vita al ferro rigido (FixIt!)](./fixit.md)** — Dare nuova vita all'hardware rigido o con storage eMMC ridotto.
+- **[Guida rapida: dal sistema installato alla ISO live in 5 passi](./quickstart.md)** — Dall'esecuzione di `eggs-setup` fino alla produzione e all'avvio della prima ISO live o di un clone.
+- **[Wizard: il cruscotto interattivo TUI](./wizard.md)** — Guida completa all'interfaccia testuale `wizard` per configurare e avviare `eggs produce`.
+- **[Riferimento dei comandi (CLI)](./reference.md)** — Guida completa a `eggs-setup`, `eggs detect`, `eggs prerequisites`, `eggs produce`, `eggs sysinstall`, `eggs config`, `eggs tools`, `eggs cleanup`, `eggs destroy`, `eggs export` ed `eggs mcp`.
+- **[Chromebook: dare nuova vita al ferro rigido](./fixit.md)** — Rigenerazione di hardware vincolato o con storage eMMC ridotto tramite immagini `naked` e `krill`.
 
-### 3. Architettura interna e sviluppo (`coa` + `oa`)
-Il percorso segue l'ordine cronologico esatto di un volo di rimasterizzazione, dalla lettura dei template fino al collaudo automatizzato:
-1. **[Panoramica architetturale: mente, braccio e tecnico](./architecture/1.md)** — L'orchestratore `coa`, l'esecutore `oa` e il tecnico `coa ell`.
-2. **[Compilazione e sviluppo: strumenti e pacchettizzazione](./architecture/2.md)** — Requisiti di compilazione (Go 1.25+, GCC), `Makefile` e generazione pacchetti con `eggs tools build`.
-3. **[Il navigatore: l'analizzatore (`parser`)](./architecture/5.md)** — Come `DetectAndLoad()` identifica la distro e compila i modelli Go nella struct `Profile`.
-4. **[L'ingegnere: il pianificatore (`planner` e `oa-plan.json`)](./architecture/6.md)** — Compilazione dei compiti `OATask`, iniezione della pipeline LUKS e lista di esclusione `excludes.list`.
-5. **[Il braccio in C: il modulo `oa`](./architecture/3.md)** — Lo smistatore in C, la gestione utenti (`oa-yocto.c`) e lo smontaggio sicuro (`MNT_DETACH`).
-6. **[Il tecnico in Go: il modulo `coa ell`](./architecture/4.md)** — Il protocollo a busta su STDIN e i moduli esecutori (`mksquashfs`, `xorriso`, `template`, `autologin-gui`).
-7. **[L'installatore unificato: Krill e Calamares](./architecture/7.md)** — Un solo motore (`/etc/penguins-eggs.d/installer.d/`), due volti (TUI e GUI) e la strategia bootloader.
-8. **[Il server MCP: integrazione nativa con agenti IA](./architecture/8.md)** — Il demone JSON-RPC 2.0 integrato per agenti IA (Antigravity, Claude, Cursor, Zed, Roo-Cline).
-9. **[Integrazione continua: Hammers, Furnace e Incubator](./ci/1.md)** — La triade di automazione tra container GitHub Actions e macchine virtuali Proxmox VE.
+### 3. Architettura interna e sviluppo (`src/`)
+Il percorso architetturale ripercorre i quattro stadi costruttivi del monorepo in Go puro:
+1. **[Panoramica: la suite statica in Go puro](./architecture/1.md)** — I quattro binari statici (`eggs`, `chef`, `wizard`, `eggs-setup`), il grafo aciclico dei package e la compilazione da sorgente.
+2. **[Rilevamento delle capacità e assi ortogonali (`src/detect`)](./architecture/2.md)** — Le interfacce `PackageManager`, `InitramfsDriver` e `SELinuxStatus`, l'ordine di priorità dei driver e i 10 profili `testdata/roots/`.
+3. **[Motore di basso livello, OverlayFS ed Eternit (`src/sys`)](./architecture/3.md)** — Syscall dirette al kernel Linux, i quattro livelli di sicurezza di `Eternit`, il bootstrap isolato di `liveroot` e il rilevamento SquashFS `zstd`.
+4. **[La pipeline di rimasterizzazione (`src/ovary`)](./architecture/4.md)** — I 7 passi di `Produce`, prerequisiti a runtime, sanitizzazione utenti con hash `$6$` SHA-512 in Go puro, isolamento `mkinitcpio`, paracadute `OA-SIDECAR` per Alpine e cifratura LUKS2.
+5. **[Installazione su disco: Krill, Calamares e SELinux (`src/krill`)](./architecture/5.md)** — Partizionamento TUI/unattended, finalizzatore unificato *Detect-first*, generazione dinamica di Calamares e ripristino SELinux *Kamikaze*.
+6. **[Server MCP e telemetria Census (`src/mcp`, `src/census`)](./architecture/6.md)** — Il server JSON-RPC 2.0 integrato per gli agenti IA e la telemetria anonima con tracciamento di lignaggio `parent_id`.
+7. **[Integrazione continua: la fucina Furnace](./ci/1.md)** — Test istantanei su rootfs simulati e collaudo end-to-end su 10 snapshot Proxmox VE.

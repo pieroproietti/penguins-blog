@@ -74,12 +74,6 @@ const config = {
         items: [
           {
             type: 'docSidebar',
-            sidebarId: 'guiSidebar',
-            position: 'left',
-            label: 'gui',
-          },
-          {
-            type: 'docSidebar',
             sidebarId: 'eggsSidebar',
             position: 'left',
             label: 'eggs',
@@ -133,8 +127,8 @@ const config = {
                 to: '/docs/chef',
               },
               {
-                label: 'GUI guide',
-                to: '/docs/gui',
+                label: 'Wizard guide',
+                to: '/docs/eggs/wizard',
               },
               {
                 label: 'Eggs users\' guide (Legacy)',

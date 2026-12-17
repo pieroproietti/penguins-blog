@@ -8,9 +8,9 @@ import Translations from '@site/src/components/Translations';
 
 # Manifestum: un famoso dialogo...
 
-C'è un momento, nella vita di ogni amministratore di sistemi o sviluppatore di Linux, in cui ci si guarda intorno e ci si rende conto che la macchina su cui si sta lavorando non è più un semplice aggregato di pacchetti: è diventata un habitat. 
+C'è un momento, nella vita di ogni amministratore di sistemi o sviluppatore di Linux, in cui ci si guarda intorno e ci si rende conto che la macchina su cui si sta lavorando non è più un semplice aggregato di pacchetti: è diventata un habitat.
 
-È una casa costruita nel tempo, fatta di scorciatoie da tastiera, script su misura, configurazioni di rete e un'anima che rispecchia esattamente il modo di pensare di chi la usa. 
+È una casa costruita nel tempo, fatta di scorciatoie da tastiera, script su misura, configurazioni di rete e un'anima che rispecchia esattamente il modo di pensare di chi la usa.
 
 Ed è proprio da questa consapevolezza che, seduti virtualmente attorno a un tavolo a discutere di come funzioni la materia e la forma dei sistemi operativi, troviamo **Salviati**, **Sagredo** e **Simplicio**:
 
@@ -29,7 +29,7 @@ Ed è proprio da questa consapevolezza che, seduti virtualmente attorno a un tav
 «E quale sarebbe dunque l'artifizio per sottrarsi a una legge così radicata?»
 
 **Salviati:**  
-«Non un artifizio, ma un processo biologico. Si parte dal basso, da una base minima e pulita capace di riprodursi — la `naked` — in cui risiede già il motore della trasformazione. Da lì, un organo saggio come `eggs` osserva il sistema vivo, lo decodifica e lo comprime in un guscio portatile, un'immagine ibrida che può viaggiare ovunque. La Mente orchestra, il Braccio esegue vicino al metallo, e l'habitat torna a fiorire identico su qualsiasi macchina.»
+«Non un artifizio, ma un processo biologico. Si parte dal basso, da una base minima e pulita capace di riprodursi — la `naked` — in cui risiede già il motore della trasformazione. Da lì, un organo essenziale e autosufficiente come `eggs` osserva il sistema vivo, ne decodifica le capacità e lo comprime in un guscio portatile, un'immagine ibrida che può viaggiare ovunque e schiudersi identica su qualsiasi macchina.»
 
 ---
 

@@ -15,30 +15,30 @@ const sidebars = {
     },
     {
       type: 'category',
-      label: 'Il Libro di Penguins\' Eggs',
+      label: 'Il libro di Penguins\' Eggs',
       collapsed: false,
       items: [
-        { type: 'ref', id: 'no-matter/1', label: 'Cap. 1: L\'anatomia di un organismo vivente' },
-        { type: 'ref', id: 'no-matter/2', label: 'Cap. 2: Supporto architetturale' },
-        { type: 'ref', id: 'no-matter/3', label: 'Cap. 3: La naked e penguins-chef' },
-        { type: 'ref', id: 'no-matter/4', label: 'Cap. 4: Gli strumenti del mestiere' },
-        { type: 'ref', id: 'no-matter/5', label: 'Cap. 5: Guide pratiche e flussi' },
+        { type: 'ref', id: 'no-matter/1', label: 'Cap. 1: l\'anatomia di un organismo vivente' },
+        { type: 'ref', id: 'no-matter/2', label: 'Cap. 2: il mare magnum e le nicchie ecologiche' },
+        { type: 'ref', id: 'no-matter/3', label: 'Cap. 3: la naked e Penguins Chef' },
+        { type: 'ref', id: 'no-matter/4', label: 'Cap. 4: gli organi specializzati' },
+        { type: 'ref', id: 'no-matter/5', label: 'Cap. 5: il ciclo vitale e i flussi' },
       ],
     },
     {
       type: 'category',
-      label: 'Manuali della triade',
+      label: 'Manuali della suite statica',
       collapsed: false,
       items: [
-        { type: 'ref', id: 'gui/index', label: '1. Penguins GUI (Desktop)' },
-        { type: 'ref', id: 'chef/index', label: '2. Penguins Chef (Ricette YAML)' },
-        { type: 'ref', id: 'eggs/index', label: '3. Penguins\' Eggs (Motore CLI)' },
+        { type: 'ref', id: 'eggs/index', label: '1. Penguins\' Eggs (motore CLI)' },
+        { type: 'ref', id: 'eggs/wizard', label: '2. Penguins Wizard (cruscotto TUI)' },
+        { type: 'ref', id: 'chef/index', label: '3. Penguins Chef (ricette YAML)' },
       ],
     },
     {
       type: 'doc',
       id: 'eggs-users-guide',
-      label: 'Eggs users\' guide (Legacy)',
+      label: 'Eggs users\' guide (legacy)',
     },
   ],
 
@@ -53,11 +53,11 @@ const sidebars = {
       id: 'no-matter/no-matter',
       label: 'Premessa: No Matter',
     },
-    { type: 'doc', id: 'no-matter/1', label: 'Cap. 1: L\'anatomia di un organismo vivente' },
-    { type: 'doc', id: 'no-matter/2', label: 'Cap. 2: Supporto architetturale' },
-    { type: 'doc', id: 'no-matter/3', label: 'Cap. 3: La naked e penguins-chef' },
-    { type: 'doc', id: 'no-matter/4', label: 'Cap. 4: Gli strumenti del mestiere' },
-    { type: 'doc', id: 'no-matter/5', label: 'Cap. 5: Guide pratiche e flussi' },
+    { type: 'doc', id: 'no-matter/1', label: 'Cap. 1: l\'anatomia di un organismo vivente' },
+    { type: 'doc', id: 'no-matter/2', label: 'Cap. 2: il mare magnum e le nicchie ecologiche' },
+    { type: 'doc', id: 'no-matter/3', label: 'Cap. 3: la naked e Penguins Chef' },
+    { type: 'doc', id: 'no-matter/4', label: 'Cap. 4: gli organi specializzati' },
+    { type: 'doc', id: 'no-matter/5', label: 'Cap. 5: il ciclo vitale e i flussi' },
   ],
 
   eggsSidebar: [
@@ -72,8 +72,8 @@ const sidebars = {
       collapsed: false,
       items: [
         { type: 'doc', id: 'eggs/manifestum', label: 'Manifestum: un famoso dialogo' },
-        { type: 'doc', id: 'eggs/1', label: 'Genesi e filosofia di eggs' },
-        { type: 'doc', id: 'eggs/2', label: 'La triade: Eggs, Chef e GUI' },
+        { type: 'doc', id: 'eggs/1', label: 'Genesi e filosofia di Eggs' },
+        { type: 'doc', id: 'eggs/2', label: 'La triade: Eggs, Chef e Wizard' },
       ],
     },
     {
@@ -82,8 +82,8 @@ const sidebars = {
       collapsed: false,
       items: [
         { type: 'doc', id: 'eggs/quickstart', label: 'Guida rapida: in 5 passi' },
+        { type: 'doc', id: 'eggs/wizard', label: 'Wizard: il cruscotto TUI' },
         { type: 'doc', id: 'eggs/reference', label: 'Riferimento dei comandi (CLI)' },
-        { type: 'doc', id: 'eggs/coexist', label: 'Avvio multiplo con Krill Coexist' },
         { type: 'doc', id: 'eggs/fixit', label: 'Chromebook e FixIt!' },
       ],
     },
@@ -92,21 +92,19 @@ const sidebars = {
       label: '3. Architettura interna e sviluppo',
       collapsed: false,
       items: [
-        { type: 'doc', id: 'eggs/architecture/1', label: '1. Panoramica: mente, braccio e tecnico' },
-        { type: 'doc', id: 'eggs/architecture/2', label: '2. Compilazione e pacchettizzazione' },
-        { type: 'doc', id: 'eggs/architecture/5', label: '3. Il navigatore (parser)' },
-        { type: 'doc', id: 'eggs/architecture/6', label: '4. L\'ingegnere (planner)' },
-        { type: 'doc', id: 'eggs/architecture/3', label: '5. Il braccio in C (oa)' },
-        { type: 'doc', id: 'eggs/architecture/4', label: '6. Il tecnico in Go (coa ell)' },
-        { type: 'doc', id: 'eggs/architecture/7', label: '7. L\'installatore (Krill e Calamares)' },
-        { type: 'doc', id: 'eggs/architecture/8', label: '8. Il server MCP (agenti IA)' },
-        { type: 'doc', id: 'eggs/ci/1', label: '9. Integrazione continua (CI)' },
+        { type: 'doc', id: 'eggs/architecture/1', label: '1. Panoramica: la suite in Go puro' },
+        { type: 'doc', id: 'eggs/architecture/2', label: '2. Rilevamento e assi ortogonali' },
+        { type: 'doc', id: 'eggs/architecture/3', label: '3. Motore sys, OverlayFS ed Eternit' },
+        { type: 'doc', id: 'eggs/architecture/4', label: '4. Pipeline di rimasterizzazione' },
+        { type: 'doc', id: 'eggs/architecture/5', label: '5. Krill, Calamares e SELinux' },
+        { type: 'doc', id: 'eggs/architecture/6', label: '6. Server MCP e telemetria Census' },
+        { type: 'doc', id: 'eggs/ci/1', label: '7. Integrazione continua (Furnace)' },
       ],
     },
     {
       type: 'ref',
       id: 'eggs-users-guide',
-      label: 'Eggs users\' guide (Legacy)',
+      label: 'Eggs users\' guide (legacy)',
     },
   ],
 
@@ -119,40 +117,17 @@ const sidebars = {
     {
       type: 'doc',
       id: 'chef/quickstart-e-cli',
-      label: 'Quickstart e CLI Reference',
+      label: 'Guida rapida e riferimento CLI',
     },
     {
       type: 'doc',
       id: 'chef/ricette-e-costumi',
-      label: 'Ricette, Categorie e Costumi',
+      label: 'Ricette, categorie e costumi',
     },
     {
       type: 'doc',
       id: 'chef/architettura-e-contratto',
-      label: 'Architettura e Contratto',
-    },
-  ],
-
-  guiSidebar: [
-    {
-      type: 'doc',
-      id: 'gui/index',
-      label: 'Introduzione a Penguins GUI',
-    },
-    {
-      type: 'doc',
-      id: 'gui/funzionalita-e-remastering',
-      label: 'Rimasterizzazione e strumenti',
-    },
-    {
-      type: 'doc',
-      id: 'gui/chef-in-gui',
-      label: 'Cook: Chef dentro la GUI',
-    },
-    {
-      type: 'doc',
-      id: 'gui/architettura-e-sviluppo',
-      label: 'Architettura e sviluppo',
+      label: 'Architettura e contratto',
     },
   ],
 

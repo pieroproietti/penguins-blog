@@ -1,51 +1,49 @@
 ---
 sidebar_position: 1
 title: Introduzione a Penguins Chef
-description: Il motore dichiarativo a ricette YAML per plasmare il proprio sistema Linux partendo da una base naked.
+description: Il motore dichiarativo a ricette YAML integrato nella suite penguins-eggs per plasmare sistemi Linux su misura partendo da una base naked.
 ---
 
 import Translations from '@site/src/components/Translations';
 
 <Translations />
 
-# Penguins Chef: Cucinare il proprio Linux, ricetta per ricetta 👨‍🍳🐧
+# 👨‍🍳 Penguins Chef: cucinare il proprio Linux, ricetta per ricetta
 
 Spesso chi crea una *respin* o allestisce un sistema Linux su misura compie il percorso al contrario: parte da una ISO "completa" preparata da altri e passa ore a rimuovere software indesiderato, ripulire configurazioni e sperare di non aver spezzato qualche dipendenza nascosta.
 
-È un approccio faticoso e poco pulito. La via organica di `penguins-eggs` ribalta il paradigma: **partire dal basso**, ovvero da un sistema essenziale a sola riga di comando (**`naked`**), e aggiungere esclusivamente ciò che serve, in modo chiaro, controllabile e ripetibile.
+La via organica di `penguins-eggs` ribalta il paradigma: **partire dal basso**, ovvero da un sistema essenziale a sola riga di comando (**`naked`**), e aggiungere esclusivamente ciò che serve, in modo chiaro, controllabile e ripetibile.
 
-Per questo è nato **`penguins-chef`** (invocato da terminale con il comando **`chef`**): il compagno culinario leggero, modulare e deterministico per forgiare sistemi Linux su misura.
+Per questo motivo **`penguins-chef`** (invocato da terminale con il comando **`chef`**) è parte integrante della suite statica distribuita da [`eggs-setup`](../eggs/quickstart.md): un singolo eseguibile in Go puro (`CGO_ENABLED=0`, `src/chef/`) a zero dipendenze esterne, progettato per forgiare sistemi Linux su misura.
 
 ---
 
 ## 🎯 I tre pilastri di Penguins Chef
 
-Invece di appoggiarsi a pesanti infrastrutture di *configuration management* (come Ansible, Puppet o Chef, che richiedono runtime Python/Ruby o agenti in background), `penguins-chef` è un **singolo binario Go autonomo a zero dipendenze** fondato su tre pilastri:
+Invece di appoggiarsi a pesanti infrastrutture di *configuration management* (che richiedono Python, Ruby o demoni residenti), `chef` si fonda su tre principi essenziali:
 
-1. **Partenza `naked`:** Si inizia da una base minima capace di riprodursi (con `eggs` già a bordo), priva di ambienti grafici preimpostati o *bloatware*.
-2. **Modularità totale:** Attraverso ricette YAML dichiarative (`version: 1`), si installa solo ciò che si desidera: Display Manager (`dm`), Desktop Environment (`de`), strumenti di sviluppo, grafica, multimedia e ufficio.
-3. **Personalizzazione sartoriale (`costumes`):** Si definiscono sfondi, temi, configurazioni utente e overlay di sistema (`sysroot`) in modo pulito, atomico e replicabile su più famiglie di distribuzioni.
+1. **Partenza `naked`:** si inizia da una base minima già dotata di `eggs`, `chef` e `wizard`, priva di ambienti grafici preimpostati o *bloatware*.
+2. **Composizione multi-ricetta:** attraverso ricette YAML dichiarative (`version: 1`) indicizzate per gestore pacchetti (`apt`, `pacman`, `dnf`, `zypper`, `apk`), si combinano in un'unica transazione Display Manager (`dm`), Desktop Environment (`de`), strumenti di sviluppo, applicazioni e *costumes* completi (`chef colibri devel calamares` oppure tramite il selettore interattivo TUI).
+3. **Personalizzazione sartoriale (`costumes` e `sysroot`):** sfondi, temi, scheletri utente (`/etc/skel`) e configurazioni di sistema vengono applicati tramite overlay `sysroot/` atomici e replicabili su tutte le famiglie Linux supportate.
 
 ---
 
-## 🔍 Perché non agire mai alla cieca: il Dry-Run
+## 🔍 Trasparenza assoluta: generazione dello script POSIX (`--script`)
 
-Uno dei principi cardine di `penguins-chef` è la **trasparenza preventiva**. Prima di modificare un singolo file o invocare il gestore pacchetti, puoi sempre ispezionare il piano di esecuzione completo con il flag `--dry-run`, **senza bisogno dei privilegi di root**:
+Uno dei principi cardine di `chef` è **non agire mai alla cieca**. Prima di installare un singolo pacchetto o toccare un file di configurazione, puoi ispezionare o salvare l'esatto script shell POSIX d'installazione con `-s` (`--script`), **senza bisogno dei privilegi di root** — anche simulando un altro gestore pacchetti o sistema di init con `-t` (`--target`):
 
 ```bash
-chef apply ~/.chef/recipes/dm/lightdm.yaml --dry-run
-```
+# Genera su stdout lo script d'installazione per la macchina corrente
+chef -s colibri calamares
 
-Il motore analizza lo stato reale della macchina (o simula quello di un'altra distribuzione tramite `--family`) e mostra passo dopo passo:
-- i repository che verrebbero configurati;
-- la verifica preliminare della disponibilità dei pacchetti nei canali ufficiali;
-- i pacchetti mancanti che verrebbero installati in un'unica transazione;
-- i file di configurazione, l'hostname, i servizi di avvio e gli overlay `sysroot`.
+# Genera lo script POSIX mirato a un sistema Alpine Linux (apk + openrc)
+chef -s base -t apk:openrc
+```
 
 ---
 
-## 🗺️ Esplora la documentazione di Chef
+## 🗺️ Esplora il manuale di Chef
 
-- **[Quickstart e Command Reference (`chef`)](./3-quickstart-e-cli.md):** Guida pratica dall'installazione del binario `chef` e la prima esecuzione di `chef get` fino alla produzione della ISO con `eggs remaster`, con l'elenco completo dei comandi CLI.
-- **[Struttura delle Ricette, Categorie e Costumi](./2-ricette-e-costumi.md):** L'organizzazione FreeDesktop dell'albero `recipes/`, la composizione DRY con `include`, gli overlay `sysroot` e come scrivere le proprie ricette personalizzate.
-- **[Architettura e Contratto di Esecuzione](./1-architettura-e-contratto.md):** Come funziona il motore interno, la pipeline verificabile in 8 passi, il supporto multi-famiglia e la gestione automatica dell'init system (`systemd` e `sysvinit`).
+- **[Guida rapida e riferimento CLI (`chef`)](./3-quickstart-e-cli.md)** — Dal selettore TUI multi-ricetta e la composizione da riga di comando fino alla produzione della ISO con `eggs produce`.
+- **[Ricette, categorie e costumi](./2-ricette-e-costumi.md)** — L'albero FreeDesktop `recipes/`, i profili per gestore pacchetti (`apt`, `pacman`, `dnf`, `zypper`, `apk`), le alternative `|`, la composizione `include` e gli overlay `sysroot`.
+- **[Architettura e contratto di esecuzione](./1-architettura-e-contratto.md)** — Come funziona il motore `src/chef/pkg/provision`, la pipeline idempotente di verifica pre/post-condizione e il supporto nativo a `systemd`, `openrc` e `sysvinit`.

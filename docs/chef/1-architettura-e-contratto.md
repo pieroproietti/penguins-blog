@@ -1,60 +1,51 @@
 ---
 sidebar_position: 4
-title: Architettura e Contratto
-description: Il contratto di esecuzione in 8 passi, i backend multi-distribuzione e la gestione automatica dell'init system in penguins-chef.
+title: Architettura e contratto di esecuzione
+description: La pipeline deterministica di src/chef/pkg/provision, la verifica pre e post-condizione, i 5 backend pacchetti e il supporto a systemd, openrc e sysvinit.
 ---
 
 import Translations from '@site/src/components/Translations';
 
 <Translations />
 
-# Architettura e Contratto di Esecuzione
+# Architettura e contratto di esecuzione
 
-`penguins-chef` esegue ricette autonome attraverso una pipeline rigorosa, deterministica e verificabile. A differenza dei gestori di configurazione tradizionali basati su checkpoint astratti, `chef` interroga sempre **lo stato reale del sistema vivo** prima e dopo ogni operazione.
-
----
-
-## ⚙️ Il Contratto di Esecuzione in 8 passi
-
-Ogni volta che viene invocato `chef apply`, il motore attraversa otto fasi sequenziali:
-
-1. **Read & Select (Lettura e Selezione):** Analizza lo schema YAML della ricetta (risolvendo ricorsivamente eventuali direttive `include`) e seleziona il profilo corrispondente alla famiglia della distribuzione ospite (o a quella indicata con `--family`).
-2. **Validate Profile (Validazione):** Verifica la coerenza sintattica e strutturale di tutte le definizioni prima di apportare qualsiasi modifica al sistema.
-3. **Configure Repositories (Repository):** Aggiunge i file di repository dichiarati (es. `.list` o `.sources` per APT) e aggiorna gli indici del gestore pacchetti.
-4. **Pre-check Packages (Verifica preliminare):** Controlla che **tutti** i pacchetti richiesti esistano effettivamente nei repository configurati *prima* di avviare l'installazione, prevenendo transazioni lasciate a metà.
-5. **Atomic Transaction (Transazione pacchetti):** Ispeziona i pacchetti già presenti sul sistema, installa esclusivamente quelli mancanti in un'unica transazione nativa e verifica l'esito per ciascun pacchetto.
-6. **Deploy Configuration Files (File di configurazione):** Confronta, scrive in modo atomico (tramite file temporaneo e rinomina nella stessa directory, con permessi predefiniti `0644`) e verifica i file di configurazione. Per sicurezza, le destinazioni che puntano a **symlink vengono rigorosamente rifiutate**.
-7. **Manage Hostname (Gestione nome host):** Quando dichiarato nella ricetta o nel costume, imposta e verifica l'hostname di sistema aggiornando atomicamente `/etc/hosts` per la risoluzione locale in loopback.
-8. **Manage Services & Sysroot (Servizi e Overlay):** Abilita e verifica i servizi di avvio (senza avviarli forzatamente durante il provisioning) e sincronizza la directory sorgente `sysroot/` della ricetta sopra `/` preservando permessi e metadati, senza **mai cancellare** file preesistenti sul sistema.
-
-> **Nota sull'idempotenza:** Rieseguire `sudo chef apply` con la stessa ricetta è un'operazione idempotente. Il motore rileva che pacchetti, file e servizi sono già conformi allo stato desiderato senza ripetere operazioni ridondanti.
+Il motore interno di `penguins-chef` (`src/chef/pkg/provision/`) compila una o più ricette YAML in un piano tipizzato (`provision.Plan`) privo di interpolazioni shell arbitrarie: durante l'esecuzione diretta (`HostRunner`), ogni comando viene passato direttamente all'eseguibile di sistema come vettore di argomenti, interrogando **lo stato reale della macchina** prima e dopo ogni singolo passo.
 
 ---
 
-## 🌍 Famiglie Supportate e Gestori Pacchetti
+## ⚙️ Il contratto di esecuzione deterministico
 
-`penguins-chef` disaccoppia la definizione logica della ricetta dai comandi specifici di ciascuna famiglia Linux:
+Quando si esegue `chef <ricetta>...`, il motore `BuildMany` + `Plan.Execute` attraversa otto fasi rigorose e si arresta immediatamente al primo errore o post-condizione non soddisfatta:
 
-| Famiglia | Distribuzioni | Gestore Pacchetti | Preparazione e Verifica |
-| :--- | :--- | :--- | :--- |
-| **`debian`** | Debian, Ubuntu, Linux Mint | `apt-get` / `dpkg` | Aggiorna con `apt-get update --error-on=any`, verifica disponibilità con `apt-cache policy` e stato con `dpkg-query` (init `systemd`). |
-| **`devuan`** | Devuan | `apt-get` / `dpkg` | Come Debian, ma con rilevamento e gestione nativa `sysvinit` (`/etc/init.d`) ed esclusione automatica dei pacchetti `systemd`. |
-| **`openkylin`** | openKylin | `apt-get` / `dpkg` | Profilo dedicato basato su APT/dpkg per l'ecosistema desktop openKylin (incluso UKUI). |
-| **`archlinux`** | Arch Linux, Manjaro | `pacman` | Sincronizza con `pacman -Syu --noconfirm` (evitando *partial upgrade*), verifica con `pacman -Si` e installa con `pacman -S --needed`. |
-| **`fedora`** | Fedora | `dnf` (incluso DNF5) | Aggiorna cache con `dnf --refresh makecache`, interroga disponibilità con `dnf repoquery --available` e installa con `dnf install -y`. |
-| **`opensuse`** | openSUSE Tumbleweed / Leap | `zypper` / `rpm` | Aggiorna con `zypper --non-interactive refresh`, ricerca esatta XML nei repository e verifica installazione tramite `rpm`. |
+1. **Risoluzione e fusione (`Resolve` & `BuildMany`):** risolve ricorsivamente la catena di `include` (rilevando eventuali cicli), normalizza i profili (`<pkg>` + `<pkg>:<init>`) e fonde più ricette in un unico piano coerente deduplicando pacchetti, file, servizi e `sysroot`.
+2. **Preflight di sicurezza (prima di qualsiasi modifica):** verifica la presenza nel `PATH` degli strumenti richiesti (`apt-get`/`pacman`/`dnf`/`zypper`/`apk`, `systemctl`/`rc-update`, `rsync`, `hostnamectl`) e convalida tutte le destinazioni su disco: **i percorsi `files` che puntano a symlink o directory vengono rifiutati preventivamente** prima ancora di toccare repository o pacchetti.
+3. **Configurazione repository e aggiornamento indici:** scrive atomicamente eventuali file `repositories` e aggiorna i metadati del gestore pacchetti.
+4. **Verifica disponibilità e risoluzione alternative (`|`):** controlla nei repository che **tutti** i pacchetti richiesti esistano prima di iniziare l'installazione e risolve le espressioni `pkgA | pkgB` scegliendo il primo pacchetto disponibile.
+5. **Transazione atomica dei pacchetti:** filtra i pacchetti già installati, installa quelli mancanti in un'unica transazione non interattiva (`DEBIAN_FRONTEND=noninteractive`, `--noconfirm`, `-y`) e verifica a posteriori l'effettiva installazione di ciascun pacchetto.
+6. **Scrittura atomica dei file (`0644`):** confronta il contenuto attuale, scrive solo i file mancanti o differenti tramite file temporaneo + rinomina nella stessa directory e rilegge il risultato per confermare la post-condizione.
+7. **Gestione hostname:** se specificato, aggiorna e verifica il nome host del sistema e allinea atomicamente `/etc/hosts` per la risoluzione locale.
+8. **Servizi, target e overlay `sysroot`:** abilita i servizi per il prossimo avvio (**senza avviarli forzatamente** durante la cucina, sostituendo in modo pulito l'alias `display-manager` su `pacman` e `zypper`), imposta `default_target` (es. `graphical.target`) e copia gli alberi `sysroot/` sopra `/` con `rsync` preservando permessi, ACL ed xattr **senza mai cancellare** file preesistenti.
+
+> [!NOTE] Idempotenza reale e doppia uscita (`Execute` / `Script`)
+> Rieseguire `chef` con le stesse ricette è completamente idempotente: il motore non si fida di file di stato precedenti, ma ricontrolla dal vivo pacchetti, file e servizi saltando ciò che è già conforme. Lo stesso identico oggetto `provision.Plan` alimenta sia l'esecuzione diretta su host sia il generatore di script shell POSIX (`chef -s`).
 
 ---
 
-## ⚡ Gestione dell'Init System: la regola dei 2 casi
+## 🌍 I 5 backend pacchetti e i 3 sistemi di init
 
-Nello sviluppo di `penguins-chef` è stata eliminata ogni complessità artificiale legata al sistema di init. Il panorama reale delle distribuzioni supportate si riassume in due soli casi:
+`chef` condivide il rilevamento del gestore pacchetti con `src/detect/` di `eggs` e supporta nativamente tutte le principali famiglie Linux (`glibc` e `musl`):
 
-1. **`systemd` (Standard predefinito):** Utilizzato da Arch Linux, Fedora, openSUSE, Debian, Ubuntu e Manjaro. I servizi vengono abilitati e verificati tramite `systemctl` (`is-enabled` / `enable`) e il target predefinito tramite `systemctl set-default` (es. `graphical.target`).
-2. **`sysvinit` (Devuan):** L'eccezione storica non-systemd supportata nativamente. Su Devuan, gli script in `/etc/init.d` vengono configurati direttamente da APT durante l'installazione dei pacchetti; i pacchetti specifici di systemd (come `systemd-timesyncd` o `systemd-resolved`) e le chiamate a `systemctl` vengono **esclusi automaticamente** dal motore per garantire zero attriti.
+| Chiave profilo | Distribuzioni tipiche | Verifica disponibilità e installazione |
+| :--- | :--- | :--- |
+| **`apt`** | Debian, Devuan, Ubuntu, Linux Mint, openKylin | `apt-get update`, verifica con `apt-cache` e stato con `dpkg-query`, installazione non interattiva con `apt-get install -y`. |
+| **`pacman`** | Arch Linux, Manjaro, CachyOS, Garuda, BigLinux | Sincronizzazione `pacman -Syu --noconfirm`, verifica con `pacman -Si` e installazione con `pacman -S --noconfirm --needed`. |
+| **`dnf`** | Fedora, RHEL, Rocky, AlmaLinux, openEuler | `dnf makecache`, verifica disponibilità con `dnf repoquery` / `rpm -q` e installazione con `dnf install -y` (incluso supporto alternative `\|`). |
+| **`zypper`** | openSUSE Tumbleweed e Leap | `zypper --non-interactive refresh`, verifica nei repository + `rpm -q` e installazione non interattiva. |
+| **`apk`** | Alpine Linux (`musl`) | `apk update`, verifica con `apk search`/`apk info -e` e installazione con `apk add`. |
 
-### Rilevamento diretto a runtime (`sd_booted`)
-
-Non è mai necessario specificare un parametro `--init`:
-- **Sulla macchina reale**, `chef` controlla direttamente l'esistenza della directory `/run/systemd/system`: se è presente usa `systemd`, altrimenti adotta `sysvinit`.
-- **In simulazione cross-family (`--dry-run --family ...`)**, ogni famiglia adotta automaticamente il proprio init nativo (`systemd` per Arch, Fedora, openSUSE, Debian; `sysvinit` per Devuan).
+### Rilevamento automatico dell'init system (`systemd`, `openrc`, `sysvinit`)
+Sulla macchina reale non occorre mai specificare il sistema di init:
+- **`systemd`:** rilevato tramite `/run/systemd/system`; gestisce servizi e target con `systemctl` e l'hostname con `hostnamectl`.
+- **`openrc` (Alpine Linux):** rilevato automaticamente (e selezionato di default per `-s -t apk`); abilita e verifica i servizi nei runlevel con `rc-update`.
+- **`sysvinit` (Devuan):** esclude automaticamente i sottoprofili `:systemd` e le chiamate a `systemctl`, affidando gli script `/etc/init.d` ai pacchetti nativi.

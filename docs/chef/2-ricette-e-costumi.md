@@ -1,113 +1,121 @@
 ---
 sidebar_position: 3
-title: Ricette, Categorie e Costumi
-description: Come sono organizzate le ricette YAML di penguins-chef, la composizione con include e la creazione di costumi personalizzati.
+title: Ricette, categorie e costumi
+description: Struttura del catalogo recipes/, profili per gestore pacchetti (apt, pacman, dnf, zypper, apk), alternative con pipe, include e overlay sysroot.
 ---
 
 import Translations from '@site/src/components/Translations';
 
 <Translations />
 
-# Struttura delle Ricette, Categorie e Costumi
+# Ricette, categorie e costumi
 
-In `penguins-chef` cade la vecchia dicotomia tra "costumi" e "accessori": **ogni elemento è una ricetta YAML autonoma**. La complessità non nasce da costrutti speciali, ma dalla composizione ordinata di ricette semplici tramite la direttiva `include`.
+In `penguins-chef` non esistono costrutti speciali che separano i "costumi" dalle singole applicazioni: **ogni elemento è una ricetta YAML autonoma (`version: 1`)**. Gli ambienti completi nascono dalla composizione ordinata di ricette semplici tramite la direttiva `include` (o combinando più ricette direttamente sulla riga di comando di `chef`).
 
 ---
 
-## 📂 L'Albero delle Ricette (`recipes/`)
+## 📂 L'albero del catalogo (`recipes/`)
 
-Il repository delle ricette (scaricato localmente in `~/.chef/recipes`) segue rigorosamente le specifiche **FreeDesktop** per le categorie applicative, affiancate dalle definizioni per gli ambienti grafici e i profili completi:
+Il catalogo ufficiale (incorporato in `src/chef/recipes/` e sincronizzato localmente in `~/.chef/recipes`) adotta le categorie standard **FreeDesktop**, affiancate dalle basi di sistema, dai Display Manager, dai Desktop Environment e dai *costumes*:
 
 ```text
 recipes/
-├── base/          # Configurazioni di base e utilità essenziali di sistema
-├── de/            # Desktop Environment vanilla (plasma, xfce4, gnome, mate, cinnamon, lxqt...)
+├── base/          # Configurazioni di base e utilità essenziali (base.yaml)
+├── de/            # Desktop Environment vanilla (xfce4, plasma, gnome, mate, cinnamon, lxqt...)
 ├── dm/            # Display Manager (lightdm, gdm, sddm)
-├── costumes/      # Ambienti completi personalizzati (colibri, albatros, duck, eagle...)
+├── costumes/      # Ambienti completi personalizzati (albatros, colibri, duck, eagle, sparrow, swallow...)
 │   └── colibri/
 │       ├── colibri.yaml
 │       └── sysroot/
-├── development/   # Compilatori, linguaggi e IDE (golang, vscode, devel)
+├── development/   # Compilatori, linguaggi e strumenti di sviluppo (devel, golang, vscode...)
 ├── education/     # Software didattico ed educativo
 ├── game/          # Giochi e intrattenimento
-├── graphics/      # Grafica e fotoritocco (gimp)
-├── multimedia/    # Audio, video e produzione musicale (vlc, music-pro)
+├── graphics/      # Grafica e fotoritocco (gimp...)
+├── multimedia/    # Audio, video e produzione multimediale (vlc...)
 ├── network/       # Browser e strumenti di rete
-├── office/        # Suite per l'ufficio e produttività (libreoffice)
+├── office/        # Suite per l'ufficio e produttività (libreoffice...)
 ├── settings/      # Strumenti di configurazione
-├── system/        # Utilità di sistema a basso livello
+├── system/        # Componenti di sistema (calamares...)
 └── utility/       # Accessori per l'uso quotidiano
 ```
 
 ---
 
-## 🧩 Composizione Esplicita (`include`) e `sysroot`
+## 🧩 Profili per gestore pacchetti, `:init` e alternative (`|`)
 
-Per rispettare il principio **DRY** (*Don't Repeat Yourself*), una ricetta può includere altre ricette. Un **costume** completo come `colibri.yaml` non duplica le liste dei pacchetti di sistema o di XFCE: include la ricetta `base`, il Display Manager `lightdm`, il Desktop Environment `xfce4` e aggiunge esclusivamente i propri plugin specifici e la propria cartella `sysroot`:
+Coerentemente con `src/detect/` di `eggs`, le ricette non si legano ai nomi effimeri delle singole derivate, ma usano come chiavi di `profiles` i **cinque gestori di pacchetti canonici**, con sottoprofili opzionali `:<init>` per isolare i servizi specifici di `systemd`, `openrc` o `sysvinit`:
+
+- **Chiavi gestore pacchetti:** `apt`, `pacman`, `dnf`, `zypper`, `apk`.
+- **Sottoprofili `:init` opzionali:** `apt:systemd`, `apt:sysvinit`, `apk:openrc`, ecc. (uniti automaticamente al profilo base del gestore pacchetti quando l'init corrisponde).
+- **Alternative di pacchetto (`pkgA | pkgB`):** quando distribuzioni che condividono lo stesso gestore pacchetti chiamano un pacchetto in modo diverso (ad esempio Fedora fornisce `wget2-wget` mentre openEuler fornisce `wget`, entrambe sotto `dnf`), la sintassi `wget2-wget | wget` istruisce `chef` a interrogare i repository e selezionare automaticamente il primo candidato disponibile.
+
+---
+
+## 🪶 Composizione con `include` e overlay `sysroot/`
+
+Ecco la ricetta reale del costume **`colibri`** (`recipes/costumes/colibri/colibri.yaml`), che compone `base`, `lightdm` e `xfce4` senza duplicare una sola lista di pacchetti base:
 
 ```yaml
 version: 1
-name: colibri-desktop
+name: colibri
+description: Lightweight XFCE desktop with LightDM and Whisker Menu
 hostname: colibri
+
 include:
   - ../../base/base.yaml
   - ../../dm/lightdm.yaml
   - ../../de/xfce4.yaml
+
 sysroot: sysroot
+
 profiles:
-  debian:
+  apt:
     packages:
       - xfce4-whiskermenu-plugin
       - xfce4-pulseaudio-plugin
-  archlinux:
+
+  pacman:
     packages:
       - xfce4-whiskermenu-plugin
       - xfce4-pulseaudio-plugin
-  fedora:
+
+  dnf:
     packages:
       - xfce4-whiskermenu-plugin
       - xfce4-pulseaudio-plugin
-  opensuse:
+
+  zypper:
     packages:
       - xfce4-whiskermenu-plugin
       - xfce4-pulseaudio-plugin
-      - pipewire
-      - pipewire-pulseaudio
-      - wireplumber
 ```
 
-### Come funziona `sysroot/` (Overlay della ricetta, non un chroot)
-La sottocartella `sysroot/` (personalizzabile da CLI anche con `--sysroot`) **non è un ambiente chroot di destinazione**, bensì l'**overlay sorgente della ricetta** che specchia la gerarchia della radice `/` del sistema (ad esempio `sysroot/etc/skel/`, `sysroot/usr/share/backgrounds/`). Durante l'applicazione della ricetta, `chef` copia i file contenuti in `sysroot/` sopra il filesystem vivo `/`, mantenendo permessi e attributi, sovrascrivendo solo i file dichiarati nell'overlay e **senza mai cancellare** file preesistenti sul sistema ospite.
+### Come funziona `sysroot/` (overlay sorgente, non un chroot)
+La cartella `sysroot/` dichiarata nella ricetta **non è una directory chroot di destinazione**, ma l'**albero sorgente di file statici** che rispecchia la gerarchia di `/` (ad esempio `sysroot/etc/skel/.config/`, `sysroot/usr/share/backgrounds/`). Durante la cucina, `chef` sincronizza `sysroot/` sopra `/` tramite `rsync` preservando permessi, ACL ed xattr, sovrascrivendo i soli file presenti nell'overlay e **senza mai cancellare** file preesistenti sul sistema ospite.
 
 ---
 
-## 🎸 Scrivere una ricetta su misura (anche con l'aiuto dell'IA)
+## 🎸 Scrivere una ricetta personalizzata
 
-Grazie alla linearità dello schema YAML di `penguins-chef`, chiunque può creare nuove ricette tematiche o chiedere a un assistente IA (istruito tramite il file [`llms.txt`](https://penguins-eggs.net/llms.txt)) di generarne una.
-
-Ecco gli elementi supportati all'interno di ciascun profilo distribuzione (`debian`, `devuan`, `archlinux`, `fedora`, `opensuse`, `openkylin`):
-
-- **`repositories`**: lista di file `{path, content}` da configurare prima dell'installazione dei pacchetti.
-- **`packages`**: elenco dei pacchetti nativi della distribuzione da verificare e installare.
-- **`files`**: file di configurazione `{path, content}` scritti atomicamente con permessi `0644`.
-- **`services`**: unità di servizio (es. `lightdm.service`) da abilitare all'avvio.
-- **`default_target`**: target di avvio predefinito (es. `graphical.target`).
-
-### Esempio: Workstation Audio a bassa latenza (`music-pro.yaml`)
+Ogni profilo all'interno di `profiles:` accetta cinque campi dichiarativi:
+- **`repositories`**: lista di file `{path, content}` da scrivere prima di aggiornare gli indici dei pacchetti.
+- **`packages`**: lista di pacchetti nativi (o alternative `pkgA | pkgB`) da verificare e installare.
+- **`files`**: file di configurazione `{path, content}` scritti in modo atomico con permessi `0644`.
+- **`services`**: servizi da abilitare per il boot successivo (es. `lightdm.service` o `lightdm` su OpenRC).
+- **`default_target`**: target predefinito di avvio su systemd (es. `graphical.target`).
 
 ```yaml
 version: 1
 name: music-pro
-description: "Workstation audio professionale a bassa latenza con PipeWire e Ardour"
+description: "Workstation audio a bassa latenza con PipeWire e Ardour"
 profiles:
-  debian:
+  apt:
     packages:
       - pipewire
       - pipewire-audio
       - wireplumber
       - ardour
       - qjackctl
-      - guitarix
     files:
       - path: /etc/security/limits.d/99-audio.conf
         content: |
@@ -116,4 +124,4 @@ profiles:
           @audio - nice -20
 ```
 
-Una volta salvato il file in `recipes/multimedia/music-pro.yaml`, basta simularlo con `chef apply recipes/multimedia/music-pro.yaml --dry-run` e applicarlo con `sudo chef apply` (oppure selezionarlo con un clic dal **Recipe Picker** di [`penguins-gui`](../gui/2-chef-in-gui.md)).
+Salva il file come `music-pro.yaml`, controlla lo script generato con `chef -s ./music-pro.yaml` e applicalo con `chef ./music-pro.yaml`.
