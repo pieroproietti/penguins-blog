@@ -1,154 +1,96 @@
 import React from 'react';
-import clsx from 'clsx';
 import styles from './styles.module.css';
 
-const FeatureList = [
-  {
-    title: 'AlmaLinux/EL9',
-    Svg: require('@site/static/img/almalinux.svg').default,
-    description: (
-      <>
-        <a href="/almalinux">&nbsp;AlmaLinux,&nbsp;</a>a RHEL clone
-      </>
-    ),
-  },
+const CENSUS_BASE_URL = 'https://penguins-eggs.net/api/census';
 
+const DistroList = [
   {
     title: 'Alpine Linux',
     Svg: require('@site/static/img/alpine.svg').default,
-    description: (
-      <>
-        <a href="/alpine">&nbsp;Alpine&nbsp;</a> a security-oriented, lightweight Linux distribution based on musl, libc, and busybox.
-      </>
-    ),
+    censusUrl: `${CENSUS_BASE_URL}?distro=alpine`,
   },
-
   {
     title: 'Arch Linux',
     Svg: require('@site/static/img/arch.svg').default,
-    description: (
-      <>
-        Adding<a href="/archlinux">&nbsp;Arch Linux&nbsp;</a>
-        was laborious, but it was possible, because the project started and evolved to be as universal as possible.
-      </>
-    ),
+    censusUrl: `${CENSUS_BASE_URL}?distro=arch`,
   },
-
   {
     title: 'Debian',
     Svg: require('@site/static/img/debian.svg').default,
-    description: (
-      <>
-        Penguins' eggs started on <a href="/debian">Debian</a> in 2017, it still supports Buster, Bullseye,
-        <a href="/debian">&nbsp;Debian&nbsp;</a>.
-      </>
-    ),
+    censusUrl: `${CENSUS_BASE_URL}?distro=debian`,
   },
-
   {
     title: 'Devuan',
     Svg: require('@site/static/img/devuan.svg').default,
-    description: (
-      <>
-        <a href="/devuan/">Devuan</a>:&nbsp;
-      </>
-    ),
+    censusUrl: `${CENSUS_BASE_URL}?distro=devuan`,
   },
-
   {
     title: 'Fedora',
     Svg: require('@site/static/img/fedora.svg').default,
-    description: (
-      <>
-      <a href="/fedora">Fedora</a>: It's your Operating System.
-      </>
-    ),
+    censusUrl: `${CENSUS_BASE_URL}?distro=fedora`,
   },
-
   {
-    title: 'Linux Mint/LMDE',
-    Svg: require('@site/static/img/linuxmint.svg').default,
-    description: (
-      <>
-        <a href="/linuxmint">&nbsp;Linux Mint</a> and virtually every Debian, Devuan and Ubuntu derivatives are supported. 
-      </>
-    ),
-  },
-
-  {
-    title: 'Manjaro/Biglinux',
+    title: 'Manjaro',
     Svg: require('@site/static/img/manjaro.svg').default,
-    description: (
-      <>
-        Penguins' eggs is part of community repo of <a href="/manjaro">Manjaro</a>.
-      </>
-    ),
+    censusUrl: `${CENSUS_BASE_URL}?distro=manjaro`,
   },
-
+  {
+    title: 'openEuler',
+    Svg: require('@site/static/img/openeuler.svg').default,
+    censusUrl: `${CENSUS_BASE_URL}?distro=openeuler`,
+  },
   {
     title: 'openKylin',
     Svg: require('@site/static/img/openkylin.svg').default,
-    description: (
-      <>
-        <a href="/openkylin">openKylin</a> is a community-driven desktop Linux operating system featuring the UKUI desktop environment.
-      </>
-    ),
+    censusUrl: `${CENSUS_BASE_URL}?distro=openkylin`,
   },
-
   {
     title: 'openSUSE',
     Svg: require('@site/static/img/opensuse.svg').default,
-    description: (
-      <>
-        <a href="/opensuse">openSUSE</a>, the makers' choice for sysadmins, developers and desktop users.
-      </>
-    ),
+    censusUrl: `${CENSUS_BASE_URL}?distro=opensuse-slowroll`,
   },
-
-  {
-    title: 'Rocky/EL9',
-    Svg: require('@site/static/img/rocky.svg').default,
-    description: (
-      <>
-        <a href="/rocky">Rocky Linux</a>, a RHEL clone.
-      </>
-    ),
-  },
-
   {
     title: 'Ubuntu',
     Svg: require('@site/static/img/ubuntu.svg').default,
-    description: (
-      <>
-        <a href="/ubuntu">Ubuntu</a> is fully supported: 
-        <a href="/ubuntu/noble/">&nbsp;noble</a>
-      </>
-    ),
+    censusUrl: `${CENSUS_BASE_URL}?distro=ubuntu`,
   },
 ];
 
-function Feature({Svg, title, description}) {
+const OtherDistros = {
+  title: 'Other distros supported',
+  Svg: require('@site/static/img/tux.svg').default,
+  censusUrl: `${CENSUS_BASE_URL}?#distro`,
+  badgeLabel: 'All distros on Census ↗',
+};
+
+function DistroItem({Svg, title, censusUrl, badgeLabel = 'Census ↗', featured = false}) {
   return (
-    <div className={clsx('col col--4')}>
-      <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" />
+    <a
+      href={censusUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${styles.distroCard} ${featured ? styles.otherDistrosCard : ''}`}
+      title={`${title} — View live usage on Penguins Eggs Census`}>
+      <div className={styles.iconWrapper}>
+        <Svg className={styles.distroSvg} role="img" aria-label={title} />
       </div>
-      <div className="text--center padding-horiz--md">
-        <h3>{title}</h3>
-        <p>{description}</p>
-      </div>
-    </div>
+      <span className={styles.distroName}>{title}</span>
+      <span className={styles.censusBadge}>{badgeLabel}</span>
+    </a>
   );
 }
 
 export default function HomepageFeatures() {
   return (
-    <section className={styles.features}>
+    <section className={styles.features} aria-label="Supported Linux distributions in Furnace">
       <div className="container">
-        <div className="row">
-          {FeatureList.map((props, idx) => (
-            <Feature key={idx} {...props} />
+        <div className={styles.distroGrid}>
+          {DistroList.map((props) => (
+            <DistroItem key={props.title} {...props} />
           ))}
+        </div>
+        <div className={styles.otherDistrosRow}>
+          <DistroItem {...OtherDistros} featured />
         </div>
       </div>
     </section>
