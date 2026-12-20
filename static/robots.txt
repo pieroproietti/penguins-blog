@@ -1,4 +1,6 @@
 User-agent: *
+Allow: /api/census
+Disallow: /api/census?*&
 Disallow: /basket/
 Disallow: /access/
 Disallow: /api/
