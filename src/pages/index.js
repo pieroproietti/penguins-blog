@@ -112,7 +112,8 @@ function HomepageHeader() {
           <Link
             className={clsx('button button--secondary button--lg', styles.heroButton)}
             title="Penguins Eggs Worldwide Usage"
-            to="https://penguins-eggs.net/api/census">
+            to="https://penguins-eggs.net/api/census"
+            target="_self">
             <CensusIcon />
             <span>Census</span>
           </Link>
