@@ -6,6 +6,64 @@
 
 import { themes as prismThemes } from 'prism-react-renderer';
 
+/**
+ * Fetches a fresh Census by_country snapshot at build/start time (falling back
+ * silently when offline) and proxies /api/census during `pnpm start`.
+ * @returns {import('@docusaurus/types').Plugin}
+ */
+function censusWorldMapPlugin() {
+  return {
+    name: 'census-world-map',
+    async loadContent() {
+      try {
+        const res = await fetch('https://penguins-eggs.net/api/census?format=json', {
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(2500),
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (
+          data &&
+          typeof data.total_events === 'number' &&
+          data.total_events > 0 &&
+          data.by_country &&
+          typeof data.by_country === 'object'
+        ) {
+          return {
+            total_events: data.total_events,
+            by_country: data.by_country,
+          };
+        }
+      } catch {
+        // Offline / sandboxed build: CensusWorldMap falls back to fallbackSnapshot.json
+      }
+      return null;
+    },
+    async contentLoaded({ content, actions }) {
+      if (content) {
+        actions.setGlobalData(content);
+      }
+    },
+    configureWebpack(_config, isServer) {
+      if (isServer || process.env.NODE_ENV !== 'development') {
+        return {};
+      }
+      return {
+        devServer: {
+          proxy: [
+            {
+              context: ['/api/census'],
+              target: 'https://penguins-eggs.net',
+              changeOrigin: true,
+              secure: true,
+            },
+          ],
+        },
+      };
+    },
+  };
+}
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'penguins\' eggs',
@@ -31,7 +89,7 @@ const config = {
     locales: ['en'],
   },
 
-  plugins: [],
+  plugins: [censusWorldMapPlugin],
 
   clientModules: ['./src/clientModules/gtagFallback.js'],
 
