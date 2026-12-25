@@ -75,8 +75,15 @@
   --ifm-button-border-color: #005fa3;
 }
 
-.worldMapContainer {
+.archContainer {
   padding-top: 0.5rem;
+  padding-bottom: 1.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.worldMapContainer {
+  padding-top: 0;
   padding-bottom: 1.75rem;
   display: flex;
   justify-content: center;

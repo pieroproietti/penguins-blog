@@ -1,7 +1,6 @@
-import React, {useEffect, useState} from 'react';
-import useGlobalData from '@docusaurus/useGlobalData';
+import React from 'react';
 import worldMap from './world_map.json';
-import fallbackSnapshot from './fallbackSnapshot.json';
+import useCensusData from './useCensusData';
 import styles from './styles.module.css';
 
 const CENSUS_URL = 'https://penguins-eggs.net/api/census';
@@ -75,50 +74,7 @@ function formatTooltip(code, name, cnt, totalEvents) {
 }
 
 export default function CensusWorldMap() {
-  const globalData = useGlobalData();
-  const pluginSnapshot = globalData?.['census-world-map']?.default;
-  const initialData =
-    pluginSnapshot &&
-    typeof pluginSnapshot.total_events === 'number' &&
-    pluginSnapshot.total_events > 0 &&
-    pluginSnapshot.by_country
-      ? pluginSnapshot
-      : fallbackSnapshot;
-
-  const [censusData, setCensusData] = useState(initialData);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch('/api/census?format=json', {
-      headers: {Accept: 'application/json'},
-      signal: controller.signal,
-    })
-      .then((res) => {
-        if (!res.ok) return null;
-        const ct = res.headers.get('content-type') || '';
-        if (!ct.includes('application/json')) return null;
-        return res.json();
-      })
-      .then((data) => {
-        if (
-          data &&
-          typeof data.total_events === 'number' &&
-          data.total_events > 0 &&
-          data.by_country &&
-          typeof data.by_country === 'object'
-        ) {
-          setCensusData({
-            total_events: data.total_events,
-            by_country: data.by_country,
-          });
-        }
-      })
-      .catch(() => {
-        // Keep initial snapshot when offline or running local static serve without API proxy
-      });
-
-    return () => controller.abort();
-  }, []);
+  const censusData = useCensusData();
 
   const totalEvents = censusData?.total_events || 0;
   const byCountry = censusData?.by_country || {};

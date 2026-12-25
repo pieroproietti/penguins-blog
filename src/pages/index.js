@@ -5,6 +5,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Layout from '@theme/Layout';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
+import CensusArch from '@site/src/components/CensusArch';
 import CensusWorldMap from '@site/src/components/CensusWorldMap';
 
 import styles from './index.module.css';
@@ -156,6 +157,9 @@ export default function Home() {
           />
         </div>
         <HomepageFeatures />
+        <div className={clsx('container', styles.archContainer)}>
+          <CensusArch />
+        </div>
         <div className={clsx('container', styles.worldMapContainer)}>
           <CensusWorldMap />
         </div>

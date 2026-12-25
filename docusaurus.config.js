@@ -7,8 +7,8 @@
 import { themes as prismThemes } from 'prism-react-renderer';
 
 /**
- * Fetches a fresh Census by_country snapshot at build/start time (falling back
- * silently when offline) and proxies /api/census during `pnpm start`.
+ * Fetches a fresh Census snapshot (by_arch, by_country) at build/start time
+ * (falling back silently when offline) and proxies /api/census during `pnpm start`.
  * @returns {import('@docusaurus/types').Plugin}
  */
 function censusWorldMapPlugin() {
@@ -31,11 +31,14 @@ function censusWorldMapPlugin() {
         ) {
           return {
             total_events: data.total_events,
+            ...(data.by_arch && typeof data.by_arch === 'object'
+              ? { by_arch: data.by_arch }
+              : {}),
             by_country: data.by_country,
           };
         }
       } catch {
-        // Offline / sandboxed build: CensusWorldMap falls back to fallbackSnapshot.json
+        // Offline / sandboxed build: Census components fall back to fallbackSnapshot.json
       }
       return null;
     },
