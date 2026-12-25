@@ -59,7 +59,7 @@ const DistroList = [
 const OtherDistros = {
   title: 'Other distros supported',
   Svg: require('@site/static/img/tux.svg').default,
-  censusUrl: `${CENSUS_BASE_URL}?#distro`,
+  censusUrl: `${CENSUS_BASE_URL}?#distro-all`,
   badgeLabel: 'All distros on Census ↗',
 };
 
