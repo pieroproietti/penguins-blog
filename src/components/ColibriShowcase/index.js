@@ -160,8 +160,8 @@ export default function ColibriShowcase() {
             One recipe, 6 Linux families, 3 CPU architectures
           </h2>
           <p className={styles.subtitle}>
-            Same lightweight Xfce4 desktop (colibri), same theme, same workflow — built with
-            penguins-chef and remastered with penguins-eggs across x86_64, ARM64, and RISC-V.
+            Same lightweight Xfce4 desktop (colibri), same theme, same workflow — built with chef
+            and remastered with eggs across x86_64, ARM64, and RISC-V.
           </p>
         </div>
 
