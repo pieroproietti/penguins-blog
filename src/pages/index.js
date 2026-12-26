@@ -164,6 +164,7 @@ export default function Home() {
         <div className={clsx('container', styles.worldMapContainer)}>
           <CensusWorldMap />
         </div>
+        <ColibriShowcase />
         <div className={clsx('container', styles.videoContainer)}>
           <video
             className={styles.promoVideo}
@@ -173,7 +174,6 @@ export default function Home() {
             Your browser does not support the video tag.
           </video>
         </div>
-        <ColibriShowcase />
       </main>
     </Layout>
   );
