@@ -7,6 +7,7 @@ import Layout from '@theme/Layout';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
 import CensusArch from '@site/src/components/CensusArch';
 import CensusWorldMap from '@site/src/components/CensusWorldMap';
+import ColibriShowcase from '@site/src/components/ColibriShowcase';
 
 import styles from './index.module.css';
 
@@ -172,6 +173,7 @@ export default function Home() {
             Your browser does not support the video tag.
           </video>
         </div>
+        <ColibriShowcase />
       </main>
     </Layout>
   );
