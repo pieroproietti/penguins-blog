@@ -1,27 +1,27 @@
 import React from 'react';
-import Giscus from "@giscus/react";
+import Giscus from '@giscus/react';
 import { useColorMode } from '@docusaurus/theme-common';
 
 export default function GiscusComponent() {
   const { colorMode } = useColorMode();
 
   return (
-    <Giscus    
-      repo="pieroproietti/penguins-blog"
-      repoId="R_kgDOJOjGXA"
-      category="General"
-      categoryId="DIC_kwDOJOjGXM4CWX2M"    // E.g. id of "General"
-      mapping="url"                        // Important! To map comments to URL
-      term="Welcome to @giscus/react component!"
-      strict="0"
-      reactionsEnabled="1"
-      emitMetadata="1"
-      inputPosition="top"
-      theme={colorMode}
-      lang="en"
-      loading="lazy"
-      crossorigin="anonymous"
-      async
-    />
+    <div style={{ marginTop: '3rem' }}>
+      <Giscus
+        id="comments"
+        repo="pieroproietti/penguins-blog"
+        repoId="R_kgDOJOjGXA"
+        category="General"
+        categoryId="DIC_kwDOJOjGXM4CWX2M"
+        mapping="pathname"
+        strict="0"
+        reactionsEnabled="1"
+        emitMetadata="0"
+        inputPosition="top"
+        theme={colorMode}
+        lang="en"
+        loading="lazy"
+      />
+    </div>
   );
 }
