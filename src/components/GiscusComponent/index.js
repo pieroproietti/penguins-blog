@@ -6,7 +6,15 @@ export default function GiscusComponent() {
   const { colorMode } = useColorMode();
 
   return (
-    <div style={{ marginTop: '3rem' }}>
+    <section style={{ marginTop: '3rem', paddingTop: '1.5rem', borderTop: '1px solid var(--ifm-color-emphasis-300)' }}>
+      <h3 style={{ marginBottom: '0.4rem' }}>Comments & Discussion</h3>
+      <p style={{ fontSize: '0.9rem', opacity: 0.8, marginBottom: '1.2rem' }}>
+        Sign in with GitHub below to leave a comment or react to this post. Found a bug or need help?{' '}
+        <a href="https://github.com/pieroproietti/penguins-eggs/issues" target="_blank" rel="noopener noreferrer">
+          Open an issue on GitHub
+        </a>
+        .
+      </p>
       <Giscus
         id="comments"
         repo="pieroproietti/penguins-blog"
@@ -22,6 +30,6 @@ export default function GiscusComponent() {
         lang="en"
         loading="lazy"
       />
-    </div>
+    </section>
   );
 }

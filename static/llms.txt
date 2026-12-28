@@ -80,12 +80,11 @@ Zero-internal-dependency Bubble Tea TUI binary (`wizard`) bundled in `eggs-setup
 - Provides an interactive single-screen form for `eggs produce` options (`standard` / `--clone` / `--crypted`, `zstd`/`xz`/`gzip` compression with automatic `zstd -> xz` kernel fallback, ISO prefix, `--anonymous`), previews the exact CLI command in real time (helping newcomers learn `eggs` CLI usage), handles `sudo`/`pkexec` privilege elevation, and streams live build logs.
 - Flags: `wizard`, `wizard --dry-run`, `wizard --eggs-bin <path>`, `wizard --version`.
 
-### 4. `penguins-lab` — Companion QEMU VM Lab Orchestrator
-Lightweight Go-based QEMU virtual machine lab orchestrator (`https://github.com/pieroproietti/penguins-lab`) designed for testing Live ISOs and local Linux workflows:
-- Familiar **Proxmox-like Web UI**, deliberately stripped down to the essentials: **`create`**, **`start`**, and **`stop`**.
-- **`127.0.0.1`-only default bind** for local-by-default security (prevents unintended LAN/WAN exposure of the VM control plane).
+### 4. `penguins-lab` (`lab`) — Companion QEMU VM Lab Orchestrator
+Lightweight, standalone pure-Go QEMU virtual machine lab orchestrator (`https://github.com/pieroproietti/penguins-lab`) designed for testing Live ISOs and local Linux workflows. Distributed independently from `eggs-setup` using CalVer timestamp tags (`vYYYY-MM-DD-HHMM`).
+- Familiar **Proxmox-like Web UI** (conceptually aligned with `/usr/share/pve-manager`), deliberately stripped down to the essentials: **`create`**, **`start`**, and **`stop`** (plus logs and a compact task drawer).
+- **`127.0.0.1`-only default bind** for local-by-default security (prevents unintended LAN/WAN exposure; remote access uses an SSH tunnel such as `ssh -L <port>:127.0.0.1:<port> <user>@<host>`).
 - **Live CD-ROM / ISO hot-swap via QMP** (QEMU Machine Protocol) — mount, swap, or eject freshly produced `eggs produce` ISOs on running VMs without restarting or recreating the guest configuration.
-
 ---
 
 ## Complete CLI Hierarchy (`eggs`)
