@@ -80,11 +80,21 @@ Zero-internal-dependency Bubble Tea TUI binary (`wizard`) bundled in `eggs-setup
 - Provides an interactive single-screen form for `eggs produce` options (`standard` / `--clone` / `--crypted`, `zstd`/`xz`/`gzip` compression with automatic `zstd -> xz` kernel fallback, ISO prefix, `--anonymous`), previews the exact CLI command in real time (helping newcomers learn `eggs` CLI usage), handles `sudo`/`pkexec` privilege elevation, and streams live build logs.
 - Flags: `wizard`, `wizard --dry-run`, `wizard --eggs-bin <path>`, `wizard --version`.
 
-### 4. `penguins-lab` (`lab`) — Companion QEMU VM Lab Orchestrator
-Lightweight, standalone pure-Go QEMU virtual machine lab orchestrator (`https://github.com/pieroproietti/penguins-lab`) designed for testing Live ISOs and local Linux workflows. Distributed independently from `eggs-setup` using CalVer timestamp tags (`vYYYY-MM-DD-HHMM`).
-- Familiar **Proxmox-like Web UI** (conceptually aligned with `/usr/share/pve-manager`), deliberately stripped down to the essentials: **`create`**, **`start`**, and **`stop`** (plus logs and a compact task drawer).
-- **`127.0.0.1`-only default bind** for local-by-default security (prevents unintended LAN/WAN exposure; remote access uses an SSH tunnel such as `ssh -L <port>:127.0.0.1:<port> <user>@<host>`).
-- **Live CD-ROM / ISO hot-swap via QMP** (QEMU Machine Protocol) — mount, swap, or eject freshly produced `eggs produce` ISOs on running VMs without restarting or recreating the guest configuration.
+### 4. `penguins-lab` (`lab`) — Companion Multi-Arch QEMU/KVM Lab Orchestrator
+Pure-Go (`CGO_ENABLED=0`) Proxmox VE-style multi-architecture QEMU/KVM virtual machine orchestrator (`https://github.com/pieroproietti/penguins-lab`) with zero Node.js/npm or external database dependencies and Web UI assets embedded (`//go:embed`) into a single static `lab` binary. Distributed independently from `eggs-setup` using UTC CalVer timestamp tags (`vYYYY-MM-DD-HHMM`) via self-contained static FHS installers (**`lab-setup-<version>-<arch>`** for `amd64`, `arm64`, `riscv64`, `loong64`).
+- **4 UEFI Architectures & Conflict-Free Proxmox VE Symmetry**:
+  - Uses VMID range **`01–99`** (formatted `%02d`, leaving `100+` to Proxmox VE) and Proxmox VE-style `<vmid>.conf` syntax in `/var/lib/penguins-lab/qemu-server/<vmid>.conf` (`disk.qcow2` default `16G` + dedicated `nvram.fd` in `/var/lib/penguins-lab/vms/<vmid>/`, shared ISO dir `/var/lib/vz/template/iso/` with fallback `/var/lib/penguins-lab/iso/`):
+    - `10–19` → **`amd64`** (`x86_64`): `qemu-system-x86_64`, `q35` + EDK2 OVMF UEFI
+    - `20–29` → **`arm64`** (`aarch64`): `qemu-system-aarch64`, `virt` (`virt,gic-version=max` on KVM) + `cortex-a72`/`host` + EDK2 AAVMF UEFI
+    - `30–39` → **`loong64`** (`loongarch64`): `qemu-system-loongarch64`, `virt` + `la464`/`host` + LoongArch64 UEFI
+    - `40–49` → **`riscv64`**: `qemu-system-riscv64`, `virt,acpi=off` + `rv64`/`host` + OpenSBI + RISC-V UEFI
+  - Automatic native **KVM** (`-enable-kvm -cpu host`) when host matches guest and `/dev/kvm` is accessible R/W, with transparent **TCG** emulation fallback for cross-arch guests.
+  - **Proxmox VE Host Guard (`lab setup`)**: On Proxmox VE hosts, never calls `apt-get install`; instead downloads missing `.deb` packages and extracts them into the isolated runtime `/usr/lib/penguins-lab/runtime/` without modifying `pve-qemu-kvm`.
+- **Strict `127.0.0.1` Default Loopback Security**:
+  - Embedded 13-locale Web UI (including RTL Persian `fa`) & REST API bound strictly to **`127.0.0.1:7006`** (Proxmox VE uses `8006`), deterministic guest SSH **`127.0.0.1:(2200 + vmid)`** (`2201–2299`), SPICE **`127.0.0.1:(5900 + vmid)`** (`5901–5999`) with `-display none`, and `0700` `run/` directory with `0600` QMP Unix sockets (`run/<vmid>.qmp`). Remote access uses SSH port forwarding (`ssh -L 7006:127.0.0.1:7006 <user>@<host>`).
+- **Live CD-ROM / ISO Hot-Swap via QMP & Full CLI**:
+  - Every VM attaches a removable `cdrom0` drive controlled over QMP (`blockdev-change-medium` / `eject`) for live ISO insert, swap, and eject via the Web UI *Hardware* tab, REST API, or CLI while keeping `ide2` synchronized in `<vmid>.conf`.
+  - CLI commands (accepting `<target>` as `<vmid>` or `<arch> <profile>`, with global `--home` / `PENGUINS_LAB_HOME` and `--lang` / `PENGUINS_LAB_LANG`): `lab setup [arch...|host|all] [--check] [-y] [--no-gui]` (alias `deps`), `sudo lab create <arch> <profile> [--vmid N] [--size 16G] [--ram 4G] [--smp 4] [--iso FILE]`, `lab list` (alias `status`), `sudo lab start <target> [--iso FILE] [--ram 4G] [--smp 4] [--foreground]`, `sudo lab stop <target|all|--all> [--force] [--timeout SECS]`, `sudo lab reboot <target>`, `sudo lab cdrom <target> <FILE|--eject>` (alias `iso`), `sudo lab eject <target>`, `lab connect [ssh] <target> [user]`, `sudo lab destroy <target> [--yes]`, `sudo lab start [--bind 127.0.0.1:7006]` / `sudo lab stop` (Web UI daemon) or `lab web` (foreground), `lab completion <bash|zsh|fish> [--install]`, `sudo lab uninstall [--purge] [--yes]` (never touches `/var/lib/vz/template/iso/`).
 ---
 
 ## Complete CLI Hierarchy (`eggs`)
@@ -150,7 +160,7 @@ Always use **`eggs`** (and **`eggs produce`**, NEVER `eggs remaster`, `coa`, or 
 - CLI Reference (`eggs-setup` & `eggs`): https://penguins-eggs.net/docs/eggs/reference
 - Internal Architecture (`src/`): https://penguins-eggs.net/docs/eggs/architecture/1 (`1`..`6`) and CI Furnace (`/docs/eggs/ci/1`)
 - `penguins-chef` (`chef`) Manual: https://penguins-eggs.net/docs/chef
-- `penguins-lab` Guide: https://penguins-eggs.net/docs/lab and https://github.com/pieroproietti/penguins-lab
+- `penguins-lab` Manual: https://penguins-eggs.net/docs/lab (Install & Quickstart: `/docs/lab/installazione-e-quickstart`, CLI Reference: `/docs/lab/riferimento-cli`, Architecture, Web UI, REST API & QMP: `/docs/lab/architettura-web-e-qmp`) and https://github.com/pieroproietti/penguins-lab
 - Blog: https://penguins-eggs.net/blog
 - Historical Legacy Guide (TypeScript): https://penguins-eggs.net/docs/eggs-users-guide
 

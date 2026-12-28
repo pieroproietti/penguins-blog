@@ -16,7 +16,7 @@ const sidebars = {
         { type: 'ref', id: 'eggs/index', label: '1. Penguins\' Eggs (motore CLI)' },
         { type: 'ref', id: 'chef/index', label: '2. Penguins Chef (ricette YAML)' },
         { type: 'ref', id: 'eggs/wizard', label: '3. Penguins Wizard (cruscotto TUI)' },
-        { type: 'ref', id: 'lab/index', label: '4. Penguins Lab (laboratorio QEMU)' },
+        { type: 'ref', id: 'lab/index', label: '4. Penguins Lab (orchestratore QEMU/KVM)' },
       ],
     },
     {
@@ -148,6 +148,21 @@ const sidebars = {
       type: 'doc',
       id: 'lab/index',
       label: 'Introduzione a Penguins Lab',
+    },
+    {
+      type: 'doc',
+      id: 'lab/installazione-e-quickstart',
+      label: 'Installazione, layout FHS e guida rapida',
+    },
+    {
+      type: 'doc',
+      id: 'lab/riferimento-cli',
+      label: 'Riferimento completo dei comandi CLI',
+    },
+    {
+      type: 'doc',
+      id: 'lab/architettura-web-e-qmp',
+      label: 'Architettura multi-arch, Web UI, API REST e QMP',
     },
   ],
 

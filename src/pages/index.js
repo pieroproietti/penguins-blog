@@ -168,13 +168,14 @@ function LabShowcase() {
       <div className="container">
         <div className={styles.labHeader}>
           <h2 id="penguins-lab-title" className={styles.labTitle}>
-            penguins-lab — lightweight QEMU VM lab orchestrator
+            penguins-lab — multi-arch QEMU/KVM orchestrator
           </h2>
           <p className={styles.labSubtitle}>
-            Go-based local VM orchestrator with a familiar Proxmox-like Web UI stripped down to
-            essentials (<code>create</code>, <code>start</code>, <code>stop</code>),{' '}
-            <code>127.0.0.1</code>-only default bind for security, and live CD-ROM/ISO hot-swap via
-            QMP.
+            Pure-Go (<code>CGO_ENABLED=0</code>) VM lab orchestrator across <code>amd64</code>,{' '}
+            <code>arm64</code>, <code>loong64</code>, and <code>riscv64</code> with an embedded
+            Proxmox VE-style Web UI (<code>create</code>, <code>start</code>, <code>stop</code>),
+            strict <code>127.0.0.1:7006</code> default bind, conflict-free Proxmox VE symmetry, and
+            live CD-ROM/ISO hot-swap via QMP.
           </p>
         </div>
 
@@ -198,8 +199,8 @@ function LabShowcase() {
           <figcaption className={styles.labFooter}>
             <div className={styles.labPills}>
               <span className={styles.labBrand}>penguins-lab</span>
-              <code className={styles.labPill}>create · start · stop</code>
-              <code className={styles.labPill}>127.0.0.1 default bind</code>
+              <code className={styles.labPill}>amd64 · arm64 · loong64 · riscv64</code>
+              <code className={styles.labPill}>127.0.0.1:7006 default bind</code>
               <code className={styles.labPill}>QMP ISO hot-swap</code>
             </div>
             <div className={styles.labActions}>
