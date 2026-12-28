@@ -65,6 +65,16 @@ function CensusIcon() {
   );
 }
 
+function LabIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
+      <path d="M8.5 2h7" />
+      <path d="M7 16h10" />
+    </svg>
+  );
+}
+
 function DownloadsIcon() {
   return (
     <svg {...iconProps}>
@@ -96,21 +106,21 @@ function HomepageHeader() {
             title="Penguins' Eggs Manual"
             to="/docs/eggs">
             <EggIcon />
-            <span>Eggs</span>
+            <span>eggs</span>
           </Link>
           <Link
             className={clsx('button button--secondary button--lg', styles.heroButton)}
             title="Penguins Chef YAML Provisioning"
             to="/docs/chef">
             <ChefIcon />
-            <span>Chef</span>
+            <span>chef</span>
           </Link>
           <Link
             className={clsx('button button--secondary button--lg', styles.heroButton)}
             title="Wizard TUI"
             to="/docs/eggs/wizard">
             <WizardIcon />
-            <span>Wizard</span>
+            <span>wizard</span>
           </Link>
           <Link
             className={clsx('button button--secondary button--lg', styles.heroButton)}
@@ -118,25 +128,100 @@ function HomepageHeader() {
             to="https://penguins-eggs.net/api/census"
             target="_self">
             <CensusIcon />
-            <span>Census</span>
+            <span>census</span>
           </Link>
           <Link
             className={clsx('button button--secondary button--lg', styles.heroButton)}
-            title="Download packages and ISOS"
+            title="Penguins Lab QEMU VM Orchestrator"
+            to="/docs/lab">
+            <LabIcon />
+            <span>lab</span>
+          </Link>
+          <Link
+            className={clsx('button button--secondary button--lg', styles.heroButton)}
+            title="Download installers and ISOs"
             to="https://penguins-eggs.net/basket/">
             <DownloadsIcon />
-            <span>Downloads</span>
+            <span>download</span>
           </Link>
           <Link
             className={clsx('button button--secondary button--lg', styles.heroButton, styles.donateButton)}
             title="Donate"
             to="/docs/donate">
             <DonateIcon />
-            <span>Donate</span>
+            <span>donate</span>
           </Link>
         </div>
       </div>
     </header>
+  );
+}
+
+function LabShowcase() {
+  const labImgUrl = useBaseUrl('/img/penguins-lab.png');
+
+  return (
+    <section
+      className={styles.labSection}
+      id="lab"
+      aria-labelledby="penguins-lab-title">
+      <div className="container">
+        <div className={styles.labHeader}>
+          <h2 id="penguins-lab-title" className={styles.labTitle}>
+            penguins-lab — lightweight QEMU VM lab orchestrator
+          </h2>
+          <p className={styles.labSubtitle}>
+            Go-based local VM orchestrator with a familiar Proxmox-like Web UI stripped down to
+            essentials (<code>create</code>, <code>start</code>, <code>stop</code>),{' '}
+            <code>127.0.0.1</code>-only default bind for security, and live CD-ROM/ISO hot-swap via
+            QMP.
+          </p>
+        </div>
+
+        <figure className={styles.labCard}>
+          <a
+            href={labImgUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.labImageLink}
+            title="Open full-size penguins-lab screenshot">
+            <img
+              src={labImgUrl}
+              alt="penguins-lab Web UI — Go-based QEMU VM lab orchestrator with Proxmox-like tree, create/start/stop controls, 127.0.0.1 local bind, and live CD-ROM/ISO hot-swap via QMP"
+              width="1600"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              className={styles.labScreenshot}
+            />
+          </a>
+          <figcaption className={styles.labFooter}>
+            <div className={styles.labPills}>
+              <span className={styles.labBrand}>penguins-lab</span>
+              <code className={styles.labPill}>create · start · stop</code>
+              <code className={styles.labPill}>127.0.0.1 default bind</code>
+              <code className={styles.labPill}>QMP ISO hot-swap</code>
+            </div>
+            <div className={styles.labActions}>
+              <Link
+                to="/docs/lab"
+                className={styles.labActionBadge}
+                title="Read the penguins-lab overview">
+                Lab guide →
+              </Link>
+              <a
+                href={labImgUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.labActionBadge}
+                title="Open full-size penguins-lab screenshot">
+                Full screen ↗
+              </a>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
   );
 }
 
@@ -165,15 +250,7 @@ export default function Home() {
           <CensusWorldMap />
         </div>
         <ColibriShowcase />
-        <div className={clsx('container', styles.videoContainer)}>
-          <video
-            className={styles.promoVideo}
-            controls
-            preload="metadata">
-            <source src={useBaseUrl('/video/video_en.mp4#t=0.1')} type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-        </div>
+        <LabShowcase />
       </main>
     </Layout>
   );

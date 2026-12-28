@@ -14,6 +14,10 @@ import Translations from '@site/src/components/Translations';
 * 👨‍🍳 **[2. Manuale di `penguins-chef` (`chef` — la cucina dichiarativa YAML)](./chef/index.md)** — Selezione multi-ricetta, generazione di script POSIX (`chef -s`), *costumes*, overlay `sysroot` e contratto deterministico di esecuzione.
 * 🧭 **[3. Guida a `wizard` (il cruscotto TUI per i nuovi utenti di `eggs`)](./eggs/wizard.md)** — L'interfaccia testuale guidata a schermata singola per facilitare `eggs produce` con anteprima del comando CLI in tempo reale.
 
+## Laboratorio di virtualizzazione (`penguins-lab`)
+
+* 🧪 **[Guida a `penguins-lab` (l'orchestratore leggero QEMU)](./lab/index.md)** — Orchestratore locale di macchine virtuali QEMU in Go con Web UI essenziale in stile Proxmox (`create`, `start`, `stop`), bind predefinito su `127.0.0.1` e cambio CD-ROM/ISO a caldo tramite QMP.
+
 ---
 
 ## Fumo e filosofia

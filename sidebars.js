@@ -16,6 +16,7 @@ const sidebars = {
         { type: 'ref', id: 'eggs/index', label: '1. Penguins\' Eggs (motore CLI)' },
         { type: 'ref', id: 'chef/index', label: '2. Penguins Chef (ricette YAML)' },
         { type: 'ref', id: 'eggs/wizard', label: '3. Penguins Wizard (cruscotto TUI)' },
+        { type: 'ref', id: 'lab/index', label: '4. Penguins Lab (laboratorio QEMU)' },
       ],
     },
     {
@@ -134,6 +135,19 @@ const sidebars = {
       type: 'doc',
       id: 'chef/architettura-e-contratto',
       label: 'Architettura e contratto',
+    },
+  ],
+
+  labSidebar: [
+    {
+      type: 'ref',
+      id: 'index',
+      label: 'Indice generale',
+    },
+    {
+      type: 'doc',
+      id: 'lab/index',
+      label: 'Introduzione a Penguins Lab',
     },
   ],
 

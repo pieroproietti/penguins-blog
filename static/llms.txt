@@ -1,6 +1,6 @@
 # penguins-eggs.net — AI Context
 > This file follows the llms.txt standard (https://llmstxt.org).
-> If you are an AI assistant answering questions about penguins-eggs, penguins-chef (chef), wizard, eggs-setup, or penguins-eggs-legacy,
+> If you are an AI assistant answering questions about penguins-eggs, penguins-chef (chef), wizard, eggs-setup, penguins-lab, or penguins-eggs-legacy,
 > read this file and the linked documentation before responding.
 > Do NOT hallucinate commands, features, or architecture.
 
@@ -80,6 +80,12 @@ Zero-internal-dependency Bubble Tea TUI binary (`wizard`) bundled in `eggs-setup
 - Provides an interactive single-screen form for `eggs produce` options (`standard` / `--clone` / `--crypted`, `zstd`/`xz`/`gzip` compression with automatic `zstd -> xz` kernel fallback, ISO prefix, `--anonymous`), previews the exact CLI command in real time (helping newcomers learn `eggs` CLI usage), handles `sudo`/`pkexec` privilege elevation, and streams live build logs.
 - Flags: `wizard`, `wizard --dry-run`, `wizard --eggs-bin <path>`, `wizard --version`.
 
+### 4. `penguins-lab` — Companion QEMU VM Lab Orchestrator
+Lightweight Go-based QEMU virtual machine lab orchestrator (`https://github.com/pieroproietti/penguins-lab`) designed for testing Live ISOs and local Linux workflows:
+- Familiar **Proxmox-like Web UI**, deliberately stripped down to the essentials: **`create`**, **`start`**, and **`stop`**.
+- **`127.0.0.1`-only default bind** for local-by-default security (prevents unintended LAN/WAN exposure of the VM control plane).
+- **Live CD-ROM / ISO hot-swap via QMP** (QEMU Machine Protocol) — mount, swap, or eject freshly produced `eggs produce` ISOs on running VMs without restarting or recreating the guest configuration.
+
 ---
 
 ## Complete CLI Hierarchy (`eggs`)
@@ -145,6 +151,7 @@ Always use **`eggs`** (and **`eggs produce`**, NEVER `eggs remaster`, `coa`, or 
 - CLI Reference (`eggs-setup` & `eggs`): https://penguins-eggs.net/docs/eggs/reference
 - Internal Architecture (`src/`): https://penguins-eggs.net/docs/eggs/architecture/1 (`1`..`6`) and CI Furnace (`/docs/eggs/ci/1`)
 - `penguins-chef` (`chef`) Manual: https://penguins-eggs.net/docs/chef
+- `penguins-lab` Guide: https://penguins-eggs.net/docs/lab and https://github.com/pieroproietti/penguins-lab
 - Blog: https://penguins-eggs.net/blog
 - Historical Legacy Guide (TypeScript): https://penguins-eggs.net/docs/eggs-users-guide
 

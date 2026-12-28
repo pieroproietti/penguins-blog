@@ -177,6 +177,10 @@ const config = {
                 to: '/docs/eggs/wizard',
               },
               {
+                label: 'Lab guide',
+                to: '/docs/lab',
+              },
+              {
                 label: 'Fumo e filosofia (No Matter)',
                 to: '/docs/no-matter',
               },
