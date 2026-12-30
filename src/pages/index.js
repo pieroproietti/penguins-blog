@@ -189,8 +189,8 @@ function LabShowcase() {
             <img
               src={labImgUrl}
               alt="penguins-lab Web UI — Go-based QEMU VM lab orchestrator with Proxmox-like tree, create/start/stop controls, 127.0.0.1 local bind, and live CD-ROM/ISO hot-swap via QMP"
-              width="1600"
-              height="900"
+              width="2560"
+              height="1440"
               loading="lazy"
               decoding="async"
               className={styles.labScreenshot}
