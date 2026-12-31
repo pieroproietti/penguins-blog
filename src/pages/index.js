@@ -55,22 +55,22 @@ function WizardIcon() {
   );
 }
 
-function CensusIcon() {
-  return (
-    <svg {...iconProps}>
-      <circle cx="12" cy="12" r="10" />
-      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-      <path d="M2 12h20" />
-    </svg>
-  );
-}
-
 function LabIcon() {
   return (
     <svg {...iconProps}>
       <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
       <path d="M8.5 2h7" />
       <path d="M7 16h10" />
+    </svg>
+  );
+}
+
+function CensusIcon() {
+  return (
+    <svg {...iconProps}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+      <path d="M2 12h20" />
     </svg>
   );
 }
@@ -124,18 +124,18 @@ function HomepageHeader() {
           </Link>
           <Link
             className={clsx('button button--secondary button--lg', styles.heroButton)}
+            title="Penguins Lab QEMU VM Orchestrator"
+            to="/docs/lab">
+            <LabIcon />
+            <span>lab</span>
+          </Link>
+          <Link
+            className={clsx('button button--secondary button--lg', styles.heroButton)}
             title="Penguins Eggs Worldwide Usage"
             to="https://penguins-eggs.net/api/census"
             target="_self">
             <CensusIcon />
             <span>census</span>
-          </Link>
-          <Link
-            className={clsx('button button--secondary button--lg', styles.heroButton)}
-            title="Penguins Lab QEMU VM Orchestrator"
-            to="/docs/lab">
-            <LabIcon />
-            <span>lab</span>
           </Link>
           <Link
             className={clsx('button button--secondary button--lg', styles.heroButton)}
