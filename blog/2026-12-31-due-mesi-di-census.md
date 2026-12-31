@@ -32,7 +32,11 @@ Grazie a questi dati abbiamo anche capito una cosa pratica: non tutti riescono a
 
 Per questo da oggi nell'header del **[Census](https://penguins-eggs.net/api/census)** trovate anche i link diretti agli **Installers** (`eggs-setup` statici) e alle **ISOs Naked** ospitati su [penguins-eggs.net](https://penguins-eggs.net/basket/), oltre alle **ISOs Colibri** su [SourceForge](https://sourceforge.net/projects/penguins-eggs/).
 
+![penguins' eggs Census](/img/blog/2026-12-31/census.png)
+
 Grazie a tutti quelli che provano, segnalano e remasterizzano. Si va avanti nel 2027! 🐧🐣
 
 Buon 2027 a tutti
+
+![Happy New Year 2027](/img/blog/2026-12-31/happy-new-year.webp)
 
