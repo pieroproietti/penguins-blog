@@ -157,4 +157,4 @@ e così via.
 
 Potete sperimentare liberamente in maniera interattiva, naturalmente la lettura del manuale vi aiuterà non poco, ma tutta questa introduzione, spero, vi abbia messo sulla buona strada per l'apprendimento.
 
-Riporto il link alla [Penguin's eggs user's guide](/docs/eggs-users-guide) e vi auguro una buona lettura.
+Riporto il link alla [Penguin's eggs user's guide](https://github.com/penguins-eggs/penguins-eggs-legacy#readme) e vi auguro una buona lettura.

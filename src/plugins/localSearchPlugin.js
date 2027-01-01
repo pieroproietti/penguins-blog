@@ -276,7 +276,6 @@ function getDocBadge(permalink) {
   if (permalink.includes('/docs/lab')) return 'Lab';
   if (permalink.includes('/docs/no-matter')) return 'No Matter';
   if (permalink.includes('/docs/about-me')) return 'About';
-  if (permalink.includes('/docs/eggs-users-guide')) return 'Legacy';
   return 'Docs';
 }
 

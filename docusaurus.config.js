@@ -214,10 +214,6 @@ const config = {
                 label: 'Fumo e filosofia (No Matter)',
                 to: '/docs/no-matter',
               },
-              {
-                label: 'Eggs users\' guide',
-                to: '/docs/eggs-users-guide',
-              },
             ],
           },
           {

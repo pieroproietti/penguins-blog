@@ -32,11 +32,6 @@ const sidebars = {
         { type: 'ref', id: 'no-matter/5', label: 'Cap. 5: il ciclo vitale e i flussi' },
       ],
     },
-    {
-      type: 'doc',
-      id: 'eggs-users-guide',
-      label: 'Eggs users\' guide (legacy)',
-    },
   ],
 
   noMatterSidebar: [
@@ -102,11 +97,6 @@ const sidebars = {
         { type: 'doc', id: 'eggs/architecture/6', label: '6. Server MCP e telemetria Census' },
         { type: 'doc', id: 'eggs/ci/1', label: '7. Integrazione continua (Furnace)' },
       ],
-    },
-    {
-      type: 'ref',
-      id: 'eggs-users-guide',
-      label: 'Eggs users\' guide (legacy)',
     },
   ],
 

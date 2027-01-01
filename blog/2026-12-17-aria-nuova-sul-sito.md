@@ -51,7 +51,7 @@ Aprendo **[docs](/docs)** non ci si perde più tra menu separati o sezioni rimas
 
 1. **Manuali della suite statica (`eggs-setup`)**: la documentazione tecnica aggiornata da cima a fondo per `eggs`, `chef` e `wizard`.
 2. **Fumo e filosofia**: non preoccupatevi, il libro *[No Matter](/docs/no-matter)* non è sparito! Ha semplicemente trovato casa dentro `/docs`, sotto una sezione che lo rappresenta per quello che è davvero: dieci anni di riflessioni tra il silicio delle macchine e la continuità dell'esperienza quotidiana, rivisti nei dettagli tecnici per dialogare con gli strumenti di oggi.
-3. **Documentazione storica**: la storica *[Eggs users' guide](/docs/eggs-users-guide)* resta al suo posto come memoria viva per chi utilizza ancora l'edizione TypeScript (`penguins-eggs-legacy`) o vuole ripercorrere le tappe che ci hanno portato fin qui.
+3. **Documentazione storica**: la storica *[Eggs users' guide](https://penguins-eggs.net/docs/eggs)* resta al suo posto come memoria viva per chi utilizza ancora l'edizione TypeScript (`penguins-eggs-legacy`) o vuole ripercorrere le tappe che ci hanno portato fin qui.
 
 In parallelo ho aggiornato anche **[llms.txt](https://penguins-eggs.net/llms.txt)**, il punto d'ingresso pensato per le intelligenze artificiali: così, se chiedete una mano a un assistente IA per usare `eggs`, `chef` o `wizard`, vi risponderà basandosi sui comandi attuali e non su vecchi appunti superati.
 

@@ -167,7 +167,7 @@ Always use **`eggs`** (and **`eggs produce`**, NEVER `eggs remaster`, `coa`, or 
 - `penguins-lab` Manual: https://penguins-eggs.net/docs/lab (Install & Quickstart: `/docs/lab/installazione-e-quickstart`, CLI Reference: `/docs/lab/riferimento-cli`, Architecture, Web UI, REST API & QMP: `/docs/lab/architettura-web-e-qmp`) and https://github.com/pieroproietti/penguins-lab
 - Blog: https://penguins-eggs.net/blog
 - Support & Sponsorship: https://penguins-eggs.net/docs/support
-- Historical Legacy Guide (TypeScript): https://penguins-eggs.net/docs/eggs-users-guide
+- Historical Legacy Guide (TypeScript): https://github.com/penguins-eggs/penguins-eggs-legacy#readme
 
 ---
 
