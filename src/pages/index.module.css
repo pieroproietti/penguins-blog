@@ -189,6 +189,105 @@
   text-decoration: underline !important;
 }
 
+.statsBox {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.95rem 1.25rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(46, 133, 85, 0.08), rgba(2, 132, 199, 0.07));
+  border: 1px solid rgba(46, 133, 85, 0.28);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+:global([data-theme='dark']) .statsBox {
+  background: linear-gradient(135deg, rgba(37, 194, 160, 0.11), rgba(56, 189, 248, 0.09));
+  border-color: rgba(37, 194, 160, 0.3);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.statsMain {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1 1 480px;
+  min-width: 0;
+}
+
+.statsLiveDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background-color: var(--ifm-color-primary);
+  box-shadow: 0 0 0 4px rgba(46, 133, 85, 0.18);
+}
+
+:global([data-theme='dark']) .statsLiveDot {
+  box-shadow: 0 0 0 4px rgba(37, 194, 160, 0.22);
+}
+
+.statsText {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ifm-font-color-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.statsHighlight {
+  font-weight: 800;
+  color: var(--ifm-color-primary-darker) !important;
+  text-decoration: underline;
+  text-decoration-color: rgba(46, 133, 85, 0.35);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.statsHighlight:hover {
+  color: var(--ifm-color-primary) !important;
+  text-decoration-color: var(--ifm-color-primary);
+}
+
+:global([data-theme='dark']) .statsHighlight {
+  color: var(--ifm-color-primary-light) !important;
+  text-decoration-color: rgba(37, 194, 160, 0.4);
+}
+
+:global([data-theme='dark']) .statsHighlight:hover {
+  color: var(--ifm-color-primary-lightest) !important;
+  text-decoration-color: var(--ifm-color-primary-lightest);
+}
+
+.statsCensusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ifm-color-primary) !important;
+  text-decoration: none !important;
+  background-color: var(--ifm-card-background-color);
+  border: 1px solid rgba(46, 133, 85, 0.32);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+:global([data-theme='dark']) .statsCensusBadge {
+  border-color: rgba(37, 194, 160, 0.35);
+}
+
+.statsCensusBadge:hover {
+  background-color: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+  color: #ffffff !important;
+}
+
 @media screen and (max-width: 996px) {
   .usageGrid {
     grid-template-columns: 1fr;

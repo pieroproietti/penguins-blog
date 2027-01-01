@@ -30,8 +30,31 @@ function censusWorldMapPlugin() {
           data.by_country &&
           typeof data.by_country === 'object'
         ) {
+          const totalDistros =
+            typeof data.total_distros === 'number' && data.total_distros > 0
+              ? data.total_distros
+              : typeof data.distro === 'number' && data.distro > 0
+                ? data.distro
+                : data.by_distro && typeof data.by_distro === 'object'
+                  ? Object.keys(data.by_distro).length
+                  : undefined;
+          const totalCountries =
+            typeof data.total_countries === 'number' && data.total_countries > 0
+              ? data.total_countries
+              : typeof data.country === 'number' && data.country > 0
+                ? data.country
+                : Object.keys(data.by_country).length;
           return {
             total_events: data.total_events,
+            ...(typeof data.unique_machines === 'number' && data.unique_machines > 0
+              ? { unique_machines: data.unique_machines }
+              : {}),
+            ...(typeof totalDistros === 'number' && totalDistros > 0
+              ? { total_distros: totalDistros }
+              : {}),
+            ...(typeof totalCountries === 'number' && totalCountries > 0
+              ? { total_countries: totalCountries }
+              : {}),
             ...(data.by_arch && typeof data.by_arch === 'object'
               ? { by_arch: data.by_arch }
               : {}),

@@ -7,6 +7,7 @@ import Layout from '@theme/Layout';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
 import CensusArch from '@site/src/components/CensusArch';
 import CensusWorldMap from '@site/src/components/CensusWorldMap';
+import useCensusData from '@site/src/components/CensusWorldMap/useCensusData';
 import ColibriShowcase from '@site/src/components/ColibriShowcase';
 
 import styles from './index.module.css';
@@ -167,6 +168,64 @@ const USAGE_CARDS = [
   },
 ];
 
+const CENSUS_BASE_URL = 'https://penguins-eggs.net/api/census';
+
+function formatStatNumber(n) {
+  return typeof n === 'number' && n > 0 ? n.toLocaleString('en-US') : '—';
+}
+
+function CensusStatsBox() {
+  const censusData = useCensusData();
+  const machines = formatStatNumber(censusData?.unique_machines);
+  const distros = formatStatNumber(censusData?.total_distros);
+  const countries = formatStatNumber(censusData?.total_countries);
+
+  return (
+    <div className={styles.statsBox} role="region" aria-label="Live Penguins Eggs usage statistics">
+      <div className={styles.statsMain}>
+        <span className={styles.statsLiveDot} aria-hidden="true" />
+        <p className={styles.statsText}>
+          <a
+            href={`${CENSUS_BASE_URL}#unique-machines`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.statsHighlight}
+            title="View unique machines on Penguins Eggs Census">
+            {machines} machines
+          </a>
+          ,{' '}
+          <a
+            href={`${CENSUS_BASE_URL}?#distro-all`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.statsHighlight}
+            title="View all Linux distributions on Penguins Eggs Census">
+            {distros} distributions
+          </a>{' '}
+          in{' '}
+          <a
+            href={`${CENSUS_BASE_URL}?#country-all`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.statsHighlight}
+            title="View all countries on Penguins Eggs Census">
+            {countries} countries
+          </a>{' '}
+          use <strong>penguins-eggs</strong> to create live ISOs from their Linux systems.
+        </p>
+      </div>
+      <a
+        href={CENSUS_BASE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.statsCensusBadge}
+        title="Explore live anonymous telemetry on Penguins Eggs Census">
+        Live Census ↗
+      </a>
+    </div>
+  );
+}
+
 function UsageIntro() {
   return (
     <section
@@ -214,6 +273,8 @@ function UsageIntro() {
           </article>
         ))}
       </div>
+
+      <CensusStatsBox />
     </section>
   );
 }
