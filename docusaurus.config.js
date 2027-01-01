@@ -5,6 +5,7 @@
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
 import { themes as prismThemes } from 'prism-react-renderer';
+import localSearchPlugin from './src/plugins/localSearchPlugin.js';
 
 /**
  * Fetches a fresh Census snapshot (by_arch, by_country) at build/start time
@@ -92,7 +93,7 @@ const config = {
     locales: ['en'],
   },
 
-  plugins: [censusWorldMapPlugin],
+  plugins: [censusWorldMapPlugin, localSearchPlugin],
 
   clientModules: ['./src/clientModules/gtagFallback.js'],
 
@@ -155,6 +156,12 @@ const config = {
             href: 'https://penguins-eggs.net/llms.txt',
             label: 'llms.txt',
             position: 'right',
+          },
+          {
+            href: 'https://github.com/pieroproietti',
+            position: 'right',
+            className: 'header-github-link',
+            'aria-label': 'GitHub repositories',
           },
         ],
       },
