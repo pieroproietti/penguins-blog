@@ -157,75 +157,6 @@ function HomepageHeader() {
   );
 }
 
-function LabShowcase() {
-  const labImgUrl = useBaseUrl('/img/penguins-lab.png');
-
-  return (
-    <section
-      className={styles.labSection}
-      id="lab"
-      aria-labelledby="penguins-lab-title">
-      <div className="container">
-        <div className={styles.labHeader}>
-          <h2 id="penguins-lab-title" className={styles.labTitle}>
-            penguins-lab — multi-arch QEMU/KVM orchestrator
-          </h2>
-          <p className={styles.labSubtitle}>
-            Pure-Go (<code>CGO_ENABLED=0</code>) VM lab orchestrator across <code>amd64</code>,{' '}
-            <code>arm64</code>, <code>loong64</code>, and <code>riscv64</code> with an embedded
-            Proxmox VE-style Web UI (<code>create</code>, <code>start</code>, <code>stop</code>),
-            strict <code>127.0.0.1:7006</code> default bind, conflict-free Proxmox VE symmetry, and
-            live CD-ROM/ISO hot-swap via QMP.
-          </p>
-        </div>
-
-        <figure className={styles.labCard}>
-          <a
-            href={labImgUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.labImageLink}
-            title="Open full-size penguins-lab screenshot">
-            <img
-              src={labImgUrl}
-              alt="penguins-lab Web UI — Go-based QEMU VM lab orchestrator with Proxmox-like tree, create/start/stop controls, 127.0.0.1 local bind, and live CD-ROM/ISO hot-swap via QMP"
-              width="2560"
-              height="1440"
-              loading="lazy"
-              decoding="async"
-              className={styles.labScreenshot}
-            />
-          </a>
-          <figcaption className={styles.labFooter}>
-            <div className={styles.labPills}>
-              <span className={styles.labBrand}>penguins-lab</span>
-              <code className={styles.labPill}>amd64 · arm64 · loong64 · riscv64</code>
-              <code className={styles.labPill}>127.0.0.1:7006 default bind</code>
-              <code className={styles.labPill}>QMP ISO hot-swap</code>
-            </div>
-            <div className={styles.labActions}>
-              <Link
-                to="/docs/lab"
-                className={styles.labActionBadge}
-                title="Read the penguins-lab overview">
-                Lab guide →
-              </Link>
-              <a
-                href={labImgUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.labActionBadge}
-                title="Open full-size penguins-lab screenshot">
-                Full screen ↗
-              </a>
-            </div>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-  );
-}
-
 export default function Home() {
   const {siteConfig} = useDocusaurusContext();
   return (
@@ -251,7 +182,6 @@ export default function Home() {
           <CensusWorldMap />
         </div>
         <ColibriShowcase />
-        <LabShowcase />
       </main>
     </Layout>
   );

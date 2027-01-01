@@ -10,6 +10,8 @@ import Translations from '@site/src/components/Translations';
 
 # 🧪 Penguins Lab: l'orchestratore multi-architettura QEMU/KVM in stile Proxmox VE
 
+[![Interfaccia web HTTPS di penguins-lab: albero delle macchine virtuali QEMU in stile Proxmox VE, autenticazione @pam/@lab su porta 7006, menu contestuali, task asincroni UPID a 9 campi e hot-swap live delle ISO tramite QMP](/img/penguins-lab.png)](pathname:///img/penguins-lab.png)
+
 Chi sviluppa, personalizza o rimasterizza distribuzioni Linux con `penguins-eggs` trascorre gran parte del proprio tempo a collaudare immagini ISO su più architetture: avviare una sessione live, verificare il boot UEFI, provare un'installazione su disco con **Krill** o **Calamares**, espellere il supporto ottico virtuale e controllare il primo riavvio del sistema installato.
 
 Allestire un intero nodo Proxmox VE dedicato sulla propria workstation è spesso eccessivo, mentre invocare a mano lunghe righe di comando `qemu-system-*` per `amd64`, `arm64`, `loong64` e `riscv64` finisce per rallentare proprio i cicli di collaudo più frequenti.
@@ -28,12 +30,6 @@ Allestire un intero nodo Proxmox VE dedicato sulla propria workstation è spesso
 | **Simmetria senza conflitti con Proxmox VE** | Utilizza l'intervallo VMID **`01–99`** (lasciando `100+` a Proxmox VE), file `<vmid>.conf` in sintassi Proxmox VE (`lab config`, `lab set`), la porta HTTPS **`7006`** (Proxmox usa `8006`), la cartella ISO condivisa `/var/lib/vz/template/iso/` e una guardia automatica in `lab setup` che estrae i pacchetti `.deb` mancanti nel runtime isolato `/usr/lib/penguins-lab/runtime/` senza mai alterare `pve-qemu-kvm`. |
 | **Isolamento loopback delle VM (`127.0.0.1`) e socket QMP `0600`** | Il demone privilegiato (`127.0.0.1:7085`), i forward SSH (`127.0.0.1:2201–2299`) e i server grafici SPICE (`127.0.0.1:5901–5999`) effettuano il bind **esclusivamente su `127.0.0.1`** con `-display none` e socket Unix QMP/daemon protetti da permessi **`0600`**. Anche `labproxy` (`0.0.0.0:7006`) può essere ristretto al solo loopback tramite `--bind 127.0.0.1:7006`. |
 | **Task asincroni `UPID`, hot-swap ISO via QMP e Web UI in 13 lingue** | Ogni azione sul ciclo di vita delle VM è tracciata da worker asincroni **`UPID`** a 9 campi (`tasks/<0-F>/<UPID>`) con streaming live dei log su CLI e Web UI; ogni VM espone un lettore `cdrom0` controllato via **QMP** per inserire o espellere `.iso` a macchina accesa; l'interfaccia web in **13 lingue** (incluso RTL persiano) offre rinomina inline e menu contestuali con tasto destro su nodi e VM. |
-
----
-
-## 🖥️ Anteprima dell'interfaccia
-
-![Interfaccia web HTTPS di penguins-lab: albero delle macchine virtuali QEMU in stile Proxmox VE, autenticazione @pam/@lab su porta 7006, menu contestuali, task asincroni UPID a 9 campi e hot-swap live delle ISO tramite QMP](/img/penguins-lab.png)
 
 ---
 
