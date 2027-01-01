@@ -175,13 +175,13 @@ export default function Home() {
           />
         </div>
         <HomepageFeatures />
-        <div className={clsx('container', styles.archContainer)}>
-          <CensusArch />
-        </div>
         <div className={clsx('container', styles.worldMapContainer)}>
           <CensusWorldMap />
         </div>
         <ColibriShowcase />
+        <div className={clsx('container', styles.archContainer)}>
+          <CensusArch />
+        </div>
       </main>
     </Layout>
   );
