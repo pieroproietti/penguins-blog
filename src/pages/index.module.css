@@ -48,13 +48,13 @@
   border-radius: 12px;
 }
 
-.donateButton {
+.supportButton {
   --ifm-button-background-color: #0077cc;
   --ifm-button-border-color: #0077cc;
   --ifm-button-color: #ffffff;
 }
 
-.donateButton:hover {
+.supportButton:hover {
   --ifm-button-background-color: #005fa3;
   --ifm-button-border-color: #005fa3;
 }

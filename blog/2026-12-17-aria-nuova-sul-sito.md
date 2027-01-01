@@ -33,7 +33,7 @@ In apertura trovate subito i pulsanti dedicati ai tre strumenti che compongono l
 * **[Chef](/docs/chef)** — la cucina dichiarativa YAML (`chef`) per vestire un sistema minimale tramite ricette, *costumes* e script POSIX trasparenti (`chef -s`).
 * **[Wizard](/docs/eggs/wizard)** — la guida al nuovo cruscotto testuale TUI (`wizard`), nato con uno scopo preciso e leggero: accompagnare per mano i nuovi utenti nella creazione della propria ISO con `eggs produce`, mostrando sempre in anteprima il comando reale che verrà eseguito.
 
-Accanto a loro restano ovviamente a portata di clic **[Census](https://penguins-eggs.net/api/census)**, **[Downloads](https://penguins-eggs.net/basket/)** e la pagina **[Donate](/docs/donate)** per chi desidera sostenere il progetto.
+Accanto a loro restano ovviamente a portata di clic **[Census](https://penguins-eggs.net/api/census)**, **[Downloads](https://penguins-eggs.net/basket/)** e la pagina **[Support](/docs/support)** per chi desidera sostenere il progetto.
 
 ### 2. Dalle istruzioni statiche per distro al polso vivo di Census
 

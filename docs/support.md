@@ -1,7 +1,7 @@
 ---
 title: Support penguins-eggs
 authors: pieroproietti
-slug: donate
+slug: support
 lang: en
 ---
 import Translations from '@site/src/components/Translations';
@@ -28,9 +28,11 @@ Your contribution is not just a donation: it is a direct investment in the stabi
 
 ### Where the funds go (Transparency)
 Contributions are used exclusively for:
-1. Maintaining build servers, CI/CD pipelines, and international mirrors (including the Asian mirror for the OpenAtom community).
-2. Domain, hosting, and external service costs (e.g., AI integration).
-3. Time dedicated to developing new features, bug fixing, and supporting new distribution releases.
+
+1. Maintaining build servers, CI/CD pipelines, and international mirrors (**including a dedicated Asian mirror for the OpenAtom community**).
+2. **Expanding ecosystem support: actively adding and testing `loong64` architecture, `openEuler`, and `Deepin` distributions.**
+3. Domain, hosting, and external service costs (e.g., AI integration).
+4. Time dedicated to developing new features, bug fixing, and supporting new distribution releases.
 
 Thanks to you, penguins-eggs can remain a powerful, free, and independent tool.
 
