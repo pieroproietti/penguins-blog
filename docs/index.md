@@ -55,7 +55,3 @@ Il racconto evolutivo dietro `penguins-eggs` (*No Matter*): dieci anni di dialog
 * Testare da GRUB, distribuire e schiudere la propria esperienza su una nuova macchina con `eggs sysinstall`.
 
 ---
-
-## Documentazione storica
-
-* 🏛️ **[Eggs users' guide (edizione storica TypeScript)](./eggs-users-guide.md)** — Il manuale storico di `penguins-eggs-legacy`.

@@ -215,7 +215,7 @@ const config = {
                 to: '/docs/no-matter',
               },
               {
-                label: 'Eggs users\' guide (Legacy)',
+                label: 'Eggs users\' guide',
                 to: '/docs/eggs-users-guide',
               },
             ],
