@@ -330,11 +330,10 @@ export default function ColibriShowcase() {
       <div className="container">
         <div className={styles.sectionHeader}>
           <h2 id="colibri-showcase-title" className={styles.title}>
-            One recipe, 6 Linux families, 4 CPU architectures
+            Create Your familiar desktop on every distro
           </h2>
           <p className={styles.subtitle}>
-            Same lightweight Xfce4 desktop (colibri), same theme, same workflow — built with chef
-            and remastered with eggs across x86_64, ARM64, RISC-V, and LoongArch.
+            Debian, Ubuntu, Arch, Fedora, openSUSE, Alpine — x86_64, arm64, riscv64 and loong64
           </p>
         </div>
 
