@@ -75,7 +75,7 @@ export default function CensusArch() {
     .sort((a, b) => b[1] - a[1])
     .map(([key, count]) => ({
       key,
-      isa: 'other',
+      isa: key === 'loong64' || key === 'loongarch64' ? 'LoongArch' : '',
       theme: 'other',
       count,
     }));
@@ -109,7 +109,7 @@ export default function CensusArch() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.titleLink}>
-            Arch
+            Remaster your system on any architecture
           </a>
         </h2>
         <div className={styles.headerRight}>
@@ -151,7 +151,7 @@ export default function CensusArch() {
                         <ChipIcon />
                       </span>
                       <span className={styles.archName}>{row.key}</span>
-                      <span className={styles.archIsaBadge}>{row.isa}</span>
+                      {row.isa && <span className={styles.archIsaBadge}>{row.isa}</span>}
                     </div>
                     <div className={styles.archMetrics}>
                       <span className={styles.archCount}>{row.count}</span>

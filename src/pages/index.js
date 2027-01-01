@@ -351,7 +351,6 @@ export default function Home() {
       description="On the road of Remastersys, Refracta, Systemback and father Knoppix!">
       <HomepageHeader />
       <main>
-        <UsageIntro />
         <div className={clsx('container', styles.headerImageContainer)}>
           <img
             className={styles.headerImage}
@@ -361,6 +360,7 @@ export default function Home() {
             height="724"
           />
         </div>
+        <UsageIntro />
         <HomepageFeatures />
         <div className={clsx('container', styles.worldMapContainer)}>
           <CensusWorldMap />
