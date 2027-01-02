@@ -1,0 +1,148 @@
+{
+  "packages": [
+    {
+      "name": "eggs-setup-26.12.30-amd64",
+      "url": "https://penguins-eggs.net/basket/packages/eggs-setup-26.12.30-amd64",
+      "lastModified": "2026-12-30 18:33",
+      "size": "19M"
+    },
+    {
+      "name": "eggs-setup-26.12.30-arm64",
+      "url": "https://penguins-eggs.net/basket/packages/eggs-setup-26.12.30-arm64",
+      "lastModified": "2026-12-30 18:33",
+      "size": "18M"
+    },
+    {
+      "name": "eggs-setup-26.12.30-loong64",
+      "url": "https://penguins-eggs.net/basket/packages/eggs-setup-26.12.30-loong64",
+      "lastModified": "2026-12-30 18:33",
+      "size": "18M"
+    },
+    {
+      "name": "eggs-setup-26.12.30-riscv64",
+      "url": "https://penguins-eggs.net/basket/packages/eggs-setup-26.12.30-riscv64",
+      "lastModified": "2026-12-30 18:33",
+      "size": "18M"
+    },
+    {
+      "name": "lab-setup-amd64-26.12.31",
+      "url": "https://penguins-eggs.net/basket/packages/lab-setup-amd64-26.12.31",
+      "lastModified": "2026-12-31 06:01",
+      "size": "29M"
+    }
+  ],
+  "isos": [
+    {
+      "name": "egg-of-alpine-3.25.1-naked-amd64-2026-12-30_1049.iso",
+      "url": "https://penguins-eggs.net/basket/isos/naked/egg-of-alpine-3.25.1-naked-amd64-2026-12-30_1049.iso",
+      "folder": "naked",
+      "lastModified": "2026-12-31 08:38",
+      "size": "249M"
+    },
+    {
+      "name": "egg-of-arch-naked-amd64-2026-12-30_1052.iso",
+      "url": "https://penguins-eggs.net/basket/isos/naked/egg-of-arch-naked-amd64-2026-12-30_1052.iso",
+      "folder": "naked",
+      "lastModified": "2026-12-31 08:39",
+      "size": "1.0G"
+    },
+    {
+      "name": "egg-of-debian-trixie-naked-amd64-2026-12-30_1054.iso",
+      "url": "https://penguins-eggs.net/basket/isos/naked/egg-of-debian-trixie-naked-amd64-2026-12-30_1054.iso",
+      "folder": "naked",
+      "lastModified": "2026-12-31 08:39",
+      "size": "823M"
+    },
+    {
+      "name": "egg-of-debian-trixie-naked-arm64-2026-12-30_1139.iso",
+      "url": "https://penguins-eggs.net/basket/isos/naked/egg-of-debian-trixie-naked-arm64-2026-12-30_1139.iso",
+      "folder": "naked",
+      "lastModified": "2026-12-31 08:40",
+      "size": "571M"
+    },
+    {
+      "name": "egg-of-debian-trixie-naked-loong64-2026-12-31_0826.iso",
+      "url": "https://penguins-eggs.net/basket/isos/naked/egg-of-debian-trixie-naked-loong64-2026-12-31_0826.iso",
+      "folder": "naked",
+      "lastModified": "2026-12-31 08:40",
+      "size": "388M"
+    },
+    {
+      "name": "egg-of-debian-trixie-naked-riscv64-2026-12-31_0835.iso",
+      "url": "https://penguins-eggs.net/basket/isos/naked/egg-of-debian-trixie-naked-riscv64-2026-12-31_0835.iso",
+      "folder": "naked",
+      "lastModified": "2026-12-31 08:41",
+      "size": "454M"
+    },
+    {
+      "name": "egg-of-deepin-crimson-naked-amd64-2026-12-30_0957.iso",
+      "url": "https://penguins-eggs.net/basket/isos/naked/egg-of-deepin-crimson-naked-amd64-2026-12-30_0957.iso",
+      "folder": "naked",
+      "lastModified": "2026-12-31 08:41",
+      "size": "444M"
+    },
+    {
+      "name": "egg-of-devuan-excalibur-naked-amd64-2026-12-30_1059.iso",
+      "url": "https://penguins-eggs.net/basket/isos/naked/egg-of-devuan-excalibur-naked-amd64-2026-12-30_1059.iso",
+      "folder": "naked",
+      "lastModified": "2026-12-31 08:42",
+      "size": "750M"
+    },
+    {
+      "name": "egg-of-fedora-44-naked-amd64-2026-12-30_1101.iso",
+      "url": "https://penguins-eggs.net/basket/isos/naked/egg-of-fedora-44-naked-amd64-2026-12-30_1101.iso",
+      "folder": "naked",
+      "lastModified": "2026-12-31 08:43",
+      "size": "1.2G"
+    },
+    {
+      "name": "egg-of-manjaro-naked-amd64-2026-12-30_1108.iso",
+      "url": "https://penguins-eggs.net/basket/isos/naked/egg-of-manjaro-naked-amd64-2026-12-30_1108.iso",
+      "folder": "naked",
+      "lastModified": "2026-12-31 08:44",
+      "size": "1.2G"
+    },
+    {
+      "name": "egg-of-openeuler-26.09-naked-amd64-2026-12-30_1113.iso",
+      "url": "https://penguins-eggs.net/basket/isos/naked/egg-of-openeuler-26.09-naked-amd64-2026-12-30_1113.iso",
+      "folder": "naked",
+      "lastModified": "2026-12-31 08:46",
+      "size": "1.3G"
+    },
+    {
+      "name": "egg-of-openkylin-huanghe-naked-amd64-2026-12-30_1119.iso",
+      "url": "https://penguins-eggs.net/basket/isos/naked/egg-of-openkylin-huanghe-naked-amd64-2026-12-30_1119.iso",
+      "folder": "naked",
+      "lastModified": "2026-12-31 08:46",
+      "size": "2.0G"
+    },
+    {
+      "name": "egg-of-openkylin-huanghe-openkylin-arm64-2026-12-30_1130.iso",
+      "url": "https://penguins-eggs.net/basket/isos/naked/egg-of-openkylin-huanghe-openkylin-arm64-2026-12-30_1130.iso",
+      "folder": "naked",
+      "lastModified": "2026-12-31 08:48",
+      "size": "1.6G"
+    },
+    {
+      "name": "egg-of-opensuse-slowroll-20261201-naked-amd64-2026-12-30_1122.iso",
+      "url": "https://penguins-eggs.net/basket/isos/naked/egg-of-opensuse-slowroll-20261201-naked-amd64-2026-12-30_1122.iso",
+      "folder": "naked",
+      "lastModified": "2026-12-31 08:49",
+      "size": "2.0G"
+    },
+    {
+      "name": "egg-of-ubuntu-resolute-naked-amd64-2026-12-30_1027.iso",
+      "url": "https://penguins-eggs.net/basket/isos/naked/egg-of-ubuntu-resolute-naked-amd64-2026-12-30_1027.iso",
+      "folder": "naked",
+      "lastModified": "2026-12-31 08:51",
+      "size": "1.7G"
+    },
+    {
+      "name": "egg-of-ubuntu-stonking-naked-arm64-2026-12-30_1110.iso",
+      "url": "https://penguins-eggs.net/basket/isos/naked/egg-of-ubuntu-stonking-naked-arm64-2026-12-30_1110.iso",
+      "folder": "naked",
+      "lastModified": "2026-12-31 08:52",
+      "size": "1.6G"
+    }
+  ]
+}

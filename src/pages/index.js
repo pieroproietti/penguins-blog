@@ -344,7 +344,7 @@ const ECOSYSTEM_BUTTONS = [
     label: 'download',
     subtitle: 'setup & ISOs',
     title: 'Download installers and ISOs',
-    to: 'https://penguins-eggs.net/basket/',
+    to: '/download',
     theme: 'theme_download',
     Icon: DownloadsIcon,
   },

@@ -79,7 +79,7 @@ function censusWorldMapPlugin() {
         devServer: {
           proxy: [
             {
-              context: ['/api/census'],
+              context: ['/api/census', '/basket'],
               target: 'https://penguins-eggs.net',
               changeOrigin: true,
               secure: true,
@@ -285,7 +285,7 @@ const config = {
             items: [
               {
                 label: 'Downloads',
-                href: 'https://penguins-eggs.net/basket/',
+                to: '/download',
               },
               {
                 label: 'Sourceforge',
