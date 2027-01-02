@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Layout from '@theme/Layout';
+import Heading from '@theme/Heading';
 import useBasketData from '@site/src/components/BasketDownloads/useBasketData';
 import {ARCH_META} from '@site/src/components/BasketDownloads/basketParser';
 import styles from './download.module.css';
@@ -224,12 +225,8 @@ export default function DownloadPage() {
               {isLive ? 'Synced live with /basket/' : 'Basket catalog ready'}
             </span>
             <div className={styles.rawLinks}>
-              <a
-                href={BASKET_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.rawLink}>
-                Browse raw /basket/ index ↗
+              <a href={BASKET_URL} className={styles.rawLink}>
+                Browse raw /basket/ index
               </a>
               <a
                 href={GITHUB_EGGS_RELEASES}
@@ -252,13 +249,13 @@ export default function DownloadPage() {
 
       <main className={clsx('container', styles.mainContent)}>
         {/* 1. Universal Static Suite: eggs-setup */}
-        <section className={styles.installerSection} aria-labelledby="eggs-setup-heading">
+        <section className={styles.installerSection} aria-labelledby="installers">
           <div className={styles.sectionHeader}>
             <div>
               <div className={styles.titleRow}>
-                <h2 id="eggs-setup-heading" className={styles.sectionTitle}>
+                <Heading as="h2" id="installers" className={styles.sectionTitle}>
                   1. Penguins&apos; Eggs Static Suite (<code>eggs-setup</code>)
-                </h2>
+                </Heading>
                 {eggsLatestVersion && (
                   <span className={styles.versionPill}>v{eggsLatestVersion}</span>
                 )}
@@ -476,13 +473,13 @@ export default function DownloadPage() {
         )}
 
         {/* 3. Ready-to-Boot Live ISOs */}
-        <section className={styles.isosSection} aria-labelledby="live-isos-heading">
+        <section className={styles.isosSection} aria-labelledby="naked">
           <div className={styles.sectionHeader}>
             <div>
               <div className={styles.titleRow}>
-                <h2 id="live-isos-heading" className={styles.sectionTitle}>
+                <Heading as="h2" id="naked" className={styles.sectionTitle}>
                   3. Ready-to-Boot Live ISOs
-                </h2>
+                </Heading>
                 <span className={styles.countPill}>{filteredIsos.length} ISOs</span>
               </div>
               <p className={styles.sectionDesc}>
@@ -492,12 +489,8 @@ export default function DownloadPage() {
                 <code>chef</code>.
               </p>
             </div>
-            <a
-              href={`${BASKET_URL}isos/`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.docsShortcutMuted}>
-              Raw /basket/isos/ ↗
+            <a href={`${BASKET_URL}isos/`} className={styles.docsShortcutMuted}>
+              Raw /basket/isos/
             </a>
           </div>
 

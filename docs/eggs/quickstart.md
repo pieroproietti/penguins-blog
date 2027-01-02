@@ -14,7 +14,7 @@ This walkthrough takes you from a freshly installed Linux machine to producing a
 
 ## 1. Universal Installation with `eggs-setup`
 
-There is no need to hunt down `.deb`, `.rpm`, or AUR packages for your specific derivative. Grab the universal static installer for your CPU architecture (`amd64`, `arm64`, or `riscv64`) from the [Downloads page](/download), [GitHub Releases](https://github.com/pieroproietti/penguins-eggs/releases/latest), or the [penguins-eggs.net basket](https://penguins-eggs.net/basket/packages/), make it executable, and run it with `sudo`:
+There is no need to hunt down `.deb`, `.rpm`, or AUR packages for your specific derivative. Grab the universal static installer for your CPU architecture (`amd64`, `arm64`, or `riscv64`) from the [Downloads page](/download#installers) or [GitHub Releases](https://github.com/pieroproietti/penguins-eggs/releases/latest), make it executable, and run it with `sudo`:
 
 ```bash
 chmod +x eggs-setup-*-amd64
