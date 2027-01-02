@@ -114,77 +114,36 @@ function SupportIcon() {
   );
 }
 
-const cardIconProps = {
-  className: styles.usageCardIconSvg,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: '2',
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-  'aria-hidden': 'true',
-};
-
-function DiscIsoIcon() {
-  return (
-    <svg {...cardIconProps}>
-      <circle cx="12" cy="12" r="10" />
-      <circle cx="12" cy="12" r="3" />
-      <path d="M6.5 12a5.5 5.5 0 0 1 5.5-5.5" />
-    </svg>
-  );
-}
-
-function ShieldCloneIcon() {
-  return (
-    <svg {...cardIconProps}>
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
-      <rect x="9" y="11" width="6" height="5" rx="1" />
-      <path d="M10 11V9a2 2 0 1 1 4 0v2" />
-    </svg>
-  );
-}
-
-function LayersDistroIcon() {
-  return (
-    <svg {...cardIconProps}>
-      <polygon points="12 2 2 7 12 12 22 7 12 2" />
-      <polyline points="2 12 12 17 22 12" />
-      <polyline points="2 17 12 22 22 17" />
-    </svg>
-  );
-}
-
 const USAGE_CARDS = [
   {
     key: 'live-iso',
+    icon: '📦',
     title: 'Live & Installable ISO',
     description:
       'Package your configured system into a clean, hybrid UEFI/BIOS live image — ready to boot from USB or install to disk with Krill and Calamares.',
     commands: ['sudo eggs produce', 'wizard'],
     to: '/docs/eggs/quickstart',
     linkLabel: 'Quickstart →',
-    Icon: DiscIsoIcon,
   },
   {
     key: 'clone-backup',
+    icon: '🔒',
     title: 'Clone & Encrypted Backup',
     description:
       'Capture an exact bootable snapshot of your machine — preserving accounts, settings, and personal data — with optional LUKS2 encryption.',
     commands: ['sudo eggs produce --clone', '--crypted'],
     to: '/docs/eggs/reference',
     linkLabel: 'CLI reference →',
-    Icon: ShieldCloneIcon,
   },
   {
     key: 'custom-distro',
+    icon: '🎨',
     title: 'Custom Distro Respins',
     description:
       'Build tailored desktops, costumes, and developer workstations from a minimal CLI base across Linux families using declarative YAML recipes.',
     commands: ['chef', 'chef colibri calamares'],
     to: '/docs/chef',
     linkLabel: 'Chef guide →',
-    Icon: LayersDistroIcon,
   },
 ];
 
@@ -262,12 +221,12 @@ function UsageIntro() {
       </div>
 
       <div className={styles.usageGrid}>
-        {USAGE_CARDS.map(({key, title, description, commands, to, linkLabel, Icon}) => (
+        {USAGE_CARDS.map(({key, icon, title, description, commands, to, linkLabel}) => (
           <article key={key} className={styles.usageCard}>
             <div className={styles.usageCardTop}>
               <div className={styles.usageCardHeader}>
-                <span className={styles.usageCardIcon}>
-                  <Icon />
+                <span className={styles.usageCardIcon} aria-hidden="true">
+                  {icon}
                 </span>
                 <h3 className={styles.usageCardTitle}>
                   <Link to={to} className={styles.usageCardTitleLink}>

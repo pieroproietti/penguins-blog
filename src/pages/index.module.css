@@ -425,7 +425,8 @@
   height: 34px;
   border-radius: 8px;
   flex-shrink: 0;
-  color: var(--ifm-color-primary);
+  font-size: 1.15rem;
+  line-height: 1;
   background-color: rgba(46, 133, 85, 0.12);
   border: 1px solid rgba(46, 133, 85, 0.24);
 }
@@ -433,11 +434,6 @@
 :global([data-theme='dark']) .usageCardIcon {
   background-color: rgba(37, 194, 160, 0.14);
   border-color: rgba(37, 194, 160, 0.3);
-}
-
-.usageCardIconSvg {
-  width: 18px;
-  height: 18px;
 }
 
 .usageCardTitle {
