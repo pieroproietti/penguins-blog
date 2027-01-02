@@ -12,21 +12,14 @@
 .title {
   font-size: 2rem;
   line-height: 1.25;
-  margin-bottom: 0.75rem;
-}
-
-.subtitle {
-  font-size: 1.08rem;
-  line-height: 1.6;
-  color: var(--ifm-color-emphasis-700);
-  margin: 0;
+  margin-bottom: 0;
 }
 
 /* Carousel Card */
 .carouselCard {
   width: 100%;
   max-width: 960px;
-  margin: 0 auto 1.6rem;
+  margin: 0 auto;
   border-radius: 12px;
   border: 1px solid var(--ifm-color-emphasis-200);
   background-color: var(--ifm-card-background-color);
@@ -354,113 +347,6 @@
   border-radius: 4px;
 }
 
-/* Synced Interactive Summary Table */
-.tableWrapper {
-  width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
-  overflow-x: auto;
-  border-radius: 12px;
-  border: 1px solid var(--ifm-color-emphasis-200);
-  background-color: var(--ifm-card-background-color);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-}
-
-.tableHeaderBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.5rem 0.95rem;
-  font-size: 0.78rem;
-  color: var(--ifm-color-emphasis-600);
-  background-color: var(--ifm-color-emphasis-100);
-  border-bottom: 1px solid var(--ifm-color-emphasis-200);
-}
-
-.tableHint {
-  font-weight: 500;
-}
-
-.summaryTable {
-  display: table;
-  width: 100%;
-  margin: 0;
-  border-collapse: collapse;
-  font-size: 0.93rem;
-}
-
-.summaryTable th,
-.summaryTable td {
-  padding: 0.65rem 0.95rem;
-  text-align: left;
-  border: none;
-  border-bottom: 1px solid var(--ifm-color-emphasis-200);
-  white-space: nowrap;
-}
-
-.summaryTable thead tr {
-  background-color: var(--ifm-color-emphasis-100);
-  border-top: none;
-}
-
-.summaryTable thead th {
-  font-weight: 700;
-  color: var(--ifm-font-color-base);
-}
-
-.summaryTable tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.tableRow {
-  cursor: pointer;
-  transition: background-color 0.14s ease;
-}
-
-.tableRow:nth-child(2n) {
-  background-color: transparent;
-}
-
-.tableRow:hover {
-  background-color: var(--ifm-color-emphasis-100);
-}
-
-.tableRowActive,
-.tableRowActive:nth-child(2n),
-.tableRowActive:hover {
-  background-color: rgba(46, 133, 85, 0.11);
-}
-
-:global([data-theme='dark']) .tableRowActive,
-:global([data-theme='dark']) .tableRowActive:nth-child(2n),
-:global([data-theme='dark']) .tableRowActive:hover {
-  background-color: rgba(37, 194, 160, 0.14);
-}
-
-.distroCell {
-  font-weight: 600;
-}
-
-.rowIndicator {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 0.55rem;
-  vertical-align: middle;
-  border-radius: 999px;
-  background-color: var(--ifm-color-emphasis-300);
-  transition: transform 0.16s ease, background-color 0.16s ease;
-}
-
-.tableRowActive .rowIndicator {
-  background-color: var(--ifm-color-primary);
-  transform: scale(1.35);
-}
-
-.numericCell {
-  font-variant-numeric: tabular-nums;
-}
-
 @media screen and (max-width: 768px) {
   .showcaseSection {
     padding: 2rem 0 2.5rem;
@@ -468,10 +354,6 @@
 
   .title {
     font-size: 1.55rem;
-  }
-
-  .subtitle {
-    font-size: 0.98rem;
   }
 
   .navArrow {

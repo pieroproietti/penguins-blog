@@ -239,7 +239,6 @@ export default function ColibriShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isPausedByHover, setIsPausedByHover] = useState(false);
-  const stageRef = useRef(null);
   const touchStartXRef = useRef(null);
 
   const count = COLIBRI_ITEMS.length;
@@ -281,16 +280,6 @@ export default function ColibriShowcase() {
     return () => clearInterval(timer);
   }, [isPlaying, isPausedByHover, count, activeIndex]);
 
-  const handleRowSelect = (index) => {
-    goTo(index);
-    if (stageRef.current && typeof window !== 'undefined') {
-      const rect = stageRef.current.getBoundingClientRect();
-      if (rect.top < 64 || rect.bottom > window.innerHeight + 120) {
-        stageRef.current.scrollIntoView({behavior: 'smooth', block: 'nearest'});
-      }
-    }
-  };
-
   const handleStageKeyDown = (e) => {
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
@@ -330,15 +319,11 @@ export default function ColibriShowcase() {
       <div className="container">
         <div className={styles.sectionHeader}>
           <h2 id="colibri-showcase-title" className={styles.title}>
-            Create Your familiar desktop on every distro
+            Create your respin on every distro
           </h2>
-          <p className={styles.subtitle}>
-            Debian, Ubuntu, Arch, Fedora, openSUSE, Alpine — x86_64, arm64, riscv64 and loong64
-          </p>
         </div>
 
         <div
-          ref={stageRef}
           className={styles.carouselCard}
           onMouseEnter={() => setIsPausedByHover(true)}
           onMouseLeave={() => setIsPausedByHover(false)}
@@ -429,67 +414,6 @@ export default function ColibriShowcase() {
               />
             ))}
           </div>
-        </div>
-
-        <div className={styles.tableWrapper}>
-          <div className={styles.tableHeaderBar}>
-            <span className={styles.tableHint}>
-              Click any row to display its desktop screenshot above
-            </span>
-          </div>
-          <table className={styles.summaryTable}>
-            <thead>
-              <tr>
-                <th>Distribution</th>
-                <th>Arch</th>
-                <th>Kernel</th>
-                <th>Packages</th>
-                <th>RAM used</th>
-                <th>
-                  Disk <code>/</code>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {COLIBRI_ITEMS.map((item, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <tr
-                    key={item.id}
-                    className={clsx(styles.tableRow, isActive && styles.tableRowActive)}
-                    onClick={() => handleRowSelect(idx)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        handleRowSelect(idx);
-                      }
-                    }}
-                    tabIndex={0}
-                    role="button"
-                    aria-pressed={isActive}
-                    aria-label={`Preview ${item.distro} (${item.arch})`}>
-                    <td className={styles.distroCell}>
-                      <span className={styles.rowIndicator} aria-hidden="true" />
-                      <span>{item.distro}</span>
-                    </td>
-                    <td>
-                      <span className={clsx(styles.archPill, styles[`archPill_${item.archTheme}`])}>
-                        {item.arch}
-                      </span>
-                    </td>
-                    <td>
-                      <code>{item.kernel}</code>
-                    </td>
-                    <td>
-                      {item.pkgCount} (<code>{item.pkgMgr}</code>)
-                    </td>
-                    <td className={styles.numericCell}>{item.ram}</td>
-                    <td className={styles.numericCell}>{item.disk}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
         </div>
       </div>
     </section>
