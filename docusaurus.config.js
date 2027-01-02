@@ -91,6 +91,41 @@ function censusWorldMapPlugin() {
   };
 }
 
+/**
+ * Fetches the current GitHub stargazers count for pieroproietti/penguins-eggs
+ * at build/start time (falling back silently when offline).
+ * @returns {import('@docusaurus/types').Plugin}
+ */
+function githubStarsPlugin() {
+  return {
+    name: 'github-stars',
+    async loadContent() {
+      try {
+        const res = await fetch('https://api.github.com/repos/pieroproietti/penguins-eggs', {
+          headers: {
+            Accept: 'application/vnd.github+json',
+            'User-Agent': 'penguins-eggs-blog',
+          },
+          signal: AbortSignal.timeout(2500),
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data && typeof data.stargazers_count === 'number' && data.stargazers_count >= 0) {
+          return { stars: data.stargazers_count };
+        }
+      } catch {
+        // Offline / sandboxed build: GitHubStarButton falls back to cached/static count
+      }
+      return null;
+    },
+    async contentLoaded({ content, actions }) {
+      if (content) {
+        actions.setGlobalData(content);
+      }
+    },
+  };
+}
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'penguins\' eggs',
@@ -116,7 +151,19 @@ const config = {
     locales: ['en'],
   },
 
-  plugins: [censusWorldMapPlugin, localSearchPlugin],
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'alternate',
+        type: 'text/plain',
+        href: 'https://penguins-eggs.net/llms.txt',
+        title: 'LLMs context',
+      },
+    },
+  ],
+
+  plugins: [censusWorldMapPlugin, githubStarsPlugin, localSearchPlugin],
 
   clientModules: ['./src/clientModules/gtagFallback.js'],
 
@@ -176,15 +223,15 @@ const config = {
             position: 'left',
           },
           {
-            href: 'https://penguins-eggs.net/llms.txt',
-            label: 'llms.txt',
-            position: 'right',
-          },
-          {
             href: 'https://github.com/pieroproietti',
             position: 'right',
             className: 'header-github-link',
             'aria-label': 'GitHub repositories',
+          },
+          {
+            type: 'custom-githubStar',
+            repo: 'pieroproietti/penguins-eggs',
+            position: 'right',
           },
         ],
       },
@@ -247,6 +294,10 @@ const config = {
               {
                 label: 'GitHub',
                 href: 'https://github.com/pieroproietti/',
+              },
+              {
+                label: 'llms.txt',
+                href: 'https://penguins-eggs.net/llms.txt',
               },
             ],
           },

@@ -44,7 +44,7 @@ pnpm serve          # serve the production build (also ./serve.sh)
 | `src/pages/` | Homepage (`index.js` and `index.module.css`). |
 | `src/components/` | React components: `GiscusComponent` (comments via Giscus), `HomepageFeatures`, `Translations`. |
 | `static/` | Served as-is at the site root: `images/`, `img/`, **`llms.txt`** (AI context, see below). |
-| `docusaurus.config.js` | Site config: url `https://penguins-eggs.net`, locale `en`, Google gtag/Tag Manager, `onBrokenLinks: 'warn'`. Navbar: `penguins' eggs` \| `docs` \| `blog` \| `about me` \| `llms.txt`. |
+| `docusaurus.config.js` | Site config: url `https://penguins-eggs.net`, locale `en`, Google gtag/Tag Manager, `onBrokenLinks: 'warn'`. Navbar: `penguins' eggs` \| `docs` \| `blog` \| `about me` (left) and GitHub + Star button (right); `llms.txt` in footer under *More* and `<head>`. |
 
 ## static/llms.txt — keep it true
 

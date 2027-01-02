@@ -1,0 +1,117 @@
+.navbarItemWrapper {
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 0.2rem;
+  padding-right: 0.5rem;
+}
+
+.starPill {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background-color: var(--ifm-color-emphasis-100);
+  color: var(--ifm-font-color-base) !important;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none !important;
+  overflow: hidden;
+  user-select: none;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
+}
+
+.starPill:hover,
+.starPill:focus-visible {
+  background-color: var(--ifm-background-surface-color);
+  border-color: #eab308;
+  box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.18);
+  color: var(--ifm-font-color-base) !important;
+  outline: none;
+}
+
+.starMain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.62rem 0 0.68rem;
+  height: 100%;
+}
+
+.starIcon {
+  flex-shrink: 0;
+  fill: #d97706;
+  transition: transform 0.18s ease, fill 0.18s ease;
+}
+
+:global([data-theme='dark']) .starIcon {
+  fill: #facc15;
+}
+
+.starPill:hover .starIcon,
+.starPill:focus-visible .starIcon,
+.mobileLink:hover .starIcon {
+  fill: #eab308;
+  transform: scale(1.16) rotate(-6deg);
+}
+
+:global([data-theme='dark']) .starPill:hover .starIcon,
+:global([data-theme='dark']) .starPill:focus-visible .starIcon,
+:global([data-theme='dark']) .mobileLink:hover .starIcon {
+  fill: #fde047;
+}
+
+.starLabel {
+  white-space: nowrap;
+}
+
+.starCount {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 0.62rem 0 0.52rem;
+  border-left: 1px solid var(--ifm-color-emphasis-300);
+  background-color: rgba(127, 127, 127, 0.08);
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.starPill:hover .starCount,
+.starPill:focus-visible .starCount {
+  border-left-color: rgba(234, 179, 8, 0.45);
+  color: var(--ifm-font-color-base);
+}
+
+/* Mobile drawer menu item */
+.mobileLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mobileMain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mobileCount {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-emphasis-800);
+}
