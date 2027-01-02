@@ -1,5 +1,6 @@
 ---
 title: "OADC 2026 - Speacker bio"
+lang: en
 ---
 
 **Piero Proietti**

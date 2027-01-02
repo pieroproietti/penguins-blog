@@ -1,5 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
+import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -174,7 +175,7 @@ function CensusStatsBox() {
           </a>
           ,{' '}
           <a
-            href={`${CENSUS_BASE_URL}?#distro-all`}
+            href={`${CENSUS_BASE_URL}#distro-all`}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.statsHighlight}
@@ -183,7 +184,7 @@ function CensusStatsBox() {
           </a>{' '}
           in{' '}
           <a
-            href={`${CENSUS_BASE_URL}?#country-all`}
+            href={`${CENSUS_BASE_URL}#country-all`}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.statsHighlight}
@@ -373,22 +374,86 @@ function HomepageHeader() {
   );
 }
 
+const HOME_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://penguins-eggs.net/#website',
+      url: 'https://penguins-eggs.net',
+      name: "penguins' eggs",
+      description:
+        'Universal pure-Go Linux live ISO remastering, system cloning, bare-metal installation, and declarative YAML provisioning suite across Debian, Ubuntu, Arch, Fedora, RHEL, Alpine, openSUSE, and derivatives.',
+      inLanguage: 'en',
+      publisher: {
+        '@type': 'Person',
+        name: 'Piero Proietti',
+        url: 'https://penguins-eggs.net/docs/about-me',
+        sameAs: ['https://github.com/pieroproietti'],
+      },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': 'https://penguins-eggs.net/#software',
+      name: "Penguins' Eggs",
+      alternateName: ['penguins-eggs', 'eggs', 'eggs-setup', 'penguins-chef'],
+      url: 'https://penguins-eggs.net',
+      downloadUrl: 'https://penguins-eggs.net/download',
+      installUrl: 'https://penguins-eggs.net/download',
+      softwareHelp: 'https://penguins-eggs.net/docs',
+      releaseNotes: 'https://github.com/pieroproietti/penguins-eggs/releases',
+      image: 'https://penguins-eggs.net/img/penguins-eggs-social-card.jpg',
+      applicationCategory: 'SystemApplication',
+      applicationSubCategory: 'Linux Live ISO Remastering & System Provisioning',
+      operatingSystem:
+        'Linux (Debian, Ubuntu, Linux Mint, Devuan, Arch, Manjaro, Fedora, RHEL, Rocky, AlmaLinux, Alpine, openSUSE, openEuler, openKylin; amd64, arm64, riscv64)',
+      license: 'https://opensource.org/licenses/MIT',
+      isAccessibleForFree: true,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'EUR',
+      },
+      author: {
+        '@type': 'Person',
+        name: 'Piero Proietti',
+        url: 'https://github.com/pieroproietti',
+      },
+      featureList: [
+        'Bootable hybrid UEFI/BIOS Live ISO creation (sudo eggs produce)',
+        'System cloning and LUKS2-encrypted live backups (--clone, --crypted)',
+        'Krill TUI/unattended and dynamic Calamares GUI bare-metal installer',
+        'Declarative cross-distro YAML provisioning (chef)',
+        'Guided TUI frontend for new users (wizard)',
+        'Zero-dependency static Go binaries (eggs-setup) for glibc and musl',
+      ],
+    },
+  ],
+};
+
 export default function Home() {
-  const {siteConfig} = useDocusaurusContext();
   return (
     <Layout
-      title={`${siteConfig.title}`}
-      description="On the road of Remastersys, Refracta, Systemback and father Knoppix!">
+      title="Linux Live ISO Remastering, System Cloning & YAML Provisioning"
+      description="Create bootable UEFI/BIOS Linux Live ISOs, encrypted system clones, and custom distro respins across Debian, Ubuntu, Arch, Fedora, Alpine, and openSUSE. On the road of Remastersys, Refracta, Systemback, and Knoppix.">
+      <Head>
+        <script type="application/ld+json">{JSON.stringify(HOME_JSON_LD)}</script>
+      </Head>
       <HomepageHeader />
       <main>
         <div className={clsx('container', styles.headerImageContainer)}>
-          <img
-            className={styles.headerImage}
-            src={useBaseUrl('/img/penguins-header.png')}
-            alt="penguins' eggs — penguins representing Linux distributions working together to remaster their systems"
-            width="2172"
-            height="724"
-          />
+          <picture>
+            <source srcSet={useBaseUrl('/img/penguins-header.webp')} type="image/webp" />
+            <img
+              className={styles.headerImage}
+              src={useBaseUrl('/img/penguins-header.png')}
+              alt="penguins' eggs — penguins representing Linux distributions working together to remaster their systems"
+              width="2172"
+              height="724"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
         </div>
         <UsageIntro />
         <HomepageFeatures />

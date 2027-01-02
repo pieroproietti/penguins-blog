@@ -1,5 +1,6 @@
 ---
 title: "OADC 2026 - Conclusioni, tornando a casa"
+lang: it
 ---
 
 import Translations from '@site/src/components/Translations';

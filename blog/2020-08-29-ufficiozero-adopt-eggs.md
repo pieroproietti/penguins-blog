@@ -2,7 +2,7 @@
 authors: pieroproietti
 slug: ufficiozero-adopt-eggs
 title: UfficioZero adopt eggs
-lang: eng
+lang: en
 enableComments: true
 ---
 import Translations from '@site/src/components/Translations';

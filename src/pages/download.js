@@ -1,5 +1,6 @@
 import React, {useState, useEffect, useMemo} from 'react';
 import clsx from 'clsx';
+import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Layout from '@theme/Layout';
@@ -213,10 +214,46 @@ export default function DownloadPage() {
     ? `curl -fLO ${activeLabItem.url}\nchmod +x ${activeLabItem.name}\nsudo ./${activeLabItem.name}`
     : 'sudo ./lab-setup-amd64';
 
+  const downloadJsonLd = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'SoftwareApplication',
+          name: "Penguins' Eggs Static Suite (eggs-setup)",
+          url: 'https://penguins-eggs.net/download',
+          downloadUrl: activeEggsItem?.url || 'https://penguins-eggs.net/basket/packages/',
+          ...(eggsLatestVersion ? {softwareVersion: eggsLatestVersion} : {}),
+          applicationCategory: 'SystemApplication',
+          operatingSystem: 'Linux (amd64, arm64, riscv64, loong64; glibc & musl)',
+          license: 'https://opensource.org/licenses/MIT',
+          offers: {'@type': 'Offer', price: '0', priceCurrency: 'EUR'},
+          author: {'@type': 'Person', name: 'Piero Proietti'},
+        },
+        {
+          '@type': 'SoftwareApplication',
+          name: 'Penguins Lab Multi-Arch QEMU/KVM Orchestrator (lab-setup)',
+          url: 'https://penguins-eggs.net/docs/lab',
+          downloadUrl: activeLabItem?.url || 'https://penguins-eggs.net/basket/packages/',
+          ...(labLatestVersion ? {softwareVersion: labLatestVersion} : {}),
+          applicationCategory: 'DeveloperApplication',
+          operatingSystem: 'Linux (amd64, arm64, riscv64, loong64)',
+          license: 'https://opensource.org/licenses/MIT',
+          offers: {'@type': 'Offer', price: '0', priceCurrency: 'EUR'},
+          author: {'@type': 'Person', name: 'Piero Proietti'},
+        },
+      ],
+    }),
+    [activeEggsItem, activeLabItem, eggsLatestVersion, labLatestVersion],
+  );
+
   return (
     <Layout
-      title="Download Penguins' Eggs, Chef, Wizard & Lab"
-      description="Download universal zero-dependency static installers (eggs-setup, lab-setup) and multi-arch Linux Live ISOs.">
+      title="Download Penguins' Eggs, Chef, Wizard & Lab — Linux Static Installers & Live ISOs"
+      description="Download universal zero-dependency static installers (eggs-setup, lab-setup) and ready-to-boot multi-arch Linux Live ISOs for amd64, arm64, riscv64, and loong64.">
+      <Head>
+        <script type="application/ld+json">{JSON.stringify(downloadJsonLd)}</script>
+      </Head>
       <header className={styles.heroHeader}>
         <div className="container">
           <div className={styles.heroTopRow}>

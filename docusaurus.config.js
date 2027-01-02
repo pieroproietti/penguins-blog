@@ -137,6 +137,7 @@ const config = {
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/',
+  trailingSlash: false,
 
   onBrokenLinks: 'warn', // invece di 'throw'
 
@@ -181,11 +182,27 @@ const config = {
           path: 'docs',
           routeBasePath: 'docs',
           sidebarPath: './sidebars.js',
+          showLastUpdateTime: true,
         },
         blog: {
+          blogTitle: "Penguins' Eggs Blog — Linux Remastering, Provisioning & Release Notes",
+          blogDescription:
+            "Release announcements, pure-Go architecture deep dives, and Linux remastering field notes for Penguins' Eggs, Chef, Wizard, and Penguins Lab.",
           showReadingTime: true,
+          showLastUpdateTime: true,
           blogSidebarCount: 'ALL',
           onUntruncatedBlogPosts: 'ignore', // i post storici non hanno <!--truncate-->
+        },
+        sitemap: {
+          lastmod: 'date',
+          changefreq: null,
+          priority: null,
+          ignorePatterns: [
+            '/blog/tags/**',
+            '/blog/page/**',
+            '/blog/archive',
+            '/blog/archive/**',
+          ],
         },
         theme: {
           customCss: './src/css/custom.css',
@@ -199,6 +216,13 @@ const config = {
     ({
       // Replace with your project's social card
       image: '/img/penguins-eggs-social-card.jpg',
+      metadata: [
+        {
+          name: 'keywords',
+          content:
+            'penguins-eggs, linux live iso creator, remaster linux to iso, linux system cloning, luks2 encrypted live usb, remastersys alternative, systemback alternative, refracta, krill installer, calamares, penguins-chef, penguins-lab, multi-arch linux iso',
+        },
+      ],
       navbar: {
         title: 'penguins\' eggs',
         logo: {
@@ -289,7 +313,7 @@ const config = {
               },
               {
                 label: 'Sourceforge',
-                to: 'https://sourceforge.net/projects/penguins-eggs/',
+                href: 'https://sourceforge.net/projects/penguins-eggs/',
               },
               {
                 label: 'GitHub',

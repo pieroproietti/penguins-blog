@@ -34,7 +34,7 @@ I started a [mail list in sourceforge](https://sourceforge.net/p/penguins-eggs/m
 
 Now we have a `man page` build automatically, so always updated and on line with the sources. 
 
-Not only, we "sell" it in double versions: man and html. You can find it always update in our [site](//docs/man) too!
+Not only, we "sell" it in double versions: man and html. You can find it always update in our [site](/docs/eggs/reference) too!
 
 All npm packages were updated, so the oclif-plugins autocomplete, command not-found and everything are in order and don't get you in panic, just for a mispell in a command or a flag: eggs will suggest the nearest command.
 

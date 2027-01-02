@@ -1,5 +1,6 @@
 ---
 title: "Documentation Index: Penguins' Eggs"
+description: "Official manuals for Penguins' Eggs (Linux Live ISO remastering & Krill/Calamares installer), Penguins Chef (YAML provisioning), Wizard TUI, and Penguins Lab."
 ---
 
 import Translations from '@site/src/components/Translations';

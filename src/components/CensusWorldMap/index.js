@@ -1,4 +1,5 @@
 import React from 'react';
+import useIsBrowser from '@docusaurus/useIsBrowser';
 import worldMap from './world_map.json';
 import useCensusData from './useCensusData';
 import styles from './styles.module.css';
@@ -74,6 +75,7 @@ function formatTooltip(code, name, cnt, totalEvents) {
 }
 
 export default function CensusWorldMap() {
+  const isBrowser = useIsBrowser();
   const censusData = useCensusData();
 
   const totalEvents = censusData?.total_events || 0;
@@ -187,7 +189,7 @@ export default function CensusWorldMap() {
                 fill="#162236"
                 stroke="#293b54"
                 strokeWidth="0.55">
-                <title>{formatTooltip(c.code, c.name, 0, totalEvents)}</title>
+                {isBrowser && <title>{formatTooltip(c.code, c.name, 0, totalEvents)}</title>}
               </path>
             );
           })}

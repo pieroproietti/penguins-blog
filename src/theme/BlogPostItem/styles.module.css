@@ -1,0 +1,40 @@
+.archiveNotice {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0 0 1.25rem;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(2, 132, 199, 0.28);
+  border-left: 4px solid #0284c7;
+  background: rgba(2, 132, 199, 0.07);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+[data-theme='dark'] .archiveNotice {
+  border-color: rgba(56, 189, 248, 0.25);
+  border-left-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.archiveBadge {
+  flex-shrink: 0;
+  padding: 0.1rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(2, 132, 199, 0.15);
+  color: #0369a1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+[data-theme='dark'] .archiveBadge {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+}
+
+.archiveText a {
+  font-weight: 600;
+}

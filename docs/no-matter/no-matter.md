@@ -1,5 +1,6 @@
 ---
 title: "The Continuity of Experience"
+description: "No Matter — Preface to the evolutionary philosophy behind Penguins' Eggs: ten years of Linux system reproduction, modularity, and computing freedom across x86, ARM64, and RISC-V."
 ---
 
 import Translations from '@site/src/components/Translations';
