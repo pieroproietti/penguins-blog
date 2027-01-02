@@ -119,15 +119,20 @@ export default function CensusWorldMap() {
       id="world-map"
       aria-label="Penguins Eggs Worldwide Usage Map">
       <div className={styles.panelHeader}>
-        <h2 className={styles.panelTitle}>
-          <a
-            href={CENSUS_WORLD_MAP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.titleLink}>
-            World Map
-          </a>
-        </h2>
+        <div className={styles.panelHeading}>
+          <h2 className={styles.panelTitle}>
+            <a
+              href={CENSUS_WORLD_MAP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.titleLink}>
+              Our Children Around the World (Live)
+            </a>
+          </h2>
+          <p className={styles.panelSubtitle}>
+            Every live ISO hatched with penguins-eggs, mapped in real time via anonymous census
+          </p>
+        </div>
         <a
           href={CENSUS_WORLD_MAP_URL}
           target="_blank"
