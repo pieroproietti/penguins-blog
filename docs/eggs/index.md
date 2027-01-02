@@ -1,46 +1,46 @@
 ---
 sidebar_position: 1
-title: Introduzione a Penguins' Eggs
-description: La suite universale in Go puro (CGO_ENABLED=0) per la rimasterizzazione live, l'installazione su disco e il provisioning dichiarativo di qualsiasi distribuzione Linux.
+title: Introduction to Penguins' Eggs
+description: The universal pure-Go (CGO_ENABLED=0) suite for live remastering, bare-metal installation, and declarative provisioning on any Linux distribution.
 ---
 
 import Translations from '@site/src/components/Translations';
 
 <Translations />
 
-# 🥚 Penguins' Eggs: il motore universale di rimasterizzazione
+# 🥚 Penguins' Eggs: The Universal Remastering Engine
 
-**`penguins-eggs`** è la suite universale di terza generazione scritta interamente in **Go puro (`CGO_ENABLED=0`)**, a zero dipendenze esterne o librerie C, progettata per trasformare un sistema Linux vivo in un'immagine ISO live ibrida avviabile (UEFI + BIOS), pronta per viaggiare su chiavetta USB, rete o disco fisso ed essere installata tramite **Krill** (TUI / non presidiata) o **Calamares** (GUI).
+**`penguins-eggs`** is a third-generation universal suite written entirely in **pure Go (`CGO_ENABLED=0`)**, with zero external dependencies or C libraries, designed to turn a live running Linux system into a bootable hybrid live ISO image (UEFI + BIOS)—ready to travel on a USB stick, over the network, or directly on a local hard drive, and be installed via **Krill** (TUI / unattended) or **Calamares** (GUI).
 
-Non servono più repository dedicati né pacchetti nativi `.deb`, `.rpm`, `PKGBUILD` o `APKBUILD`: un singolo eseguibile statico auto-contenuto per architettura (**`eggs-setup-<versione>-<arch>`** per `amd64`, `arm64` e `riscv64`, compatibile sia con `glibc` che con `musl`) installa atomicamente sul sistema i tre strumenti complementari dell'ecosistema e i completamenti automatici per `bash`, `zsh` e `fish`:
+Dedicated repositories and distro-specific native packages (`.deb`, `.rpm`, `PKGBUILD`, or `APKBUILD`) are no longer needed: a single self-contained static executable per CPU architecture (**`eggs-setup-<version>-<arch>`** for `amd64`, `arm64`, and `riscv64`, compatible with both `glibc` and `musl`) atomically installs the ecosystem's three complementary tools along with shell completions for `bash`, `zsh`, and `fish`:
 
-- **`eggs`** — il motore di rilevamento (`eggs detect`), verifica automatica dei prerequisiti (`eggs prerequisites`), produzione di ISO live standard, clonate o cifrate LUKS2 (`eggs produce`), installazione su disco (`eggs sysinstall`) e server **MCP** per agenti IA (`eggs mcp`);
-- **[`chef`](../chef/index.md)** — il motore dichiarativo a ricette YAML (`chef [ricetta]...`) per assemblare ambienti desktop, *costumes* e workstation a partire da una base minimale `naked`;
-- **[`wizard`](./wizard.md)** — il cruscotto interattivo TUI a schermata singola pensato per facilitare l'uso di `eggs` (`eggs produce`) ai nuovi utenti, con anteprima del comando CLI in tempo reale.
+- **`eggs`** — the core engine for capability detection (`eggs detect`), automatic prerequisite checks (`eggs prerequisites`), standard, cloned, or LUKS2-encrypted live ISO production (`eggs produce`), disk installation (`eggs sysinstall`), and an **MCP** server for AI agents (`eggs mcp`);
+- **[`chef`](../chef/index.md)** — the declarative YAML recipe engine (`chef [recipe]...`) for assembling desktop environments, *costumes*, and workstations starting from a minimal `naked` base;
+- **[`wizard`](./wizard.md)** — the single-screen interactive TUI dashboard designed to streamline `eggs` (`eggs produce`) for new users, complete with a real-time CLI command preview.
 
-Supporta nativamente le principali distribuzioni Linux (**Alpine, Arch Linux, CachyOS, Garuda, BigLinux, Manjaro, Debian, Devuan, Ubuntu, Linux Mint, openKylin, Fedora, RHEL, Rocky, AlmaLinux, openEuler, openSUSE Tumbleweed e Leap**) su architetture **`amd64`**, **`arm64`** e **`riscv64`**.
+It natively supports all major Linux distributions (**Alpine, Arch Linux, CachyOS, Garuda, BigLinux, Manjaro, Debian, Devuan, Ubuntu, Linux Mint, openKylin, Fedora, RHEL, Rocky, AlmaLinux, openEuler, openSUSE Tumbleweed, and Leap**) across **`amd64`**, **`arm64`**, and **`riscv64`** architectures.
 
 ---
 
-## 🧭 Percorso di lettura
+## 🧭 Reading Guide
 
-### 1. Filosofia e visione
-- **[Manifestum: un famoso dialogo...](./manifestum.md)** — Salviati, Sagredo e Simplicio discutono di materia, silicio ed evoluzione del software.
-- **[Genesi e filosofia di Eggs](./1.md)** — Dall'evoluzionismo dei sistemi operativi alla terza riscrittura in Go puro, il principio di trasparenza e la strategia basata sul rilevamento delle capacità.
-- **[La triade statica: Eggs, Chef e Wizard](./2.md)** — Come cooperano i tre eseguibili statici distribuiti da `eggs-setup`.
+### 1. Philosophy and Vision
+- **[Manifestum: A Famous Dialogue...](./manifestum.md)** — Salviati, Sagredo, and Simplicio debate matter, silicon, and software evolution.
+- **[Genesis and Philosophy of Eggs](./1.md)** — From operating system evolutionism to the third pure-Go rewrite, the transparency principle, and capability-driven detection.
+- **[The Static Triad: Eggs, Chef, and Wizard](./2.md)** — How the three static executables distributed by `eggs-setup` work together.
 
-### 2. Manuale utente e amministratore di sistema
-- **[Guida rapida: dal sistema installato alla ISO live in 5 passi](./quickstart.md)** — Dall'esecuzione di `eggs-setup` fino alla produzione e all'avvio della prima ISO live o di un clone.
-- **[Wizard: il cruscotto interattivo TUI](./wizard.md)** — L'interfaccia guidata che semplifica `eggs produce` per chi muove i primi passi con `eggs`.
-- **[Riferimento dei comandi (CLI)](./reference.md)** — Guida completa a `eggs-setup`, `eggs detect`, `eggs prerequisites`, `eggs produce`, `eggs sysinstall`, `eggs config`, `eggs tools`, `eggs cleanup`, `eggs destroy`, `eggs export` ed `eggs mcp`.
-- **[Chromebook: dare nuova vita al ferro rigido](./fixit.md)** — Rigenerazione di hardware vincolato o con storage eMMC ridotto tramite immagini `naked` e `krill`.
+### 2. User and System Administrator Manual
+- **[Quickstart: From Installed System to Live ISO in 5 Steps](./quickstart.md)** — From running `eggs-setup` to producing and booting your first live ISO or system clone.
+- **[Wizard: The Interactive TUI Dashboard](./wizard.md)** — The guided interface that simplifies `eggs produce` for newcomers.
+- **[CLI Command Reference](./reference.md)** — Complete reference for `eggs-setup`, `eggs detect`, `eggs prerequisites`, `eggs produce`, `eggs sysinstall`, `eggs config`, `eggs tools`, `eggs cleanup`, `eggs destroy`, `eggs export`, and `eggs mcp`.
+- **[Chromebooks: Breathing New Life into Locked Hardware](./fixit.md)** — Reviving constrained devices and small eMMC storage using `naked` images and `krill`.
 
-### 3. Architettura interna e sviluppo (`src/`)
-Il percorso architetturale ripercorre i quattro stadi costruttivi del monorepo in Go puro:
-1. **[Panoramica: la suite statica in Go puro](./architecture/1.md)** — I quattro binari statici (`eggs`, `chef`, `wizard`, `eggs-setup`), il grafo aciclico dei package e la compilazione da sorgente.
-2. **[Rilevamento delle capacità e assi ortogonali (`src/detect`)](./architecture/2.md)** — Le interfacce `PackageManager`, `InitramfsDriver` e `SELinuxStatus`, l'ordine di priorità dei driver e i 10 profili `testdata/roots/`.
-3. **[Motore di basso livello, OverlayFS ed Eternit (`src/sys`)](./architecture/3.md)** — Syscall dirette al kernel Linux, i quattro livelli di sicurezza di `Eternit`, il bootstrap isolato di `liveroot` e il rilevamento SquashFS `zstd`.
-4. **[La pipeline di rimasterizzazione (`src/ovary`)](./architecture/4.md)** — I 7 passi di `Produce`, prerequisiti a runtime, sanitizzazione utenti con hash `$6$` SHA-512 in Go puro, isolamento `mkinitcpio`, paracadute `OA-SIDECAR` per Alpine e cifratura LUKS2.
-5. **[Installazione su disco: Krill, Calamares e SELinux (`src/krill`)](./architecture/5.md)** — Partizionamento TUI/unattended, finalizzatore unificato *Detect-first*, generazione dinamica di Calamares e ripristino SELinux *Kamikaze*.
-6. **[Server MCP e telemetria Census (`src/mcp`, `src/census`)](./architecture/6.md)** — Il server JSON-RPC 2.0 integrato per gli agenti IA e la telemetria anonima con tracciamento di lignaggio `parent_id`.
-7. **[Integrazione continua: la fucina Furnace](./ci/1.md)** — Test istantanei su rootfs simulati e collaudo end-to-end su 10 snapshot Proxmox VE.
+### 3. Internal Architecture and Development (`src/`)
+The architectural tour walks through the construction layers of the pure-Go monorepo:
+1. **[Overview: The Pure-Go Static Suite](./architecture/1.md)** — The four static binaries (`eggs`, `chef`, `wizard`, `eggs-setup`), the acyclic package graph, and building from source.
+2. **[Capability Detection and Orthogonal Axes (`src/detect`)](./architecture/2.md)** — The `PackageManager`, `InitramfsDriver`, and `SELinuxStatus` interfaces, driver priority order, and the 10 `testdata/roots/` profiles.
+3. **[Low-Level Engine, OverlayFS, and Eternit (`src/sys`)](./architecture/3.md)** — Direct Linux kernel syscalls, `Eternit`'s four safety tiers, isolated `liveroot` bootstrapping, and SquashFS `zstd` detection.
+4. **[The Remastering Pipeline (`src/ovary`)](./architecture/4.md)** — The 7 steps of `Produce`, runtime prerequisites, user sanitization with pure-Go `$6$` SHA-512 hashing, `mkinitcpio` isolation, the `OA-SIDECAR` parachute for Alpine, and LUKS2 encryption.
+5. **[Disk Installation: Krill, Calamares, and SELinux (`src/krill`)](./architecture/5.md)** — TUI/unattended partitioning, the unified *Detect-first* finalizer, dynamic Calamares generation, and *Kamikaze* SELinux relabeling.
+6. **[MCP Server and Census Telemetry (`src/mcp`, `src/census`)](./architecture/6.md)** — The built-in JSON-RPC 2.0 server for AI agents and anonymous telemetry with `parent_id` lineage tracking.
+7. **[Continuous Integration: The Furnace](./ci/1.md)** — Instant mock-rootfs unit testing and end-to-end verification across 10 Proxmox VE snapshots.

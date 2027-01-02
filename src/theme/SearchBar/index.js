@@ -9,10 +9,10 @@ const MAX_RECENT = 5;
 const MAX_RESULTS = 24;
 
 const QUICK_LINKS = [
-  { title: "Penguins' Eggs — Motore CLI", badge: 'Eggs', url: '/docs/eggs' },
-  { title: 'Penguins Chef — Ricette YAML', badge: 'Chef', url: '/docs/chef' },
-  { title: 'Penguins Wizard — Cruscotto TUI', badge: 'Wizard', url: '/docs/eggs/wizard' },
-  { title: 'Penguins Lab — Orchestratore QEMU/KVM', badge: 'Lab', url: '/docs/lab' },
+  { title: "Penguins' Eggs — CLI Remastering Engine", badge: 'Eggs', url: '/docs/eggs' },
+  { title: 'Penguins Chef — YAML Provisioning Recipes', badge: 'Chef', url: '/docs/chef' },
+  { title: 'Penguins Wizard — Guided TUI Dashboard', badge: 'Wizard', url: '/docs/eggs/wizard' },
+  { title: 'Penguins Lab — Multi-Arch QEMU/KVM Orchestrator', badge: 'Lab', url: '/docs/lab' },
 ];
 
 /** Strip diacritics for accent-insensitive search while keeping character length 1:1 for highlights */

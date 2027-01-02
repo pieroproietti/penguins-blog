@@ -1,57 +1,57 @@
 ---
-title: "Indice della documentazione: Penguins' Eggs"
+title: "Documentation Index: Penguins' Eggs"
 ---
 
 import Translations from '@site/src/components/Translations';
 
 <Translations />
 
-# Indice della documentazione: Penguins' Eggs
+# Documentation Index: Penguins' Eggs
 
-## Manuali della suite statica (`eggs-setup`)
+## Static Suite Manuals (`eggs-setup`)
 
-* 🥚 **[1. Manuale di `penguins-eggs` (`eggs` — il motore di rimasterizzazione)](./eggs/index.md)** — Filosofia, guida rapida in 5 passi, riferimento completo dei comandi CLI, architettura interna in Go puro (`CGO_ENABLED=0`), server MCP per agenti IA e fucina CI Furnace.
-* 👨‍🍳 **[2. Manuale di `penguins-chef` (`chef` — la cucina dichiarativa YAML)](./chef/index.md)** — Selezione multi-ricetta, generazione di script POSIX (`chef -s`), *costumes*, overlay `sysroot` e contratto deterministico di esecuzione.
-* 🧭 **[3. Guida a `wizard` (il cruscotto TUI per i nuovi utenti di `eggs`)](./eggs/wizard.md)** — L'interfaccia testuale guidata a schermata singola per facilitare `eggs produce` con anteprima del comando CLI in tempo reale.
+* 🥚 **[1. `penguins-eggs` Manual (`eggs` — the remastering engine)](./eggs/index.md)** — Philosophy, 5-step quickstart, complete CLI command reference, pure-Go internal architecture (`CGO_ENABLED=0`), MCP server for AI agents, and the Furnace CI build forge.
+* 👨‍🍳 **[2. `penguins-chef` Manual (`chef` — the declarative YAML kitchen)](./chef/index.md)** — Multi-recipe selection, POSIX script generation (`chef -s`), *costumes*, `sysroot` overlays, and the deterministic execution contract.
+* 🧭 **[3. `wizard` Guide (the TUI dashboard for new `eggs` users)](./eggs/wizard.md)** — The guided single-screen text interface designed to streamline `eggs produce` with a live CLI command preview.
 
-## Laboratorio di virtualizzazione (`penguins-lab`)
+## Virtualization Lab (`penguins-lab`)
 
-* 🧪 **[Manuale di `penguins-lab` (`lab` — l'orchestratore multi-architettura QEMU/KVM)](./lab/index.md)** — Architettura a privilegi separati in Go puro (`CGO_ENABLED=0`, `labdaemon` + `labproxy` + `lab`, installata tramite `lab-setup-<arch>`) con Web UI HTTPS incorporata in stile Proxmox VE in 13 lingue su `:7006`, autenticazione `@pam`/`@lab` e token `PVEAPIToken`, task asincroni `UPID`, supporto UEFI per `amd64`, `arm64`, `loong64` e `riscv64` (`KVM` + fallback `TCG`), coesistenza senza conflitti con Proxmox VE (VMID `01–99` e runtime isolato) e hot-swap live di CD-ROM/ISO tramite QMP.
+* 🧪 **[`penguins-lab` Manual (`lab` — the multi-architecture QEMU/KVM orchestrator)](./lab/index.md)** — Pure-Go privilege-separated architecture (`CGO_ENABLED=0`, `labdaemon` + `labproxy` + `lab`, installed via `lab-setup-<arch>`) featuring an embedded Proxmox VE-style HTTPS Web UI in 13 languages on `:7006`, `@pam`/`@lab` authentication and `PVEAPIToken` tokens, asynchronous `UPID` tasks, UEFI support for `amd64`, `arm64`, `loong64`, and `riscv64` (`KVM` + `TCG` fallback), conflict-free coexistence with Proxmox VE (VMID `01–99` and isolated runtime), and live CD-ROM/ISO hot-swap via QMP.
 
 ---
 
-## Fumo e filosofia
+## Smoke and Philosophy
 
-Il racconto evolutivo dietro `penguins-eggs` (*No Matter*): dieci anni di dialogo tra il silicio delle macchine e la continuità dell'esperienza quotidiana.
+The evolutionary story behind `penguins-eggs` (*No Matter*): ten years of dialogue between machine silicon and the continuity of everyday experience.
 
-### [Premessa: la continuità dell'esperienza](./no-matter/no-matter.md)
-* Il rapporto tra silicio e vissuto quotidiano.
-* L'illusione del "si ricomincia da zero".
-* L'approccio evolutivo e ricorsivo al sistema operativo.
+### [Preface: The Continuity of Experience](./no-matter/no-matter.md)
+* The relationship between silicon and everyday life.
+* The illusion of "starting over from scratch."
+* The evolutionary, recursive approach to the operating system.
 
-### [Capitolo 1: l'anatomia di un organismo vivente](./no-matter/1.md)
-* **Il loop ricorsivo:** come un sistema genera gli strumenti per clonare se stesso, in osmosi tra uovo e gallina.
-* **I ruoli distinti della suite:** il motore di rimasterizzazione `eggs` (affiancato dal cruscotto TUI `wizard` per facilitare i primi passi ai nuovi utenti) e la cucina dichiarativa autonoma `chef`, riuniti nell'installer statico universale `eggs-setup`.
-* **Rilevare le capacità:** perché l'indipendenza dalla singola distribuzione tramite capacità ortogonali (`apt`, `pacman`, `dnf`, `zypper`, `apk`) batte il vicolo cieco dei sistemi blindati.
+### [Chapter 1: Anatomy of a Living Organism](./no-matter/1.md)
+* **The recursive loop:** how a system generates the tools to clone itself, in seamless osmosis between chicken and egg.
+* **Distinct roles across the suite:** the `eggs` remastering engine (paired with the `wizard` TUI dashboard to help newcomers take their first steps) and the standalone declarative kitchen `chef`, united in the universal static installer `eggs-setup`.
+* **Detecting capabilities:** why distribution independence through orthogonal capabilities (`apt`, `pacman`, `dnf`, `zypper`, `apk`) beats the dead end of locked-down systems.
 
-### [Capitolo 2: il mare magnum e le nicchie ecologiche](./no-matter/2.md)
-* Dalla comodità dei portatili `amd64` ai server silenziosi in rack.
-* L'adattamento ai piccoli ecosistemi `arm64` (Raspberry Pi e SBC).
-* La conquista della nuova frontiera: il silicio aperto `riscv64` (MuseBook e compilazioni statiche native).
+### [Chapter 2: The Open Sea and Ecological Niches](./no-matter/2.md)
+* From the comfort of `amd64` laptops to quiet rackmount servers.
+* Adapting to small `arm64` ecosystems (Raspberry Pi and SBCs).
+* Conquering the new frontier: open `riscv64` silicon (MuseBook and native static builds).
 
-### [Capitolo 3: partire dal basso con la naked e Penguins Chef](./no-matter/3.md)
-* **Il concetto di `naked`:** perché l'evoluzione parte sempre da una base essenziale, pulita e priva di sovrastrutture.
-* **Le ricette YAML con `chef`:** plasmare l'ambiente desktop e gli strumenti ricetta per ricetta, senza *bloatware*.
-* **La trasparenza dello script POSIX:** selezionare le ricette dalla TUI interattiva o ispezionare lo script generato con `chef -s`.
+### [Chapter 3: Starting from the Ground Up with Naked and Penguins Chef](./no-matter/3.md)
+* **The `naked` concept:** why evolution always begins from a clean, minimal foundation free of overhead.
+* **YAML recipes with `chef`:** shaping your desktop environment and toolset recipe by recipe, with zero bloatware.
+* **POSIX script transparency:** selecting recipes from the interactive TUI or inspecting the generated script with `chef -s`.
 
-### [Capitolo 4: gli organi specializzati](./no-matter/4.md)
-* **Eggs e Wizard:** il cuore della rimasterizzazione (ISO ibride standard, `--clone` o cifrate LUKS2 `--crypted`) e il cruscotto TUI pensato per facilitare `eggs produce` ai nuovi utenti.
-* **Krill e Calamares:** l'installazione su disco testuale, automatica (`--unattended`) o grafica, con ripristino automatico di SELinux.
-* **I costumi di Chef:** le ricette YAML e gli overlay `sysroot` di `penguins-chef` per vestire il sistema in modo autonomo.
+### [Chapter 4: Specialized Organs](./no-matter/4.md)
+* **Eggs and Wizard:** the heart of remastering (standard hybrid ISOs, `--clone`, or LUKS2-encrypted `--crypted`) and the TUI dashboard built to make `eggs produce` effortless for new users.
+* **Krill and Calamares:** text-based, automated (`--unattended`), or graphical disk installation, complete with automatic SELinux relabeling.
+* **Chef's Costumes:** the YAML recipes and `sysroot` overlays of `penguins-chef` to dress your system independently.
 
-### [Capitolo 5: il ciclo vitale e i flussi di lavoro](./no-matter/5.md)
-* Dall'installer universale `eggs-setup` alla verifica del profilo con `eggs detect`.
-* Come cucinare e produrre la propria ISO personalizzata con `chef`, `wizard` ed `eggs produce`.
-* Testare da GRUB, distribuire e schiudere la propria esperienza su una nuova macchina con `eggs sysinstall`.
+### [Chapter 5: Life Cycle and Workflows](./no-matter/5.md)
+* From the universal `eggs-setup` installer to verifying your host profile with `eggs detect`.
+* How to cook and produce your own custom ISO with `chef`, `wizard`, and `eggs produce`.
+* Booting directly from GRUB, distributing, and hatching your environment onto a new machine with `eggs sysinstall`.
 
 ---

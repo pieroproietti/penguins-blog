@@ -1,34 +1,34 @@
 ---
-title: "La continuità dell'esperienza"
+title: "The Continuity of Experience"
 ---
 
 import Translations from '@site/src/components/Translations';
 
 <Translations />
 
-*«What is mind? No matter. What is matter? Never mind.»*  
+*"What is mind? No matter. What is matter? Never mind."*  
 — Old English joke
 
-# La continuità dell'esperienza
+# The Continuity of Experience
 
-Se chiedessi a un ingegnere tradizionale che cos'è un sistema operativo, ti parlerebbe di megabyte, di kernel, di file system e di tabelle di partizioni. Ti descriverebbe la materia: il ferro grezzo, i transistor di silicio che scattano a miliardi di cicli al secondo, i bit che scorrono veloci e ciechi nei circuiti.
+If you were to ask a traditional engineer what an operating system is, they would speak of megabytes, kernels, file systems, and partition tables. They would describe matter: raw iron, silicon transistors switching billions of times a second, bits racing blind and fast through circuits.
 
-Ma chi vive Linux sa che il proprio sistema è qualcos'altro.
+Yet anyone who truly lives in Linux knows their system is something else entirely.
 
-Non è una collezione di pacchetti o un'installazione standard calata dall'alto. È un habitat. È fatto di abitudini consolidate, di scorciatoie da tastiera memorizzate nella muscolatura delle dita, di script cuciti pazientemente su misura e di un desktop scelto perché rispecchia il nostro modo di lavorare. È, in sintesi, la stratificazione della nostra **esperienza** quotidiana.
+It is neither a mere collection of packages nor a standard installation handed down from on high. It is a habitat. It is woven from settled habits, keyboard shortcuts etched into the muscle memory of our fingers, scripts patiently tailored to fit, and a desktop chosen because it mirrors the way we think and work. In short, it is the living stratification of our daily **experience**.
 
-Eppure, chiunque usi questo sistema da abbastanza tempo conosce la frustrazione periodica di una piccola liturgia silenziosa. È la noiosa e prevedibile cerimonia del *"si ricomincia da zero"*.
+And yet, anyone who has inhabited this system long enough knows the periodic frustration of a quiet little liturgy: the tedious, all-too-predictable ceremony of *"starting over from scratch."*
 
-Cambia l'hardware, si sposta l'architettura, oppure l'ecosistema circostante decide di irrigidire le proprie regole, imponendo barriere verticali o formati chiusi. E all'improvviso, tutto quel lavoro di cesello — le configurazioni, i dettagli, il nostro stesso modo di abitare la macchina — sembra dissolversi, come se non fosse mai esistito. Ci ritroviamo a dover rimontare la nostra bicicletta pezzo per pezzo, partendo ogni volta da un foglio bianco.
+Hardware changes, architectures shift, or the surrounding ecosystem decides to stiffen its rules, erecting vertical barriers or imposing closed formats. Suddenly, all that patient chisel work — the configurations, the subtle details, our very way of dwelling inside the machine — seems to dissolve as though it had never existed. Once again, we find ourselves reassembling our bicycle piece by piece, staring each time at a blank sheet.
 
-Ma perché la nostra esperienza digitale dovrebbe essere così effimera? Perché dovremmo subire le forme che altri decidono per noi, invece di poter conservare, replicare e portare ovunque il nostro habitat?
+Why should our digital experience be so ephemeral? Why submit to shapes decided for us by others, rather than preserving, replicating, and carrying our own habitat wherever we go?
 
-### L'evoluzione anziché il dogma
+### Evolution Rather Than Dogma
 
-In natura, un organismo vivente non si arrende passivamente al clima o al terreno ostile. Si adatta, muta, custodisce il proprio codice genetico e sviluppa la capacità di riprodursi ovunque trovi una nicchia ospitale.
+In nature, a living organism does not passively surrender to harsh weather or hostile ground. It adapts, mutates, safeguards its genetic code, and develops the capacity to reproduce wherever it finds a hospitable niche.
 
-Nello spazio aperto e plurale di Linux, l'idea da cui nasce `penguins-eggs` affonda le radici proprio in questo principio biologico ed evolutivo. Non si tratta di costruire una cattedrale monolitica e blindata, né di imporre un'unica via standardizzata. Si tratta di creare uno strumento statico, leggero e ricorsivo, capace di osservare un sistema vivo — che si trovi su un portatile x86, su un server silenzioso, su un piccolo Raspberry Pi o sulle nuove architetture aperte come il silicio RISC-V — e di imparare a decodificarlo, replicarlo, portarselo dietro.
+Within the open, plural expanse of Linux, the idea behind `penguins-eggs` is rooted squarely in this biological, evolutionary principle. The goal is not to erect an armored, monolithic cathedral, nor to enforce a single standardized path. It is to craft a static, lightweight, recursive instrument capable of observing a living system — whether it resides on an x86 laptop, a silent server, a tiny Raspberry Pi, or emerging open silicon such as RISC-V — and learning how to decode it, replicate it, and carry it forward.
 
-Il principio guida è semplice quanto rigoroso: rispettare la modularità. Da una parte la base nuda e pulita (`naked`), fatta di puro potenziale a riga di comando; dall'altra la libertà di plasmare l'ambiente ricetta per ricetta con uno strumento autonomo (`chef`), mantenendo sempre separato il motore invisibile e roccioso della rimasterizzazione (`eggs`) dal piccolo cruscotto guidato che facilita i primi passi dei nuovi utenti (`wizard`).
+The guiding principle is as simple as it is rigorous: respect modularity. On one side stands a clean, stripped-down foundation (`naked`) made of pure command-line potential; on the other, the freedom to shape the environment recipe by recipe through a standalone tool (`chef`), while keeping the invisible, rock-solid remastering engine (`eggs`) cleanly separated from the guided little dashboard designed to ease the first steps of newcomers (`wizard`).
 
-Questa guida non è un manuale di istruzioni rigido. È il racconto di un percorso lungo dieci anni. Un modo per riscoprire il piacere di rimettere le mani sul proprio ferro, di far dialogare la materia del silicio con l'esperienza di chi usa la macchina, e di ricordarsi che, in fondo, la libertà informatica non è altro che la libertà di poter ricominciare senza dover mai buttare via ciò che siamo riusciti a costruire.
+This book is not a rigid instruction manual. It is the story of a ten-year journey — an invitation to rediscover the pleasure of putting our hands back on our own iron, letting silicon matter converse with human experience, and remembering that, at heart, computing freedom is simply the freedom to begin anew without ever having to throw away what we have built.

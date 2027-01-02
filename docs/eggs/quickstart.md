@@ -1,109 +1,109 @@
 ---
-title: "Guida rapida: dal sistema installato alla ISO live in 5 passi"
+title: "Quickstart: From Installed System to Live ISO in 5 Steps"
 ---
 
 import Translations from '@site/src/components/Translations';
 
 <Translations />
 
-# Guida rapida: dal sistema installato alla ISO live in 5 passi
+# Quickstart: From Installed System to Live ISO in 5 Steps
 
-Questo percorso ti porta da una macchina Linux appena installata alla produzione e all'avvio della tua prima ISO live ibrida (BIOS + UEFI), senza dover configurare repository esterni o compilare dipendenze.
+This walkthrough takes you from a freshly installed Linux machine to producing and booting your first hybrid live ISO (BIOS + UEFI), without configuring third-party repositories or compiling external dependencies.
 
 ---
 
-## 1. Installazione universale con `eggs-setup`
+## 1. Universal Installation with `eggs-setup`
 
-Non esistono pacchetti `.deb`, `.rpm` o AUR da cercare per la singola derivata. Scarica l'installer statico universale per la tua architettura (`amd64`, `arm64` o `riscv64`) da [GitHub Releases](https://github.com/pieroproietti/penguins-eggs/releases/latest) o dal [basket di penguins-eggs.net](https://penguins-eggs.net/basket/packages/), rendilo eseguibile e avvialo con `sudo`:
+There is no need to hunt down `.deb`, `.rpm`, or AUR packages for your specific derivative. Grab the universal static installer for your CPU architecture (`amd64`, `arm64`, or `riscv64`) from the [Downloads page](/download), [GitHub Releases](https://github.com/pieroproietti/penguins-eggs/releases/latest), or the [penguins-eggs.net basket](https://penguins-eggs.net/basket/packages/), make it executable, and run it with `sudo`:
 
 ```bash
 chmod +x eggs-setup-*-amd64
 sudo ./eggs-setup-*-amd64
 ```
 
-`eggs-setup` installa atomicamente i tre eseguibili statici **`eggs`**, **`chef`** e **`wizard`** in `/usr/local/bin` (selezionando automaticamente `/usr/bin` quando `/usr/local/bin` è escluso dal `secure_path` di `sudo`, come su Fedora, RHEL o Debian standard) e configura i completamenti per `bash`, `zsh` e `fish`.
+`eggs-setup` atomically installs the three static binaries **`eggs`**, **`chef`**, and **`wizard`** into `/usr/local/bin` (automatically falling back to `/usr/bin` whenever `/usr/local/bin` is omitted from `sudo`'s `secure_path`, as on Fedora, RHEL, or stock Debian) and sets up shell completions for `bash`, `zsh`, and `fish`.
 
-> [!TIP] Nessuna configurazione manuale per SELinux
-> Su Fedora, RHEL, Rocky, AlmaLinux e openSUSE **non** è necessario disabilitare o impostare manualmente SELinux in modalità *permissive*: `eggs` gestisce SELinux in modo completamente automatico sia sulla ISO live (`selinux=0`) sia al primo avvio del sistema installato tramite rietichettatura automatica.
+> [!TIP] Zero Manual SELinux Tweaks Required
+> On Fedora, RHEL, Rocky, AlmaLinux, and openSUSE you do **not** need to disable SELinux or switch it to *permissive* mode manually: `eggs` handles SELinux automatically both on the live ISO (`selinux=0`) and on the installed system's first boot via automatic filesystem relabeling.
 
 ---
 
-## 2. Ispezione del sistema e dei prerequisiti
+## 2. Inspecting the System and Prerequisites
 
-Verifica in qualsiasi momento (senza bisogno di `sudo`) come `eggs` riconosce la tua distribuzione, il gestore pacchetti, il driver initramfs, il supporto SquashFS `zstd` del kernel e lo stato di SELinux:
+Check at any time (no `sudo` needed) how `eggs` detects your distribution, package manager, initramfs driver, kernel SquashFS `zstd` support, and SELinux state:
 
 ```bash
 eggs detect
 ```
 
-Controlla i pacchetti di sistema necessari alla creazione della ISO (`squashfs-tools`, `xorriso`, `dosfstools`, `mtools`, `git`, `rsync`, hook live dell'initramfs e bootloader BIOS/UEFI):
+Verify the host tools required to build an ISO (`squashfs-tools`, `xorriso`, `dosfstools`, `mtools`, `git`, `rsync`, live initramfs hooks, and BIOS/UEFI bootloaders):
 
 ```bash
 eggs prerequisites
 ```
 
-*(Se mancano degli strumenti, `eggs prerequisites -y` — oppure direttamente `sudo eggs produce` — li mappa sui pacchetti nativi della tua distribuzione e si offre di installarli).*
+*(If any tools are missing, `eggs prerequisites -y`—or running `sudo eggs produce` directly—maps them to your distribution's native package names and offers to install them).*
 
 ---
 
-## 3. Pulizia e preparazione opzionale (`eggs tools`)
+## 3. Optional Cleanup and Desktop Preparation (`eggs tools`)
 
-Prima di generare l'immagine, puoi svuotare le cache del gestore pacchetti e i log temporanei per ottenere una ISO più compatta:
+Before generating your image, you can flush package manager caches and temporary logs to keep the resulting ISO lean:
 
 ```bash
 sudo eggs tools clean
 ```
 
-*(Opzionale: se hai personalizzato il tema o la scrivania del tuo utente e vuoi che l'utente `live` della ISO erediti la stessa configurazione in `/etc/skel`, esegui `sudo eggs tools skel`).*
+*(Optional: if you customized your user's theme or desktop layout and want the ISO's `live` user to inherit that exact setup via `/etc/skel`, run `sudo eggs tools skel`).*
 
 ---
 
-## 4. Produzione della ISO live (`eggs produce` o `wizard`)
+## 4. Producing the Live ISO (`eggs produce` or `wizard`)
 
-Se sei alle prime armi con `eggs`, puoi farti guidare dal cruscotto interattivo nel terminale (che mostra in tempo reale il comando CLI generato):
+If you are new to `eggs`, launch the interactive terminal dashboard (which previews the generated CLI command in real time):
 
 ```bash
 wizard
 ```
 
-oppure eseguire direttamente `eggs produce` da riga di comando:
+or run `eggs produce` directly from the command line:
 
-- **Verifica preliminare non distruttiva (senza `sudo`):**
+- **Non-destructive preflight check (no `sudo` required):**
   ```bash
   eggs produce --dry-run
   ```
-- **ISO live standard (sistema generalizzato per la distribuzione o l'installazione):**
+- **Standard live ISO (generalized system ready for sharing or installation):**
   ```bash
   sudo eggs produce
   ```
-- **Clone del sistema (preserva i tuoi utenti reali, le password e `/home`):**
+- **System clone (preserves your real user accounts, passwords, and `/home`):**
   ```bash
   sudo eggs produce --clone
   ```
-- **Clone cifrato LUKS2 (preserva utenti e `/home` in un contenitore cifrato su sistemi `live-boot` Debian/Devuan):**
+- **LUKS2-encrypted clone (preserves users and `/home` inside an encrypted container on Debian/Devuan `live-boot` systems):**
   ```bash
   sudo eggs produce --crypted
   ```
 
-Al termine dei 7 passi della pipeline (protetti in ogni istante dalla guardia di smontaggio **Eternit**), troverai il file `.iso` pronto in **`/home/eggs`**.
+Once the 7-step pipeline finishes (guarded every step of the way by the **Eternit** unmount safety net), your `.iso` image will be waiting in **`/home/eggs`**.
 
-> [!NOTE] Credenziali predefinite della sessione live (modalità standard)
-> - **Utente:** `live` — **Password:** `evolution`
-> - **Root:** `root` — **Password:** `evolution` *(allineata solo se il login di root era già abilitato sull'host)*
+> [!NOTE] Default Live Session Credentials (Standard Mode)
+> - **User:** `live` — **Password:** `evolution`
+> - **Root:** `root` — **Password:** `evolution` *(synced only if root login was already enabled on the host)*
 
 ---
 
-## 5. Collaudo da GRUB e installazione su disco (`eggs sysinstall`)
+## 5. Testing from GRUB and Installing to Disk (`eggs sysinstall`)
 
-Una volta prodotta la ISO, puoi:
+Once your ISO is ready, you can:
 
-1. **Avviarla direttamente dal disco fisso senza chiavetta USB** aggiungendo una voce *loopback* a GRUB:
+1. **Boot it straight from your local drive without a USB stick** by adding a GRUB *loopback* menu entry:
    ```bash
    sudo eggs tools grub40 --write /home/eggs/*.iso
    ```
-   *(Aggiorna poi il menu di GRUB con `sudo update-grub` o `sudo grub-mkconfig -o /boot/grub/grub.cfg`).*
-2. **Scriverla su chiavetta USB o avviarla in una macchina virtuale**, per poi installare il sistema sul disco di destinazione con un solo comando:
+   *(Then refresh your GRUB configuration with `sudo update-grub` or `sudo grub-mkconfig -o /boot/grub/grub.cfg`).*
+2. **Flash it to a USB drive or boot it inside a virtual machine**, then install the live system onto the target disk with a single command:
    ```bash
    sudo eggs sysinstall
    ```
-   Se nella sessione grafica è installato **Calamares**, `eggs sysinstall` genera al volo i moduli e il branding e avvia l'installer grafico; in caso contrario (o su server e sistemi `naked`), avvia automaticamente l'installer TUI **Krill**.
+   If **Calamares** is installed inside a graphical session, `eggs sysinstall` generates its modules and branding on the fly and launches the GUI installer; otherwise (or on headless servers and `naked` systems), it automatically launches the **Krill** TUI installer.

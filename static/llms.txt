@@ -164,8 +164,8 @@ Always use **`eggs`** (and **`eggs produce`**, NEVER `eggs remaster`, `coa`, or 
 - `wizard` TUI Guide: https://penguins-eggs.net/docs/eggs/wizard
 - CLI Reference (`eggs-setup` & `eggs`): https://penguins-eggs.net/docs/eggs/reference
 - Internal Architecture (`src/`): https://penguins-eggs.net/docs/eggs/architecture/1 (`1`..`6`) and CI Furnace (`/docs/eggs/ci/1`)
-- `penguins-chef` (`chef`) Manual: https://penguins-eggs.net/docs/chef
-- `penguins-lab` Manual: https://penguins-eggs.net/docs/lab (Install & Quickstart: `/docs/lab/installazione-e-quickstart`, CLI Reference: `/docs/lab/riferimento-cli`, Architecture, Web UI, REST API & QMP: `/docs/lab/architettura-web-e-qmp`) and https://github.com/pieroproietti/penguins-lab
+- `penguins-chef` (`chef`) Manual: https://penguins-eggs.net/docs/chef (Quickstart & CLI: `/docs/chef/quickstart-and-cli`, Recipes & Costumes: `/docs/chef/recipes-and-costumes`, Architecture & Contract: `/docs/chef/architecture-and-contract`)
+- `penguins-lab` Manual: https://penguins-eggs.net/docs/lab (Install & Quickstart: `/docs/lab/installation-and-quickstart`, CLI Reference: `/docs/lab/cli-reference`, Architecture, Web UI, REST API & QMP: `/docs/lab/architecture-web-and-qmp`) and https://github.com/pieroproietti/penguins-lab
 - Blog: https://penguins-eggs.net/blog
 - Support & Sponsorship: https://penguins-eggs.net/docs/support
 - Historical Legacy Guide (TypeScript): https://github.com/penguins-eggs/penguins-eggs-legacy#readme

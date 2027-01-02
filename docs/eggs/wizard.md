@@ -1,66 +1,66 @@
 ---
-title: "Wizard: il cruscotto interattivo TUI"
-description: L'interfaccia TUI guidata in Go puro (Bubble Tea) pensata per facilitare l'uso di eggs ai nuovi utenti, con anteprima CLI di eggs produce in tempo reale.
+title: "Wizard: The Interactive TUI Dashboard"
+description: The guided pure-Go (Bubble Tea) TUI designed to make eggs approachable for new users, featuring a real-time CLI preview of eggs produce.
 ---
 
 import Translations from '@site/src/components/Translations';
 
 <Translations />
 
-# Wizard: il cruscotto interattivo TUI
+# Wizard: The Interactive TUI Dashboard
 
-**`wizard`** è il terzo eseguibile statico installato da `eggs-setup` accanto a `eggs` e `chef`, pensato specificamente per **facilitare l'approccio a `eggs` per i nuovi utenti**.
+**`wizard`** is the third static executable installed by `eggs-setup` alongside `eggs` and `chef`, designed specifically to **make `eggs` immediately approachable for new users**.
 
-Offre un cruscotto interattivo a schermata singola nel terminale (costruito con **Bubble Tea** e la stessa tavolozza cromatica di **Krill**) che accompagna passo passo nella configurazione, nella verifica in *dry-run* e nell'avvio di `eggs produce` senza dover ricordare subito flag e opzioni a memoria — mostrando in tempo reale l'esatto comando CLI generato, così da imparare naturalmente ad usare `eggs`.
-
----
-
-## 🏗️ Architettura a zero dipendenze interne
-
-Sebbene faccia parte dello stesso monorepo (`src/wizard/` e `src/cmd/wizard/`), `wizard` è progettato con un confine architetturale netto:
-
-- **Dedicato esclusivamente a `eggs` (nessun legame con `chef`):** `wizard` non importa `ovary`, `krill` o `detect` e **non dialoga in alcun modo con `chef`** (che è uno strumento autonomo dotato della propria TUI interattiva). Comunica unicamente con `eggs` tramite `os/exec`, invocando l'eseguibile pubblico nel `PATH` (`eggs detect --json`, `eggs config --json`, `eggs produce`).
-- **Separazione dei privilegi:** si avvia come normale utente non privilegiato ed eleva esclusivamente il comando di produzione tramite `sudo` o `pkexec` al momento dell'esecuzione.
-- **Compatibilità universale dei terminali:** adatta automaticamente simboli e bordi sia agli emulatori grafici moderni e alle sessioni SSH sia alla console Linux pura (`TERM=linux`).
+It provides a single-screen interactive dashboard in the terminal (built with **Bubble Tea** and sharing **Krill**'s color palette) that walks you step by step through configuring, dry-running, and launching `eggs produce` without having to memorize flags upfront—while displaying the exact generated CLI command in real time so you naturally learn how `eggs` works under the hood.
 
 ---
 
-## 🖥️ Cosa mostra e configura la schermata
+## 🏗️ Zero-Internal-Dependency Architecture
 
-All'avvio (`wizard`), l'interfaccia interroga lo stato dell'host e presenta in un'unica vista compatta:
+Although it lives in the same monorepo (`src/wizard/` and `src/cmd/wizard/`), `wizard` enforces a strict architectural boundary:
 
-1. **Intestazione diagnostica del sistema:** distribuzione e architettura rilevate, ambiente attivo (`Desktop` o `CLI`), stato della sessione (`installed` o `live`), percorso del binario `eggs` e metodo di elevazione (`sudo`, `pkexec` o `root`).
-2. **Prefisso ISO (`Prefix`):** precompilato con il prefisso dinamico del sistema (`egg-of-<distro>-<codename>-<host>`) o con il valore salvato in `/etc/penguins-eggs.d/custom.yaml`, liberamente modificabile.
-3. **Compressione SquashFS (`Compression`):** selezione rapida tra:
-   - `zstd` *(veloce e bilanciato — default quando il kernel supporta `CONFIG_SQUASHFS_ZSTD`)*;
-   - `xz` *(massima compressione — selezionato automaticamente come default se il kernel attivo non supporta SquashFS `zstd`, ad esempio su openEuler)*;
-   - `gzip` *(compatibilità universale)*.
-4. **Modalità di produzione (`Mode`):**
-   - `standard` *(sessione live pulita con utente temporaneo)*;
-   - `--clone` *(preserva utenti reali e `/home`)*;
-   - `--crypted` *(clone cifrato in contenitore LUKS2)*.
-5. **Telemetria (`Anonymous`):** interruttore per escludere l'invio dei metadati anonimi Census (`--anonymous`).
-6. **Anteprima CLI in tempo reale:** ogni modifica aggiorna istantaneamente la riga di comando esatta (ad esempio `sudo eggs produce -y --compression zstd --clone`) mostrata nella parte inferiore della finestra.
-7. **Azioni immediate (`Produce ISO` / `Dry-run`):** permette di lanciare una verifica preliminare non distruttiva (`--dry-run`, senza `sudo`) oppure di avviare la produzione reale con streaming dei log in tempo reale nel terminale.
+- **Exclusively focused on `eggs` (no coupling to `chef`):** `wizard` does not import `ovary`, `krill`, or `detect`, and **never interacts with `chef`** (which is an independent tool with its own interactive TUI). It communicates solely with `eggs` via `os/exec`, invoking the public binary on `PATH` (`eggs detect --json`, `eggs config --json`, `eggs produce`).
+- **Privilege separation:** starts as a regular unprivileged user and elevates only the final production run via `sudo` or `pkexec` at execution time.
+- **Universal terminal compatibility:** automatically adapts glyphs and borders to modern graphical terminal emulators, SSH sessions, and the raw Linux console (`TERM=linux`).
 
 ---
 
-## ⌨️ Utilizzo e opzioni CLI
+## 🖥️ What the Dashboard Shows and Configures
+
+On startup (`wizard`), the interface queries host state and presents everything in one compact view:
+
+1. **System diagnostic header:** detected distribution and architecture, active environment (`Desktop` or `CLI`), session state (`installed` or `live`), resolved `eggs` binary path, and privilege elevation method (`sudo`, `pkexec`, or `root`).
+2. **ISO Prefix (`Prefix`):** pre-filled with the system's dynamic prefix (`egg-of-<distro>-<codename>-<host>`) or the custom value saved in `/etc/penguins-eggs.d/custom.yaml`, freely editable inline.
+3. **SquashFS Compression (`Compression`):** quick toggle across:
+   - `zstd` *(fast and well-balanced — default whenever the running kernel supports `CONFIG_SQUASHFS_ZSTD`)*;
+   - `xz` *(maximum compression ratio — automatically selected as default when the active kernel lacks SquashFS `zstd` support, e.g., on openEuler)*;
+   - `gzip` *(universal compatibility)*.
+4. **Production Mode (`Mode`):**
+   - `standard` *(clean live session with a temporary live user)*;
+   - `--clone` *(preserves real user accounts and `/home`)*;
+   - `--crypted` *(encrypted clone inside a LUKS2 container)*.
+5. **Telemetry (`Anonymous`):** toggle to opt out of sending anonymous Census metadata (`--anonymous`).
+6. **Real-Time CLI Preview:** every keystroke immediately updates the exact command line (for instance, `sudo eggs produce -y --compression zstd --clone`) displayed along the bottom of the screen.
+7. **Immediate Actions (`Produce ISO` / `Dry-run`):** run a non-destructive preflight check (`--dry-run`, without `sudo`) or kick off the full ISO build with live log streaming right in your terminal.
+
+---
+
+## ⌨️ Usage and CLI Options
 
 ```bash
-wizard [opzioni]
+wizard [options]
 ```
 
-| Opzione | Descrizione |
+| Option | Description |
 | :--- | :--- |
-| *(nessun argomento)* | Avvia il cruscotto TUI interattivo nel terminale corrente. |
-| `--dry-run` | Verifica la presenza di `eggs`, stampa il riepilogo del sistema rilevato e il comando `eggs produce` calcolato senza aprire la TUI (utile in script o ambienti privi di TTY). |
-| `--eggs-bin <percorso>` | Specifica esplicitamente il percorso dell'eseguibile `eggs` invece di cercarlo in `PATH`. |
-| `-v`, `--version` | Stampa la versione di `wizard` ed esce. |
-| `-h`, `--help` | Mostra la guida rapida delle opzioni. |
+| *(no arguments)* | Launches the interactive TUI dashboard in the current terminal. |
+| `--dry-run` | Verifies `eggs` availability, prints the detected host summary, and outputs the computed `eggs produce` command without opening the TUI (handy for scripts or headless environments without a TTY). |
+| `--eggs-bin <path>` | Explicitly specifies the path to the `eggs` executable instead of looking it up in `PATH`. |
+| `-v`, `--version` | Prints the `wizard` version and exits. |
+| `-h`, `--help` | Displays a concise option summary. |
 
-### Navigazione rapida nella TUI
-- **`↑` / `↓` (o `Tab` / `Shift+Tab`):** sposta il cursore tra i campi del modulo e i pulsanti d'azione.
-- **`←` / `→` (o `Spazio`):** scorre gli algoritmi di compressione, le modalità (`standard`, `--clone`, `--crypted`), l'opzione `--anonymous` e i pulsanti `Produce ISO` / `Dry-run`.
-- **`Invio`:** esegue l'azione selezionata (`Produce ISO` o `Dry-run`), passando il controllo del terminale allo streaming live di `eggs produce`.
-- **`Esc` / `Ctrl+C`:** esce in modo pulito dal cruscotto.
+### Quick TUI Navigation
+- **`↑` / `↓` (or `Tab` / `Shift+Tab`):** moves focus across form fields and action buttons.
+- **`←` / `→` (or `Space`):** cycles through compression algorithms, modes (`standard`, `--clone`, `--crypted`), the `--anonymous` toggle, and the `Produce ISO` / `Dry-run` buttons.
+- **`Enter`:** runs the highlighted action (`Produce ISO` or `Dry-run`), handing the terminal over to `eggs produce`'s live output stream.
+- **`Esc` / `Ctrl+C`:** exits the dashboard cleanly.

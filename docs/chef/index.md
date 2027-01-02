@@ -1,49 +1,49 @@
 ---
 sidebar_position: 1
-title: Introduzione a Penguins Chef
-description: Il motore dichiarativo a ricette YAML integrato nella suite penguins-eggs per plasmare sistemi Linux su misura partendo da una base naked.
+title: Introduction to Penguins Chef
+description: The declarative YAML recipe engine built into the penguins-eggs suite for crafting custom Linux systems from a minimal naked base.
 ---
 
 import Translations from '@site/src/components/Translations';
 
 <Translations />
 
-# 👨‍🍳 Penguins Chef: cucinare il proprio Linux, ricetta per ricetta
+# 👨‍🍳 Penguins Chef: Cooking Your Own Linux, Recipe by Recipe
 
-Spesso chi crea una *respin* o allestisce un sistema Linux su misura compie il percorso al contrario: parte da una ISO "completa" preparata da altri e passa ore a rimuovere software indesiderato, ripulire configurazioni e sperare di non aver spezzato qualche dipendenza nascosta.
+People who build a Linux respin or assemble a custom system often go about it backwards: they start from a bloated, full-featured ISO put together by someone else and spend hours stripping out unwanted packages, scrubbing configuration files, and hoping they haven't broken a hidden dependency along the way.
 
-La via organica di `penguins-eggs` ribalta il paradigma: **partire dal basso**, ovvero da un sistema essenziale a sola riga di comando (**`naked`**), e aggiungere esclusivamente ciò che serve, in modo chiaro, controllabile e ripetibile.
+The organic `penguins-eggs` approach flips that paradigm on its head: **start from the ground up**—with a lean, command-line-only base system (**`naked`**)—and add strictly what you need in a clear, auditable, repeatable way.
 
-Per questo motivo **`penguins-chef`** (invocato da terminale con il comando **`chef`**) è parte integrante della suite statica distribuita da [`eggs-setup`](../eggs/quickstart.md): un singolo eseguibile in Go puro (`CGO_ENABLED=0`, `src/chef/`) a zero dipendenze esterne, progettato per forgiare sistemi Linux su misura.
-
----
-
-## 🎯 I tre pilastri di Penguins Chef
-
-Invece di appoggiarsi a pesanti infrastrutture di *configuration management* (che richiedono Python, Ruby o demoni residenti), `chef` si fonda su tre principi essenziali:
-
-1. **Partenza `naked`:** si inizia da una base minima già dotata di `eggs`, `chef` e `wizard`, priva di ambienti grafici preimpostati o *bloatware*.
-2. **Composizione multi-ricetta:** attraverso ricette YAML dichiarative (`version: 1`) indicizzate per gestore pacchetti (`apt`, `pacman`, `dnf`, `zypper`, `apk`), si combinano in un'unica transazione Display Manager (`dm`), Desktop Environment (`de`), strumenti di sviluppo, applicazioni e *costumes* completi (`chef colibri devel calamares` oppure tramite il selettore interattivo TUI).
-3. **Personalizzazione sartoriale (`costumes` e `sysroot`):** sfondi, temi, scheletri utente (`/etc/skel`) e configurazioni di sistema vengono applicati tramite overlay `sysroot/` atomici e replicabili su tutte le famiglie Linux supportate.
+That is why **`penguins-chef`** (invoked from the terminal via **`chef`**) ships as a core part of the static suite installed by [`eggs-setup`](../eggs/quickstart.md): a single pure-Go binary (`CGO_ENABLED=0`, `src/chef/`) with zero external runtime dependencies, purpose-built to forge tailored Linux systems.
 
 ---
 
-## 🔍 Trasparenza assoluta: generazione dello script POSIX (`--script`)
+## 🎯 The Three Pillars of Penguins Chef
 
-Uno dei principi cardine di `chef` è **non agire mai alla cieca**. Prima di installare un singolo pacchetto o toccare un file di configurazione, puoi ispezionare o salvare l'esatto script shell POSIX d'installazione con `-s` (`--script`), **senza bisogno dei privilegi di root** — anche simulando un altro gestore pacchetti o sistema di init con `-t` (`--target`):
+Rather than relying on heavy configuration-management frameworks that demand Python, Ruby, or resident background daemons, `chef` rests on three core principles:
+
+1. **A `naked` starting point:** begin from a minimal base already equipped with `eggs`, `chef`, and `wizard`, free of pre-packaged desktop environments or bloatware.
+2. **Multi-recipe composition:** using declarative YAML recipes (`version: 1`) keyed by package manager (`apt`, `pacman`, `dnf`, `zypper`, `apk`), combine a Display Manager (`dm`), Desktop Environment (`de`), developer tools, applications, and complete *costumes* in a single transaction (`chef colibri devel calamares` or via the interactive TUI picker).
+3. **Bespoke customization (`costumes` and `sysroot`):** wallpapers, themes, user skeletons (`/etc/skel`), and system-wide tweaks are layered through atomic `sysroot/` overlays that work identically across every supported Linux family.
+
+---
+
+## 🔍 Complete Transparency: POSIX Script Generation (`--script`)
+
+One of `chef`'s guiding rules is **never fly blind**. Before installing a single package or touching a configuration file, you can inspect or save the exact POSIX shell provisioning script with `-s` (`--script`)—**no root privileges required**—and even target a different package manager or init system with `-t` (`--target`):
 
 ```bash
-# Genera su stdout lo script d'installazione per la macchina corrente
+# Print the provisioning script for the current machine to stdout
 chef -s colibri calamares
 
-# Genera lo script POSIX mirato a un sistema Alpine Linux (apk + openrc)
+# Generate a POSIX script targeting Alpine Linux (apk + openrc)
 chef -s base -t apk:openrc
 ```
 
 ---
 
-## 🗺️ Esplora il manuale di Chef
+## 🗺️ Explore the Chef Manual
 
-- **[Guida rapida e riferimento CLI (`chef`)](./3-quickstart-e-cli.md)** — Dal selettore TUI multi-ricetta e la composizione da riga di comando fino alla produzione della ISO con `eggs produce`.
-- **[Ricette, categorie e costumi](./2-ricette-e-costumi.md)** — L'albero FreeDesktop `recipes/`, i profili per gestore pacchetti (`apt`, `pacman`, `dnf`, `zypper`, `apk`), le alternative `|`, la composizione `include` e gli overlay `sysroot`.
-- **[Architettura e contratto di esecuzione](./1-architettura-e-contratto.md)** — Come funziona il motore `src/chef/pkg/provision`, la pipeline idempotente di verifica pre/post-condizione e il supporto nativo a `systemd`, `openrc` e `sysvinit`.
+- **[Quickstart and CLI Reference (`chef`)](./3-quickstart-and-cli.md)** — From the multi-recipe TUI picker and command-line composition all the way to producing a bootable ISO with `eggs produce`.
+- **[Recipes, Categories, and Costumes](./2-recipes-and-costumes.md)** — The FreeDesktop `recipes/` tree, package-manager profiles (`apt`, `pacman`, `dnf`, `zypper`, `apk`), `|` package alternatives, `include` composition, and `sysroot` overlays.
+- **[Architecture and Execution Contract](./1-architecture-and-contract.md)** — How the `src/chef/pkg/provision` engine works, its idempotent pre/post-condition verification pipeline, and native support for `systemd`, `openrc`, and `sysvinit`.

@@ -1,59 +1,59 @@
 ---
 sidebar_position: 1
-title: Introduzione a Penguins Lab
-description: Orchestratore multi-architettura QEMU/KVM in stile Proxmox VE scritto in Go puro (labdaemon + labproxy + lab), con Web UI HTTPS su porta 7006, autenticazione @pam/@lab, task UPID e hot-swap live delle ISO via QMP.
+title: Introduction to Penguins Lab
+description: Proxmox VE-style multi-architecture QEMU/KVM orchestrator written in pure Go (labdaemon + labproxy + lab), featuring an embedded HTTPS Web UI on port 7006, @pam/@lab authentication, UPID task tracking, and live QMP ISO hot-swapping.
 ---
 
 import Translations from '@site/src/components/Translations';
 
 <Translations />
 
-# 🧪 Penguins Lab: l'orchestratore multi-architettura QEMU/KVM in stile Proxmox VE
+# 🧪 Penguins Lab: Proxmox VE-Style Multi-Architecture QEMU/KVM Orchestrator
 
-[![Interfaccia web HTTPS di penguins-lab: albero delle macchine virtuali QEMU in stile Proxmox VE, autenticazione @pam/@lab su porta 7006, menu contestuali, task asincroni UPID a 9 campi e hot-swap live delle ISO tramite QMP](/img/penguins-lab.png)](pathname:///img/penguins-lab.png)
+[![penguins-lab HTTPS Web UI: Proxmox VE-style QEMU virtual machine tree, @pam/@lab authentication on port 7006, context menus, asynchronous 9-field UPID tasks, and live QMP ISO hot-swap](/img/penguins-lab.png)](pathname:///img/penguins-lab.png)
 
-Chi sviluppa, personalizza o rimasterizza distribuzioni Linux con `penguins-eggs` trascorre gran parte del proprio tempo a collaudare immagini ISO su più architetture: avviare una sessione live, verificare il boot UEFI, provare un'installazione su disco con **Krill** o **Calamares**, espellere il supporto ottico virtuale e controllare il primo riavvio del sistema installato.
+Anyone who develops, customizes, or remasters Linux distributions with `penguins-eggs` spends much of their time testing ISO images across multiple CPU architectures: booting a live session, verifying UEFI boot, testing a disk installation with **Krill** or **Calamares**, ejecting the virtual optical medium, and validating the installed system's first reboot.
 
-Allestire un intero nodo Proxmox VE dedicato sulla propria workstation è spesso eccessivo, mentre invocare a mano lunghe righe di comando `qemu-system-*` per `amd64`, `arm64`, `loong64` e `riscv64` finisce per rallentare proprio i cicli di collaudo più frequenti.
+Spinning up a dedicated Proxmox VE node on a personal workstation is often overkill, while manually typing long `qemu-system-*` command lines for `amd64`, `arm64`, `loong64`, and `riscv64` slows down the very testing cycles you run most frequently.
 
-**`penguins-lab`** (controllato da terminale con il comando **`lab`**) nasce per colmare esattamente questo spazio: un **orchestratore multi-architettura QEMU/KVM in stile Proxmox VE**, scritto in **Go puro (`CGO_ENABLED=0`)**, senza alcuna dipendenza da Node.js/npm, Perl o database esterni, con l'intera Web UI incorporata tramite `//go:embed` e un'architettura a privilegi separati (**`labdaemon` + `labproxy` + `lab`**) modellata direttamente su `pvedaemon`, `pveproxy` e `qm`/`pvesh`.
+**`penguins-lab`** (controlled from the terminal via the **`lab`** command) was built to fill this exact gap: a **Proxmox VE-style multi-architecture QEMU/KVM orchestrator** written in **pure Go (`CGO_ENABLED=0`)**, with zero Node.js/npm, Perl, or external database dependencies, the entire Web UI embedded via `//go:embed`, and a privilege-separated architecture (**`labdaemon` + `labproxy` + `lab`**) modeled directly after `pvedaemon`, `pveproxy`, and `qm`/`pvesh`.
 
 ---
 
-## 🎯 I pilastri progettuali di Penguins Lab
+## 🎯 Core Design Pillars of Penguins Lab
 
-| Caratteristica | Filosofia progettuale |
+| Feature | Design Philosophy |
 | :--- | :--- |
-| **Architettura a privilegi separati (`labdaemon` + `labproxy` + `lab`)** | Replica in Go puro il modello di sicurezza di Proxmox VE: **`labdaemon`** gira come `root` esclusivamente in loopback (`127.0.0.1:7085` e socket Unix `run/labdaemon.sock` con verifica kernel `SO_PEERCRED`), **`labproxy`** gira senza privilegi (`www-data`) esponendo la Web UI e l'API REST `/api2/json/...` in **HTTPS su `:7006`** con certificato TLS ECDSA P-256 auto-generato (e routing multi-nodo `nodes.json`), mentre **`lab`** è un client CLI leggero locale o remoto senza logica duplicata. |
-| **Autenticazione `@pam` & `@lab`, `LABAuthCookie` e `PVEAPIToken`** | Supporta nativamente gli account Linux di sistema `/etc/shadow` (**`@pam`**) e utenti dedicati (**`@lab`**), emettendo ticket firmati **Ed25519** con protezione `CSRFPreventionToken`. Nelle sessioni browser usa il cookie **`LABAuthCookie`** per non entrare mai in collisione con `PVEAuthCookie` di un nodo Proxmox VE sulla porta `:8006`, oltre a supportare token stateless **`PVEAPIToken`** per automazione e CLI remota. |
-| **Quattro architetture UEFI (`KVM` + fallback `TCG`)** | Orchestrazione nativa e cross-architettura per **`amd64`** (`10–19`), **`arm64`** (`20–29`), **`loong64`** (`30–39`) e **`riscv64`** (`40–49`): attiva automaticamente `-enable-kvm -cpu host` quando l'host coincide con il guest e `/dev/kvm` è accessibile, ripiegando in modo trasparente sull'emulazione **TCG** per le architetture ospiti differenti. |
-| **Simmetria senza conflitti con Proxmox VE** | Utilizza l'intervallo VMID **`01–99`** (lasciando `100+` a Proxmox VE), file `<vmid>.conf` in sintassi Proxmox VE (`lab config`, `lab set`), la porta HTTPS **`7006`** (Proxmox usa `8006`), la cartella ISO condivisa `/var/lib/vz/template/iso/` e una guardia automatica in `lab setup` che estrae i pacchetti `.deb` mancanti nel runtime isolato `/usr/lib/penguins-lab/runtime/` senza mai alterare `pve-qemu-kvm`. |
-| **Isolamento loopback delle VM (`127.0.0.1`) e socket QMP `0600`** | Il demone privilegiato (`127.0.0.1:7085`), i forward SSH (`127.0.0.1:2201–2299`) e i server grafici SPICE (`127.0.0.1:5901–5999`) effettuano il bind **esclusivamente su `127.0.0.1`** con `-display none` e socket Unix QMP/daemon protetti da permessi **`0600`**. Anche `labproxy` (`0.0.0.0:7006`) può essere ristretto al solo loopback tramite `--bind 127.0.0.1:7006`. |
-| **Task asincroni `UPID`, hot-swap ISO via QMP e Web UI in 13 lingue** | Ogni azione sul ciclo di vita delle VM è tracciata da worker asincroni **`UPID`** a 9 campi (`tasks/<0-F>/<UPID>`) con streaming live dei log su CLI e Web UI; ogni VM espone un lettore `cdrom0` controllato via **QMP** per inserire o espellere `.iso` a macchina accesa; l'interfaccia web in **13 lingue** (incluso RTL persiano) offre rinomina inline e menu contestuali con tasto destro su nodi e VM. |
+| **Privilege-separated architecture (`labdaemon` + `labproxy` + `lab`)** | Replicates Proxmox VE's security model in pure Go: **`labdaemon`** runs as `root` strictly on loopback (`127.0.0.1:7085` and Unix socket `run/labdaemon.sock` with kernel `SO_PEERCRED` verification), **`labproxy`** runs unprivileged (`www-data`) exposing the Web UI and `/api2/json/...` REST API over **HTTPS on `:7006`** with an auto-generated ECDSA P-256 TLS certificate (plus `nodes.json` multi-node routing), while **`lab`** is a thin local or remote CLI client with zero duplicated logic. |
+| **`@pam` & `@lab` authentication, `LABAuthCookie`, and `PVEAPIToken`** | Natively supports Linux `/etc/shadow` system accounts (**`@pam`**) and dedicated lab users (**`@lab`**), issuing **Ed25519**-signed tickets protected by `CSRFPreventionToken`. Browser sessions use **`LABAuthCookie`** so they never collide with `PVEAuthCookie` on a co-hosted Proxmox VE node (`:8006`), alongside stateless **`PVEAPIToken`** headers for automation and remote CLI control. |
+| **Four UEFI architectures (`KVM` + `TCG` fallback)** | Native and cross-architecture orchestration for **`amd64`** (`10–19`), **`arm64`** (`20–29`), **`loong64`** (`30–39`), and **`riscv64`** (`40–49`): automatically enables `-enable-kvm -cpu host` when host matches guest and `/dev/kvm` is accessible, seamlessly falling back to **TCG** emulation for cross-architecture guests. |
+| **Conflict-free symmetry with Proxmox VE** | Uses VMID range **`01–99`** (leaving `100+` to Proxmox VE), Proxmox VE-syntax `<vmid>.conf` files (`lab config`, `lab set`), HTTPS port **`7006`** (Proxmox uses `8006`), the shared `/var/lib/vz/template/iso/` directory, and an automatic host guard in `lab setup` that extracts missing `.deb` packages into the isolated `/usr/lib/penguins-lab/runtime/` directory without ever touching `pve-qemu-kvm`. |
+| **Loopback VM isolation (`127.0.0.1`) & `0600` QMP sockets** | The privileged daemon (`127.0.0.1:7085`), guest SSH forwards (`127.0.0.1:2201–2299`), and SPICE display servers (`127.0.0.1:5901–5999`) bind **strictly to `127.0.0.1`** with `-display none` and **`0600`** Unix QMP/daemon sockets. Even `labproxy` (`0.0.0.0:7006`) can be restricted to loopback via `--bind 127.0.0.1:7006`. |
+| **Async `UPID` tasks, live QMP ISO hot-swap & 13-locale Web UI** | Every VM lifecycle action runs as an asynchronous 9-field **`UPID`** worker (`tasks/<0-F>/<UPID>`) with live log streaming in both CLI and Web UI; every VM attaches a QMP-controlled `cdrom0` drive to insert or eject `.iso` images on a running VM; the **13-locale** Web UI (including RTL Persian) provides inline renaming and right-click context menus on nodes and VMs. |
 
 ---
 
-## 🔄 Il ciclo di collaudo con Eggs, Chef e Wizard
+## 🔄 Testing Workflow with Eggs, Chef, and Wizard
 
-`penguins-lab` completa il flusso di sviluppo locale e remoto accanto alla suite statica [`eggs-setup`](../eggs/quickstart.md) (pur essendo distribuito in modo indipendente tramite il proprio installer statico `lab-setup-<version>-<arch>`):
+`penguins-lab` completes the local and remote development workflow alongside the [`eggs-setup`](../eggs/quickstart.md) static suite (while being distributed independently via its own `lab-setup-<version>-<arch>` static installer):
 
-1. **Forgiatura e produzione della ISO:** si modella il sistema con [`chef`](../chef/index.md) e si genera l'immagine live ibrida con `sudo eggs produce` (oppure tramite il cruscotto TUI [`wizard`](../eggs/wizard.md)), salvandola o esportandola in `/var/lib/vz/template/iso/`.
-2. **Creazione, configurazione e avvio multi-architettura:** dalla Web UI su `https://127.0.0.1:7006` (o `https://<ip-host>:7006`) oppure da terminale con `sudo lab create amd64 eggs --iso egg-of_debian-colibri.iso && sudo lab start 10` si avvia istantaneamente la macchina virtuale UEFI, collegandosi in grafica SPICE (`lab connect 10`, con ridimensionamento automatico tramite `eggs adapt` nel guest) o via SSH (`lab ssh 10 live`).
-3. **Installazione e cambio ISO a caldo tramite QMP:** eseguita l'installazione su disco con `sudo eggs sysinstall`, si espelle il CD-ROM virtuale a caldo (`sudo lab eject 10` o pulsante *Eject* nella scheda *Hardware*) e si riavvia la VM (`sudo lab reboot 10`) per collaudare subito il primo boot UEFI da disco `qcow2` (incluso l'eventuale ciclo SELinux *Kamikaze*).
-
----
-
-## 🗺️ Esplora il manuale di Penguins Lab
-
-- **[Installazione, layout FHS e guida rapida](./1-installazione-e-quickstart.md)** — L'installer statico `lab-setup-<arch>`, i servizi systemd `labdaemon` e `labproxy` (e l'avvio standalone `sudo lab web start`), la struttura FHS completa, la guardia isolata su host Proxmox VE, il primo collaudo in 5 passi e la disinstallazione pulita.
-- **[Riferimento completo dei comandi CLI (`lab`)](./2-riferimento-cli.md)** — Sintassi `<vmid>` e `<arch> <name>`, configurazione in stile Proxmox (`lab set`, `lab rename`, `lab config`), ciclo di vita VM, hot-swap ISO QMP, gestione utenti `@lab` e token `PVEAPIToken`, controllo remoto HTTPS senza `sudo` e tunneling SSH per SPICE/SSH.
-- **[Architettura multi-arch, Web UI, API REST e QMP](./3-architettura-web-e-qmp.md)** — La separazione dei privilegi `labdaemon`/`labproxy`, l'autenticazione Ed25519 e il routing multi-nodo `nodes.json`, la matrice delle 4 architetture UEFI, i file `<vmid>.conf`, i task `UPID` a 9 campi, i socket QMP `0600` e la tabella completa degli endpoint `/api2/json/...`.
+1. **Provisioning & ISO production:** shape your system with [`chef`](../chef/index.md) and produce a hybrid Live ISO with `sudo eggs produce` (or through the [`wizard`](../eggs/wizard.md) TUI dashboard), saving or exporting it into `/var/lib/vz/template/iso/`.
+2. **Multi-architecture creation, configuration & boot:** from the Web UI at `https://127.0.0.1:7006` (or `https://<host-ip>:7006`) or from the terminal via `sudo lab create amd64 eggs --iso egg-of_debian-colibri.iso && sudo lab start 10`, boot the UEFI VM immediately and connect over SPICE (`lab connect 10`, using `eggs adapt` inside the guest for auto-resizing) or SSH (`lab ssh 10 live`).
+3. **Disk installation & live QMP ISO hot-swap:** once installed to disk via `sudo eggs sysinstall`, hot-eject the virtual CD-ROM (`sudo lab eject 10` or the *Eject* button in the *Hardware* tab) and reboot (`sudo lab reboot 10`) to immediately validate the first UEFI boot from the `qcow2` disk (including the automatic SELinux *Kamikaze* relabeling cycle when applicable).
 
 ---
 
-## 🔗 Risorse correlate
+## 🗺️ Explore the Penguins Lab Manual
 
-- **Codice sorgente e rilasci (`penguins-lab`):** [github.com/pieroproietti/penguins-lab](https://github.com/pieroproietti/penguins-lab)
-- **[Manuale di Penguins' Eggs (`eggs`)](../eggs/index.md)** — Rimasterizzazione live universale, installazione su disco Krill/Calamares e server MCP.
-- **[Manuale di Penguins Chef (`chef`)](../chef/index.md)** — Provisioning dichiarativo YAML, *costumes* e generazione di script POSIX.
-- **[Guida a Wizard (`wizard`)](../eggs/wizard.md)** — Cruscotto interattivo TUI per facilitare `eggs produce` ai nuovi utenti.
+- **[Installation, FHS Layout & Quickstart](./1-installation-and-quickstart.md)** — The `lab-setup-<arch>` static installer, `labdaemon` and `labproxy` systemd services (plus standalone `sudo lab web start`), complete FHS directory layout, isolated Proxmox VE host guard, 5-step first test run, and clean uninstallation.
+- **[Complete CLI Command Reference (`lab`)](./2-cli-reference.md)** — `<vmid>` and `<arch> <name>` target syntax, Proxmox-style configuration (`lab set`, `lab rename`, `lab config`), VM lifecycle, QMP ISO hot-swap, `@lab` user and `PVEAPIToken` management, passwordless remote HTTPS control, and SSH tunneling for SPICE/SSH.
+- **[Multi-Arch Architecture, Web UI, REST API & QMP](./3-architecture-web-and-qmp.md)** — `labdaemon`/`labproxy` privilege separation, Ed25519 ticket authentication and `nodes.json` multi-node routing, the 4-architecture UEFI matrix, `<vmid>.conf` schema, 9-field `UPID` tasks, `0600` QMP sockets, and the full `/api2/json/...` REST endpoint table.
+
+---
+
+## 🔗 Related Resources
+
+- **Source Code & Releases (`penguins-lab`):** [github.com/pieroproietti/penguins-lab](https://github.com/pieroproietti/penguins-lab)
+- **[Penguins' Eggs Manual (`eggs`)](../eggs/index.md)** — Universal live remastering, Krill/Calamares disk installation, and embedded MCP server.
+- **[Penguins Chef Manual (`chef`)](../chef/index.md)** — Declarative YAML provisioning, *costumes*, and POSIX script generation.
+- **[Wizard Guide (`wizard`)](../eggs/wizard.md)** — Interactive TUI dashboard facilitating `eggs produce` for new users.

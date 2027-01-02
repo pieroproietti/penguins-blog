@@ -258,7 +258,7 @@ const config = {
                 to: '/docs/lab',
               },
               {
-                label: 'Fumo e filosofia (No Matter)',
+                label: 'Smoke & Philosophy (No Matter)',
                 to: '/docs/no-matter',
               },
             ],
