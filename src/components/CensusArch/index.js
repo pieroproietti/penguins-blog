@@ -109,7 +109,7 @@ export default function CensusArch() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.titleLink}>
-            Remaster your system on any architecture
+            Bring your respin to any architecture
           </a>
         </h2>
         <div className={styles.headerRight}>
