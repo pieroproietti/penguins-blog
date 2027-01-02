@@ -4,37 +4,349 @@
  */
 
 .heroBanner {
-  padding: 4rem 0;
+  padding: 3.4rem 0 3.2rem;
   text-align: center;
   position: relative;
   overflow: hidden;
+  color: #f8fafc;
+  background:
+    radial-gradient(920px circle at 16% 12%, rgba(52, 211, 153, 0.25), transparent 55%),
+    radial-gradient(820px circle at 86% 88%, rgba(56, 189, 248, 0.22), transparent 55%),
+    linear-gradient(135deg, #14532d 0%, #1d6b46 48%, #0f3d3e 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+:global([data-theme='dark']) .heroBanner {
+  background:
+    radial-gradient(920px circle at 16% 12%, rgba(37, 194, 160, 0.2), transparent 55%),
+    radial-gradient(820px circle at 86% 88%, rgba(56, 189, 248, 0.16), transparent 55%),
+    linear-gradient(135deg, #0b2e1f 0%, #134e3a 48%, #0f172a 100%);
+  border-bottom-color: rgba(148, 163, 184, 0.18);
+}
+
+.heroBanner :global(.hero__title) {
+  color: #ffffff;
+  letter-spacing: -0.015em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
+}
+
+.heroBanner :global(.hero__subtitle) {
+  color: rgba(241, 245, 249, 0.92);
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 1.75rem;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.buttonGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.buttonDivider {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.34),
+    rgba(255, 255, 255, 0.06)
+  );
+  margin: 0 0.2rem;
+  flex-shrink: 0;
+}
+
+@media screen and (max-width: 1120px) {
+  .buttonDivider {
+    display: none;
+  }
+
+  .heroActions {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
+
+.heroButton {
+  --btn-accent: #2e8555;
+  --btn-icon-bg: rgba(46, 133, 85, 0.13);
+  --btn-icon-border: rgba(46, 133, 85, 0.26);
+  --btn-hover-border: rgba(46, 133, 85, 0.55);
+  --btn-hover-glow: rgba(46, 133, 85, 0.22);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.58rem;
+  padding: 0.48rem 0.82rem 0.48rem 0.56rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  text-decoration: none !important;
+  text-align: left;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+:global([data-theme='dark']) .heroButton {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.heroButton:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: var(--btn-hover-border);
+  box-shadow:
+    0 0 0 2px var(--btn-hover-glow),
+    0 8px 20px rgba(0, 0, 0, 0.2);
+  text-decoration: none !important;
+}
+
+:global([data-theme='dark']) .heroButton:hover {
+  background: rgba(15, 23, 42, 0.94);
+  border-color: var(--btn-hover-border);
+  box-shadow:
+    0 0 0 1px var(--btn-hover-glow),
+    0 8px 22px rgba(0, 0, 0, 0.38);
+}
+
+.heroIconBadge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  color: var(--btn-accent);
+  background: var(--btn-icon-bg);
+  border: 1px solid var(--btn-icon-border);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.heroButton:hover .heroIconBadge {
+  transform: scale(1.06);
+}
+
+.heroLiveDot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: #10b981;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+:global([data-theme='dark']) .heroLiveDot {
+  background-color: #34d399;
+  box-shadow: 0 0 0 2px #0f172a;
+}
+
+.buttonIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.heroButtonText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.heroButtonLabel {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+:global([data-theme='dark']) .heroButtonLabel {
+  color: #f8fafc;
+}
+
+.heroButtonSub {
+  margin-top: 0.14rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+:global([data-theme='dark']) .heroButtonSub {
+  color: #94a3b8;
+}
+
+/* Semantic color themes per hero action */
+.theme_eggs {
+  --btn-accent: #d97706;
+  --btn-icon-bg: rgba(245, 158, 11, 0.14);
+  --btn-icon-border: rgba(245, 158, 11, 0.3);
+  --btn-hover-border: rgba(245, 158, 11, 0.7);
+  --btn-hover-glow: rgba(245, 158, 11, 0.25);
+}
+
+:global([data-theme='dark']) .theme_eggs {
+  --btn-accent: #fbbf24;
+  --btn-icon-bg: rgba(251, 191, 36, 0.15);
+  --btn-icon-border: rgba(251, 191, 36, 0.32);
+  --btn-hover-border: rgba(251, 191, 36, 0.65);
+}
+
+.theme_chef {
+  --btn-accent: #ea580c;
+  --btn-icon-bg: rgba(234, 88, 12, 0.13);
+  --btn-icon-border: rgba(234, 88, 12, 0.28);
+  --btn-hover-border: rgba(234, 88, 12, 0.68);
+  --btn-hover-glow: rgba(234, 88, 12, 0.24);
+}
+
+:global([data-theme='dark']) .theme_chef {
+  --btn-accent: #fb923c;
+  --btn-icon-bg: rgba(251, 146, 60, 0.15);
+  --btn-icon-border: rgba(251, 146, 60, 0.32);
+  --btn-hover-border: rgba(251, 146, 60, 0.65);
+}
+
+.theme_wizard {
+  --btn-accent: #7c3aed;
+  --btn-icon-bg: rgba(124, 58, 237, 0.13);
+  --btn-icon-border: rgba(124, 58, 237, 0.28);
+  --btn-hover-border: rgba(124, 58, 237, 0.68);
+  --btn-hover-glow: rgba(124, 58, 237, 0.24);
+}
+
+:global([data-theme='dark']) .theme_wizard {
+  --btn-accent: #a78bfa;
+  --btn-icon-bg: rgba(167, 139, 250, 0.15);
+  --btn-icon-border: rgba(167, 139, 250, 0.32);
+  --btn-hover-border: rgba(167, 139, 250, 0.65);
+}
+
+.theme_lab {
+  --btn-accent: #0891b2;
+  --btn-icon-bg: rgba(6, 182, 212, 0.14);
+  --btn-icon-border: rgba(6, 182, 212, 0.3);
+  --btn-hover-border: rgba(6, 182, 212, 0.68);
+  --btn-hover-glow: rgba(6, 182, 212, 0.24);
+}
+
+:global([data-theme='dark']) .theme_lab {
+  --btn-accent: #22d3ee;
+  --btn-icon-bg: rgba(34, 211, 238, 0.15);
+  --btn-icon-border: rgba(34, 211, 238, 0.32);
+  --btn-hover-border: rgba(34, 211, 238, 0.65);
+}
+
+.theme_census {
+  --btn-accent: #0284c7;
+  --btn-icon-bg: rgba(2, 132, 199, 0.13);
+  --btn-icon-border: rgba(2, 132, 199, 0.28);
+  --btn-hover-border: rgba(2, 132, 199, 0.68);
+  --btn-hover-glow: rgba(2, 132, 199, 0.24);
+}
+
+:global([data-theme='dark']) .theme_census {
+  --btn-accent: #38bdf8;
+  --btn-icon-bg: rgba(56, 189, 248, 0.15);
+  --btn-icon-border: rgba(56, 189, 248, 0.32);
+  --btn-hover-border: rgba(56, 189, 248, 0.65);
+}
+
+.theme_download {
+  --btn-accent: #34d399;
+  --btn-icon-bg: rgba(52, 211, 153, 0.18);
+  --btn-icon-border: rgba(52, 211, 153, 0.38);
+  --btn-hover-border: rgba(52, 211, 153, 0.75);
+  --btn-hover-glow: rgba(52, 211, 153, 0.3);
+  background: #0f172a;
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.theme_download .heroButtonLabel {
+  color: #f8fafc;
+}
+
+.theme_download .heroButtonSub {
+  color: #94a3b8;
+}
+
+.theme_download:hover {
+  background: #1e293b;
+}
+
+:global([data-theme='dark']) .theme_download {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.22), rgba(15, 23, 42, 0.88));
+  border-color: rgba(52, 211, 153, 0.48);
+}
+
+:global([data-theme='dark']) .theme_download .heroButtonSub {
+  color: #a7f3d0;
+}
+
+:global([data-theme='dark']) .theme_download:hover {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.3), rgba(15, 23, 42, 0.96));
+}
+
+.theme_support {
+  --btn-accent: #e11d48;
+  --btn-icon-bg: rgba(225, 29, 72, 0.12);
+  --btn-icon-border: rgba(225, 29, 72, 0.28);
+  --btn-hover-border: rgba(225, 29, 72, 0.65);
+  --btn-hover-glow: rgba(225, 29, 72, 0.24);
+}
+
+:global([data-theme='dark']) .theme_support {
+  --btn-accent: #fb7185;
+  --btn-icon-bg: rgba(251, 113, 133, 0.15);
+  --btn-icon-border: rgba(251, 113, 133, 0.32);
+  --btn-hover-border: rgba(251, 113, 133, 0.65);
 }
 
 @media screen and (max-width: 996px) {
   .heroBanner {
-    padding: 2rem;
+    padding: 2.2rem 1.25rem;
   }
 }
 
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-  justify-content: center;
-}
+@media screen and (max-width: 600px) {
+  .heroActions {
+    width: 100%;
+  }
 
-.heroButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-}
+  .buttonGroup {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 380px;
+  }
 
-.buttonIcon {
-  width: 1.15em;
-  height: 1.15em;
-  flex-shrink: 0;
+  .buttonGroup > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-width: calc(50% - 0.275rem);
+  }
 }
 
 .headerImageContainer {
@@ -307,17 +619,6 @@
   width: 100%;
   height: auto;
   border-radius: 12px;
-}
-
-.supportButton {
-  --ifm-button-background-color: #0077cc;
-  --ifm-button-border-color: #0077cc;
-  --ifm-button-color: #ffffff;
-}
-
-.supportButton:hover {
-  --ifm-button-background-color: #005fa3;
-  --ifm-button-border-color: #005fa3;
 }
 
 .worldMapContainer {

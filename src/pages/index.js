@@ -26,7 +26,11 @@ const iconProps = {
 function EggIcon() {
   return (
     <svg {...iconProps}>
-      <path d="M12 2.5C8 2.5 5 8.5 5 14a7 7 0 0 0 14 0c0-5.5-3-11.5-7-11.5Z" />
+      <path
+        d="M12 2.5C8 2.5 5 8.5 5 14a7 7 0 0 0 14 0c0-5.5-3-11.5-7-11.5Z"
+        fill="currentColor"
+        fillOpacity="0.18"
+      />
       <path d="M8.5 13c0-2.8 1.3-5.6 3-7" />
     </svg>
   );
@@ -35,7 +39,11 @@ function EggIcon() {
 function ChefIcon() {
   return (
     <svg {...iconProps}>
-      <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" />
+      <path
+        d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"
+        fill="currentColor"
+        fillOpacity="0.16"
+      />
       <path d="M6 17h12" />
     </svg>
   );
@@ -44,7 +52,11 @@ function ChefIcon() {
 function WizardIcon() {
   return (
     <svg {...iconProps}>
-      <path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72Z" />
+      <path
+        d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72Z"
+        fill="currentColor"
+        fillOpacity="0.18"
+      />
       <path d="m14 7 3 3" />
       <path d="M5 6v4" />
       <path d="M19 14v4" />
@@ -59,7 +71,11 @@ function WizardIcon() {
 function LabIcon() {
   return (
     <svg {...iconProps}>
-      <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
+      <path
+        d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"
+        fill="currentColor"
+        fillOpacity="0.16"
+      />
       <path d="M8.5 2h7" />
       <path d="M7 16h10" />
     </svg>
@@ -69,7 +85,7 @@ function LabIcon() {
 function CensusIcon() {
   return (
     <svg {...iconProps}>
-      <circle cx="12" cy="12" r="10" />
+      <circle cx="12" cy="12" r="10" fill="currentColor" fillOpacity="0.15" />
       <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
       <path d="M2 12h20" />
     </svg>
@@ -89,7 +105,11 @@ function DownloadsIcon() {
 function SupportIcon() {
   return (
     <svg {...iconProps}>
-      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+      <path
+        d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+        fill="currentColor"
+        fillOpacity="0.24"
+      />
     </svg>
   );
 }
@@ -279,6 +299,96 @@ function UsageIntro() {
   );
 }
 
+const SUITE_BUTTONS = [
+  {
+    key: 'eggs',
+    label: 'eggs',
+    subtitle: 'remaster ISO',
+    title: "Penguins' Eggs Manual",
+    to: '/docs/eggs',
+    theme: 'theme_eggs',
+    Icon: EggIcon,
+  },
+  {
+    key: 'chef',
+    label: 'chef',
+    subtitle: 'YAML recipes',
+    title: 'Penguins Chef YAML Provisioning',
+    to: '/docs/chef',
+    theme: 'theme_chef',
+    Icon: ChefIcon,
+  },
+  {
+    key: 'wizard',
+    label: 'wizard',
+    subtitle: 'guided TUI',
+    title: 'Wizard TUI',
+    to: '/docs/eggs/wizard',
+    theme: 'theme_wizard',
+    Icon: WizardIcon,
+  },
+  {
+    key: 'lab',
+    label: 'lab',
+    subtitle: 'QEMU VMs',
+    title: 'Penguins Lab QEMU VM Orchestrator',
+    to: '/docs/lab',
+    theme: 'theme_lab',
+    Icon: LabIcon,
+  },
+];
+
+const ECOSYSTEM_BUTTONS = [
+  {
+    key: 'download',
+    label: 'download',
+    subtitle: 'setup & ISOs',
+    title: 'Download installers and ISOs',
+    to: 'https://penguins-eggs.net/basket/',
+    theme: 'theme_download',
+    Icon: DownloadsIcon,
+  },
+  {
+    key: 'census',
+    label: 'census',
+    subtitle: 'live map',
+    title: 'Penguins Eggs Worldwide Usage',
+    to: 'https://penguins-eggs.net/api/census',
+    target: '_self',
+    liveDot: true,
+    theme: 'theme_census',
+    Icon: CensusIcon,
+  },
+  {
+    key: 'support',
+    label: 'support',
+    subtitle: 'donate',
+    title: 'Support',
+    to: '/docs/support',
+    theme: 'theme_support',
+    Icon: SupportIcon,
+  },
+];
+
+function HeroActionButton({label, subtitle, title, to, target, liveDot, theme, Icon}) {
+  return (
+    <Link
+      className={clsx(styles.heroButton, styles[theme])}
+      title={title}
+      to={to}
+      {...(target ? {target} : {})}>
+      <span className={styles.heroIconBadge}>
+        <Icon />
+        {liveDot && <span className={styles.heroLiveDot} aria-hidden="true" />}
+      </span>
+      <span className={styles.heroButtonText}>
+        <span className={styles.heroButtonLabel}>{label}</span>
+        <span className={styles.heroButtonSub}>{subtitle}</span>
+      </span>
+    </Link>
+  );
+}
+
 function HomepageHeader() {
   const {siteConfig} = useDocusaurusContext();
   return (
@@ -286,57 +396,18 @@ function HomepageHeader() {
       <div className="container">
         <h1 className="hero__title">{siteConfig.title}</h1>
         <p className="hero__subtitle">{siteConfig.tagline}</p>
-        <div className={styles.buttons}>
-          <Link
-            className={clsx('button button--secondary button--lg', styles.heroButton)}
-            title="Penguins' Eggs Manual"
-            to="/docs/eggs">
-            <EggIcon />
-            <span>eggs</span>
-          </Link>
-          <Link
-            className={clsx('button button--secondary button--lg', styles.heroButton)}
-            title="Penguins Chef YAML Provisioning"
-            to="/docs/chef">
-            <ChefIcon />
-            <span>chef</span>
-          </Link>
-          <Link
-            className={clsx('button button--secondary button--lg', styles.heroButton)}
-            title="Wizard TUI"
-            to="/docs/eggs/wizard">
-            <WizardIcon />
-            <span>wizard</span>
-          </Link>
-          <Link
-            className={clsx('button button--secondary button--lg', styles.heroButton)}
-            title="Penguins Lab QEMU VM Orchestrator"
-            to="/docs/lab">
-            <LabIcon />
-            <span>lab</span>
-          </Link>
-          <Link
-            className={clsx('button button--secondary button--lg', styles.heroButton)}
-            title="Penguins Eggs Worldwide Usage"
-            to="https://penguins-eggs.net/api/census"
-            target="_self">
-            <CensusIcon />
-            <span>census</span>
-          </Link>
-          <Link
-            className={clsx('button button--secondary button--lg', styles.heroButton)}
-            title="Download installers and ISOs"
-            to="https://penguins-eggs.net/basket/">
-            <DownloadsIcon />
-            <span>download</span>
-          </Link>
-          <Link
-            className={clsx('button button--secondary button--lg', styles.heroButton, styles.supportButton)}
-            title="Support"
-            to="/docs/support">
-            <SupportIcon />
-            <span>support</span>
-          </Link>
+        <div className={styles.heroActions}>
+          <div className={styles.buttonGroup} role="group" aria-label="Penguins Eggs suite documentation">
+            {SUITE_BUTTONS.map((btn) => (
+              <HeroActionButton key={btn.key} {...btn} />
+            ))}
+          </div>
+          <span className={styles.buttonDivider} aria-hidden="true" />
+          <div className={styles.buttonGroup} role="group" aria-label="Downloads, live census and support">
+            {ECOSYSTEM_BUTTONS.map((btn) => (
+              <HeroActionButton key={btn.key} {...btn} />
+            ))}
+          </div>
         </div>
       </div>
     </header>
